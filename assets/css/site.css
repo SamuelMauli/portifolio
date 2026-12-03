@@ -323,7 +323,7 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
 
 .hero__name {
     font-size: clamp(3.75rem, 15.2vw, 13.5rem);
-    font-weight: 800; letter-spacing: -0.068em; line-height: .84;
+    font-weight: 800; letter-spacing: -0.056em; line-height: .84;
     margin-left: -0.05em;
 }
 .hero__name .line { display: block; }
