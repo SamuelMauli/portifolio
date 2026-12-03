@@ -57,6 +57,23 @@ function textRects(scope, selector) {
     };
 }
 
+// Como textRects, mas com a caixa inteira de cada elemento (colunas, formulário).
+function boxRects(scope, selector) {
+    let cache = null;
+    const dirty = () => { cache = null; };
+    addEventListener('scroll', dirty, { passive: true });
+    addEventListener('resize', dirty);
+    document.fonts?.ready.then(dirty);
+    return () => {
+        if (cache) return cache;
+        cache = [...scope.querySelectorAll(selector)].map((el) => {
+            const r = el.getBoundingClientRect();
+            return { left: r.left, top: r.top, width: r.width, height: r.height };
+        }).filter((r) => r.width > 1 && r.height > 1);
+        return cache;
+    };
+}
+
 async function boot() {
     const root = document.documentElement;
     if (!hasWebGL2()) { root.dataset.ascii = 'off'; return; }
@@ -102,6 +119,24 @@ async function boot() {
             }));
             cover.classList.add('has-ascii');
         } catch (err) { console.warn('[ascii] capa', err && err.message); }
+    });
+
+    // fundo discreto em algumas seções: presets de contorno, que desenham em volta do conteúdo
+    document.querySelectorAll('.section__field').forEach((host) => {
+        const preset = kit[host.dataset.preset];
+        const sec = host.parentElement;
+        if (!preset || !sec) return;
+        try {
+            handles.push(kit.background(host, {
+                ...FIELD,
+                preset,
+                palette: '#5f5d57',
+                clear: boxRects(sec, host.dataset.clear),
+                clearPadding: 24,
+                clearSoftness: 56,
+            }));
+            sec.classList.add('has-field');
+        } catch (err) { console.warn('[ascii] seção', err && err.message); }
     });
 
     root.dataset.ascii = 'on';

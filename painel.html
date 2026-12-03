@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Painel de visitas</title>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: oklch(0.155 0.006 265); --bg-2: oklch(0.18 0.007 265); --surface: oklch(0.205 0.008 265);
+            --line: oklch(1 0 0 / 0.075); --line-2: oklch(1 0 0 / 0.16);
+            --fg: oklch(0.95 0.004 265); --fg-2: oklch(0.76 0.008 265); --fg-3: oklch(0.6 0.01 265);
+            --accent: oklch(0.82 0.145 72); --live: oklch(0.8 0.16 155); --bad: oklch(0.7 0.17 25);
+            --font: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+            --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+        }
+        * { box-sizing: border-box; margin: 0; }
+        body { background: var(--bg); color: var(--fg); font: 400 .9375rem/1.5 var(--font); -webkit-font-smoothing: antialiased; }
+        button, input, select { font: inherit; color: inherit; }
+        .wrap { width: min(1240px, 100% - 32px); margin-inline: auto; padding-block: 1.5rem 4rem; }
+        header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+        .brand { font-weight: 700; letter-spacing: -0.03em; font-size: 1.125rem; }
+        .brand small { font: 500 .75rem var(--mono); color: var(--accent); margin-left: .6rem; }
+        .ctrl { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+        .seg { display: inline-flex; padding: 3px; border: 1px solid var(--line-2); border-radius: 999px; }
+        .seg button { border: 0; background: none; padding: .4rem .8rem; border-radius: 999px; font: 500 .75rem var(--mono); color: var(--fg-3); cursor: pointer; }
+        .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+        .ghost { border: 1px solid var(--line-2); background: none; border-radius: 999px; padding: .45rem .9rem; font-size: .8125rem; cursor: pointer; color: var(--fg-2); }
+        .ghost:hover { color: var(--fg); border-color: var(--fg-3); }
+        .kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; margin-top: 1.75rem; }
+        .kpi { background: var(--bg); padding: 1.1rem 1.2rem; }
+        .kpi b { display: block; font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+        .kpi span { font: .7188rem var(--mono); color: var(--fg-3); }
+        .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+        .card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 20px; padding: 1.1rem 1.2rem; min-width: 0; }
+        .card h2 { font: 500 .75rem var(--mono); color: var(--fg-3); letter-spacing: .03em; margin-bottom: .9rem; }
+        .c12 { grid-column: span 12; } .c8 { grid-column: span 8; } .c4 { grid-column: span 4; } .c6 { grid-column: span 6; } .c3 { grid-column: span 3; }
+        .chart { display: flex; align-items: flex-end; gap: 3px; height: 150px; }
+        .chart i { flex: 1; min-width: 2px; background: oklch(0.82 0.145 72 / 0.35); border-radius: 4px 4px 1px 1px; position: relative; }
+        .chart i b { position: absolute; inset: auto 0 0; background: var(--accent); border-radius: inherit; }
+        .chart i:hover { background: oklch(0.82 0.145 72 / 0.55); }
+        .axis { display: flex; justify-content: space-between; font: .6875rem var(--mono); color: var(--fg-3); margin-top: .5rem; }
+        .bars li { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .75rem; padding: .35rem 0; font-size: .8438rem; }
+        .bars ul { padding: 0; }
+        .bars em { grid-column: 1 / -1; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+        .bars em::before { content: ""; display: block; height: 100%; width: var(--w); background: var(--fg-2); }
+        .bars li span:last-of-type { font: .75rem var(--mono); color: var(--fg-3); font-variant-numeric: tabular-nums; }
+        .empty { color: var(--fg-3); font-size: .8125rem; }
+        .tbl { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: .8125rem; }
+        th { text-align: left; font: 500 .6875rem var(--mono); color: var(--fg-3); padding: .5rem .6rem; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+        td { padding: .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+        td.m { font-family: var(--mono); font-size: .75rem; color: var(--fg-2); white-space: nowrap; }
+        .chip { display: inline-block; font: .6875rem var(--mono); padding: .1rem .45rem; border-radius: 6px; background: oklch(1 0 0 / 0.06); color: var(--fg-2); margin: 0 .2rem .2rem 0; }
+        .chip--hot { background: oklch(0.82 0.145 72 / 0.16); color: var(--accent); }
+        .chip--live { background: oklch(0.8 0.16 155 / 0.14); color: var(--live); }
+        .login { max-width: 420px; margin: 18vh auto 0; }
+        .login h1 { font-size: 2rem; letter-spacing: -0.04em; }
+        .login p { color: var(--fg-2); margin-top: .5rem; font-size: .875rem; }
+        .login code { font: .8125rem var(--mono); color: var(--accent); }
+        .login form { display: flex; gap: .5rem; margin-top: 1.5rem; }
+        .login input { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--line-2); border-radius: 999px; padding: .7rem 1rem; font-family: var(--mono); font-size: .8125rem; }
+        .solid { background: var(--fg); color: var(--bg); border: 0; border-radius: 999px; padding: 0 1.2rem; font-weight: 600; cursor: pointer; }
+        .msg { margin-top: 1rem; font: .8125rem var(--mono); min-height: 1.3em; }
+        .msg.err { color: var(--bad); }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        @media (max-width: 960px) { .kpis { grid-template-columns: repeat(3, 1fr); } .c8, .c4, .c6, .c3 { grid-column: span 12; } }
+        @media (max-width: 520px) { .axis span:nth-child(2) { display: none; } .kpis { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <div class="wrap" id="app"></div>
+    <script>
+    (() => {
+        'use strict';
+        const qs = new URLSearchParams(location.search);
+        const API = (/^(localhost|127\.)/.test(location.hostname) && qs.get('api')) || 'https://doublethree.com.br';
+        const mk = (st) => ({
+            get: (k) => { try { return st().getItem(k); } catch { return null; } },
+            set: (k, v) => { try { v == null ? st().removeItem(k) : st().setItem(k, v); } catch { /* bloqueado */ } },
+        });
+        const ls = mk(() => localStorage);
+        // token só vive nesta aba: a origem samuelmauli.github.io é compartilhada com outros repos e CDNs
+        const ss = mk(() => sessionStorage);
+        ls.set('painelToken', null);
+        // quem abre o painel não entra nas métricas do site
+        ls.set('notrack', '1');
+        const app = document.getElementById('app');
+        const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const flag = (cc) => (cc && /^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(...[...cc].map((c) => 127397 + c.charCodeAt(0))) : '');
+        let regionName;
+        try { regionName = new Intl.DisplayNames(['pt-BR'], { type: 'region' }); } catch { regionName = null; }
+        const country = (cc) => (cc ? `${flag(cc)} ${esc(regionName ? regionName.of(cc) : cc)}` : '—');
+        const LANG = { pt: 'Português', en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', it: 'Italiano', ja: '日本語', zh: '中文' };
+        const SEC = { home: 'início', about: 'sobre', experience: 'experiência', projects: 'projetos', skills: 'stack', contact: 'contato' };
+        const dur = (s) => (s == null ? '—' : s < 60 ? `${s}s` : `${Math.floor(s / 60)}m${String(s % 60).padStart(2, '0')}`);
+        const when = (iso) => {
+            const d = new Date(iso.replace(' ', 'T') + 'Z');
+            return d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+        };
+        let days = +(ls.get('painelDays') || 30);
+
+        function login(msg) {
+            app.innerHTML = `<div class="login">
+                <h1>Painel de visitas</h1>
+                <p>Cole o token do painel. Ele fica no servidor em <code>data/portfolio-painel.token</code> do doublethree-api.</p>
+                <form id="f"><input id="tk" type="password" autocomplete="off" placeholder="token" aria-label="Token do painel" required><button class="solid">Entrar</button></form>
+                <p class="msg err" role="alert">${esc(msg || '')}</p></div>`;
+            document.getElementById('f').addEventListener('submit', (e) => {
+                e.preventDefault();
+                ss.set('painelToken', document.getElementById('tk').value.trim());
+                load();
+            });
+            document.getElementById('tk').focus();
+        }
+
+        function bars(rows, label = (k) => esc(k)) {
+            if (!rows || !rows.length) return '<p class="empty">sem dados ainda</p>';
+            const max = Math.max(...rows.map((r) => r.n));
+            return `<ul>${rows.map((r) => `<li><span>${label(r.k)}</span><span>${r.n}</span><em style="--w:${(r.n / max * 100).toFixed(1)}%"></em></li>`).join('')}</ul>`;
+        }
+
+        function chart(rows) {
+            // preenche os dias sem visita para o eixo ser honesto
+            const map = new Map(rows.map((r) => [r.dia, r]));
+            const out = [];
+            for (let i = days - 1; i >= 0; i--) {
+                const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10);
+                out.push(map.get(d) || { dia: d, pv: 0, sessoes: 0 });
+            }
+            const max = Math.max(1, ...out.map((r) => r.pv));
+            return `<div class="chart" role="img" aria-label="Visualizações e sessões por dia">${out.map((r) =>
+                `<i style="height:${Math.max(2, r.pv / max * 100)}%" title="${r.dia}: ${r.pv} views · ${r.sessoes} sessões"><b style="height:${r.pv ? (r.sessoes / r.pv * 100) : 0}%"></b></i>`).join('')}</div>
+                <div class="axis"><span>${out[0].dia}</span><span>views (claro) · sessões (âmbar)</span><span>${out[out.length - 1].dia}</span></div>`;
+        }
+
+        function render(j) {
+            const t = j.totais || {};
+            const ret = j.sessoes.filter((s) => s.visitas > 1).length;
+            app.innerHTML = `
+            <header>
+                <div class="brand">samuel mauli<small>// visitas</small></div>
+                <div class="ctrl">
+                    <div class="seg" role="group" aria-label="Período">${[1, 7, 30, 90, 365].map((d) =>
+                        `<button data-d="${d}" aria-pressed="${d === days}">${d === 1 ? '24h' : d + 'd'}</button>`).join('')}</div>
+                    <button class="ghost" id="rf">Atualizar</button>
+                    <button class="ghost" id="out">Sair</button>
+                </div>
+            </header>
+            <div class="kpis">
+                <div class="kpi"><b>${t.visitantes || 0}</b><span>visitantes únicos</span></div>
+                <div class="kpi"><b>${t.sessoes || 0}</b><span>sessões</span></div>
+                <div class="kpi"><b>${t.pageviews || 0}</b><span>visualizações</span></div>
+                <div class="kpi"><b>${dur(t.tempo_medio_s)}</b><span>tempo médio</span></div>
+                <div class="kpi"><b>${t.cv || 0}</b><span>downloads do CV</span></div>
+                <div class="kpi"><b>${ret}</b><span>sessões de retorno</span></div>
+            </div>
+            <div class="grid">
+                <div class="card c8"><h2>POR DIA</h2>${chart(j.porDia)}</div>
+                <div class="card c4 bars"><h2>SEÇÕES ALCANÇADAS (sessões)</h2>${bars(j.secoes, (k) => esc(SEC[k] || k))}</div>
+                <div class="card c3 bars"><h2>PAÍSES</h2>${bars(j.paises, country)}</div>
+                <div class="card c3 bars"><h2>ORIGEM</h2>${bars([...(j.referrers || []), ...(j.utm || []).map((u) => ({ k: 'utm:' + u.k, n: u.n }))])}</div>
+                <div class="card c3 bars"><h2>IDIOMA</h2>${bars(j.idiomas, (k) => esc(LANG[k] || k))}</div>
+                <div class="card c3 bars"><h2>APARELHO · NAVEGADOR</h2>${bars([...(j.devices || []), ...(j.browsers || [])])}</div>
+                <div class="card c12"><h2>QUEM ACESSOU — últimas ${j.sessoes.length} sessões (sem IP; país pela Cloudflare)</h2>
+                    <div class="tbl"><table>
+                        <thead><tr><th>quando</th><th>país</th><th>aparelho</th><th>idioma</th><th>veio de</th><th>o que viu</th><th>tempo</th><th>ações</th></tr></thead>
+                        <tbody>${j.sessoes.map((s) => `<tr>
+                            <td class="m">${when(s.inicio)}</td>
+                            <td>${country(s.pais)}</td>
+                            <td class="m">${esc(s.device || '')} · ${esc(s.os || '')} · ${esc(s.browser || '')}</td>
+                            <td class="m">${esc(s.lang || '')}</td>
+                            <td class="m">${esc(s.referrer || (s.utm ? 'utm:' + s.utm : 'direto'))}</td>
+                            <td>${(s.secoes || '').split(',').filter(Boolean).map((x) => `<span class="chip">${esc(SEC[x] || x)}</span>`).join('') || '<span class="empty">só o topo</span>'}</td>
+                            <td class="m">${dur(s.dwell)}</td>
+                            <td>${s.cv ? '<span class="chip chip--hot">CV</span>' : ''}${s.contato ? '<span class="chip chip--hot">contato</span>' : ''}${s.visitas > 1 ? `<span class="chip chip--live">${s.visitas}ª visita</span>` : ''}</td>
+                        </tr>`).join('') || '<tr><td colspan="8" class="empty">sem sessões no período</td></tr>'}</tbody>
+                    </table></div>
+                </div>
+                <div class="card c12"><h2>MENSAGENS DO FORMULÁRIO</h2>
+                    ${j.contatos && j.contatos.length ? `<div class="tbl"><table><thead><tr><th>quando</th><th>nome</th><th>e-mail</th><th>assunto</th></tr></thead><tbody>${j.contatos.map((c) =>
+                        `<tr><td class="m">${when(c.created_at)}</td><td>${esc(c.name)}</td><td class="m">${esc(c.email)}</td><td>${esc(c.subject)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">nenhuma no período</p>'}
+                </div>
+            </div>`;
+            app.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => { days = +b.dataset.d; ls.set('painelDays', String(days)); load(); }));
+            document.getElementById('rf').addEventListener('click', load);
+            document.getElementById('out').addEventListener('click', () => { ss.set('painelToken', null); login(); });
+        }
+
+        async function load() {
+            const tk = ss.get('painelToken');
+            if (!tk) return login();
+            try {
+                const r = await fetch(`${API}/api/portfolio-stats?days=${days}`, { headers: { Authorization: `Bearer ${tk}` }, cache: 'no-store' });
+                if (r.status === 401) { ss.set('painelToken', null); return login('Token recusado.'); }
+                if (r.status === 429) return login('Muitas tentativas — espere alguns minutos.');
+                if (!r.ok) return login(`Erro ${r.status} no servidor.`);
+                render(await r.json());
+            } catch {
+                login('Sem conexão com a API.');
+            }
+        }
+        load();
+    })();
+    </script>
+</body>
+</html>

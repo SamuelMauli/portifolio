@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Samuel Mauli — CV</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0 }
+:root {
+  --accent: #f2b450;
+  --ink: #15130f;
+  --ink-2: #3b3830;
+  --ink-3: #5f5a4e;
+  --rule: #d9d4c6;
+  --font: "Schibsted Grotesk", "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "PingFang SC", "Noto Sans CJK JP", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body { font-family: var(--font); color: var(--ink); background: #fff; font-size: 8.6pt; line-height: 1.4 }
+html[lang^="ja"] body, html[lang^="zh"] body { line-height: 1.5 }
+.page { width: 210mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column; position: relative }
+.page::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4mm; background: var(--accent) }
+
+header { padding: 12mm 14mm 5mm 16mm; display: grid; grid-template-columns: 1fr auto; gap: 8mm; align-items: end; border-bottom: .5pt solid var(--ink) }
+h1 { font-size: 36pt; font-weight: 800; line-height: .98; letter-spacing: -.02em }
+.title { margin-top: 2.2mm; font-size: 12.5pt; font-weight: 500; color: var(--ink-2) }
+.title::before { content: ""; display: inline-block; width: 7mm; height: 1.6mm; background: var(--accent); margin-right: 2.4mm; vertical-align: middle; box-shadow: 0 0 0 .4pt var(--ink) }
+.contact { list-style: none; font-size: 8.6pt; text-align: right; color: var(--ink-2) }
+.contact li { line-height: 1.55 }
+
+.body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 58mm; gap: 0 8mm; padding: 6mm 14mm 10mm 16mm }
+h2 { font-size: 7.6pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); margin-bottom: 2mm; padding-bottom: 1mm; border-bottom: .5pt solid var(--rule) }
+html[lang^="ja"] h2, html[lang^="zh"] h2 { letter-spacing: .08em }
+section + section { margin-top: 5mm }
+.summary { font-size: 9.4pt; line-height: 1.45; color: var(--ink); margin-bottom: 4.6mm }
+.job { margin-bottom: 2.9mm; break-inside: avoid }
+.job__head { display: flex; justify-content: space-between; gap: 3mm; align-items: baseline }
+.job__role { font-weight: 700; font-size: 9.6pt }
+.job__co { font-weight: 500; color: var(--ink-2) }
+.job__per { font-size: 8pt; color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums }
+.job p { color: var(--ink-2); margin-top: .6mm }
+.early { margin-top: 1mm; font-size: 8.4pt; color: var(--ink-3); border-left: 1.4pt solid var(--accent); padding-left: 2mm }
+.proj { margin-bottom: 2.4mm; break-inside: avoid; color: var(--ink-2) }
+.proj b { color: var(--ink); font-weight: 700 }
+.proj .p { color: var(--ink-3) }
+.proj .arr { font-weight: 700; color: var(--ink); padding: 0 .6mm }
+aside section + section { margin-top: 5mm }
+.sg { margin-bottom: 1.8mm }
+.sg dt { font-size: 7.2pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3) }
+html[lang^="ja"] .sg dt, html[lang^="zh"] .sg dt { letter-spacing: .04em }
+.sg dd { color: var(--ink); line-height: 1.4 }
+.edu strong { display: block; font-weight: 700 }
+.edu span { color: var(--ink-3) }
+.langs { list-style: none }
+.langs li { display: flex; justify-content: space-between; border-bottom: .4pt dotted var(--rule); padding: .5mm 0 }
+.langs span { color: var(--ink-3) }
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <header>
+    <div><h1 id="name"></h1><div class="title" id="title"></div></div>
+    <ul class="contact" id="contact"></ul>
+  </header>
+  <div class="body">
+    <main>
+      <p class="summary" id="summary"></p>
+      <section><h2 id="h-exp"></h2><div id="exp"></div><p class="early" id="early"></p></section>
+      <section><h2 id="h-proj"></h2><div id="proj"></div></section>
+    </main>
+    <aside>
+      <section><h2 id="h-stack"></h2><dl id="stack"></dl></section>
+      <section class="edu"><h2 id="h-edu"></h2><div id="edu"></div></section>
+      <section><h2 id="h-lang"></h2><ul class="langs" id="langs"></ul></section>
+    </aside>
+  </div>
+</div>
+<script src="cv-i18n.js"></script>
+<script>
+(function () {
+  const q = new URLSearchParams(location.search).get("lang") || "pt";
+  const code = (CV_I18N[q] ? q : "pt");
+  const t = CV_I18N[code], c = CV_COMMON;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => s.replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+  document.documentElement.lang = t.lang;
+  document.title = c.name + " — CV";
+  $("name").textContent = c.name;
+  $("title").textContent = t.title;
+  const k = c.contact;
+  $("contact").innerHTML = [t.loc, k.email, k.phone, k.linkedin, k.github, k.site].map((x) => "<li>" + esc(x) + "</li>").join("");
+  $("summary").textContent = t.summary;
+  $("h-exp").textContent = t.h.exp; $("h-proj").textContent = t.h.proj;
+  $("h-stack").textContent = t.h.stack; $("h-edu").textContent = t.h.edu; $("h-lang").textContent = t.h.lang;
+  const per = [c.periods.ow, c.periods.dt, c.periods.gnp].map((s) => s + " — " + t.present).concat([c.periods.mei]);
+  $("exp").innerHTML = t.exp.map((e, i) =>
+    '<article class="job"><div class="job__head"><div><span class="job__role">' + esc(e[0]) + '</span> <span class="job__co">· ' + esc(e[1]) +
+    '</span></div><span class="job__per">' + per[i] + '</span></div><p>' + esc(e[2]) + '</p></article>').join("");
+  $("early").textContent = t.early + " (" + c.periods.early + ")";
+  $("proj").innerHTML = t.proj.map((p) =>
+    '<p class="proj"><b>' + esc(p[0]) + '</b> <span class="p">' + esc(p[1]) + '</span><span class="arr"> → </span>' + esc(p[2]) + '</p>').join("");
+  $("stack").innerHTML = c.stack.map((s, i) => '<div class="sg"><dt>' + esc(t.stackLabels[i]) + '</dt><dd>' + esc(s[0]) + '</dd></div>').join("");
+  $("edu").innerHTML = "<strong>" + esc(t.degree) + "</strong><span>" + esc(c.school) + "</span>";
+  $("langs").innerHTML = t.langs.map((l) => "<li>" + esc(l[0]) + "<span>" + esc(l[1]) + "</span></li>").join("");
+})();
+</script>
+</body>
+</html>

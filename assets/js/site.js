@@ -15,35 +15,98 @@
 
     /* ---------------- i18n ---------------- */
 
-    const LANGS = ['pt', 'en', 'es'];
-    const HTML_LANG = { pt: 'pt-BR', en: 'en', es: 'es' };
-    const CV = {
-        pt: 'Doc/SamuelMauli_PtBr.pdf?v=20261026',
-        en: 'Doc/SamuelMauli_en.pdf?v=20261026',
-        es: 'Doc/SamuelMauli_Es.pdf?v=20261026'
-    };
+    const LANGS = ['pt', 'en', 'es', 'fr', 'de', 'it', 'ja', 'zh'];
+    const HTML_LANG = { pt: 'pt-BR', en: 'en', es: 'es', fr: 'fr', de: 'de', it: 'it', ja: 'ja', zh: 'zh-CN' };
+    const V = '20261203';
+    const cvHref = (l) => `Doc/SamuelMauli_${l}.pdf?v=${V}`;
+    // idioma salvo > idiomas do navegador (em ordem de preferência) > inglês
     let lang = store.get('language');
     if (!LANGS.includes(lang)) {
-        const nav = (navigator.language || 'pt').slice(0, 2).toLowerCase();
-        lang = LANGS.includes(nav) ? nav : 'pt';
+        const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+        lang = prefs.map((x) => String(x).slice(0, 2).toLowerCase()).find((x) => LANGS.includes(x)) || 'en';
     }
-    const t = (k) => (translations[lang] && translations[lang][k]) ?? translations.pt[k] ?? k;
+    const t = (k) => (translations[lang] && translations[lang][k]) ?? translations.en[k] ?? translations.pt[k] ?? k;
 
-    function setLanguage(l) {
-        if (!LANGS.includes(l)) return;
-        lang = l;
-        store.set('language', l);
-        document.documentElement.lang = HTML_LANG[l];
-        $$('[data-key]').forEach((el) => {
-            const v = translations[l][el.dataset.key];
-            if (v != null) el.innerHTML = v;
+    // pt/en/es vêm no i18n.js; os demais são carregados sob demanda
+    const pending = {};
+    function ensureLang(l) {
+        if (translations[l]) return Promise.resolve();
+        if (!pending[l]) pending[l] = new Promise((res, rej) => {
+            const sc = document.createElement('script');
+            sc.src = `assets/js/i18n/${l}.js?v=${V}`;
+            sc.onload = () => (translations[l] ? res() : rej(new Error('i18n vazio: ' + l)));
+            sc.onerror = () => { delete pending[l]; rej(new Error('i18n falhou: ' + l)); };
+            document.head.appendChild(sc);
         });
-        $$('.cv-link').forEach((a) => { a.href = CV[l]; });
+        return pending[l];
+    }
+
+    /* troca com máquina de escrever em cascata: apaga o texto antigo e digita o novo,
+       de cima para baixo, só no que está na tela; o resto troca direto. */
+    const tpl = document.createElement('template');
+    const plain = (html) => { tpl.innerHTML = html; return tpl.content.textContent; };
+    let typeRun = 0;
+    function typeSwap(items) {
+        const run = ++typeRun;
+        $$('.is-typing').forEach((el) => el.classList.remove('is-typing'));
+        const vh = innerHeight, vis = [];
+        items.forEach((it) => {
+            const r = it.el.getBoundingClientRect();
+            if (r.width > 0 && r.bottom > 0 && r.top < vh && vis.length < 70) { it.top = r.top; it.left = r.left; vis.push(it); }
+            else it.el.innerHTML = it.html;
+        });
+        vis.sort((a, b) => (a.top - b.top) || (a.left - b.left));
+        return new Promise((resolve) => {
+            let left = vis.length;
+            if (!left) return resolve();
+            const finish = (it) => {
+                it.el.classList.remove('is-typing');
+                it.el.innerHTML = it.html;
+                if (--left === 0) resolve();
+            };
+            vis.forEach((it, i) => {
+                const from = it.el.textContent, to = plain(it.html);
+                const delFr = Math.min(8, Math.max(3, Math.ceil(from.length / 12)));
+                const typFr = Math.min(26, Math.max(6, Math.ceil(to.length / 4)));
+                const t0 = performance.now() + i * 1.5 * F;
+                const step = (now) => {
+                    if (run !== typeRun) return finish(it);
+                    const f = (now - t0) / F;
+                    if (f < 0) return requestAnimationFrame(step);
+                    it.el.classList.add('is-typing');
+                    if (f < delFr) it.el.textContent = from.slice(0, Math.round(from.length * (1 - f / delFr)));
+                    else if (f < delFr + typFr) it.el.textContent = to.slice(0, Math.round(to.length * ((f - delFr) / typFr)));
+                    else return finish(it);
+                    requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+            });
+        });
+    }
+
+    function applyLanguage(l, animate) {
+        lang = l;
+        document.documentElement.lang = HTML_LANG[l];
+        const items = [];
+        $$('[data-key]').forEach((el) => {
+            const v = translations[l][el.dataset.key] ?? translations.en[el.dataset.key];
+            if (v != null && el.innerHTML !== v) items.push({ el, html: v });
+        });
+        $$('.cv-link').forEach((a) => { a.href = cvHref(l); });
         $('#langCurrent').textContent = l.toUpperCase();
         $$('.lang__opt').forEach((o) => o.setAttribute('aria-checked', String(o.dataset.lang === l)));
         buildMarquee();
-        splitLead();
         refreshPeekLabels();
+        const after = () => { splitLead(); refreshPeekLabels(); };
+        if (animate && !reduce) typeSwap(items).then(() => { if (lang === l) after(); });
+        else { items.forEach((it) => { it.el.innerHTML = it.html; }); after(); }
+    }
+
+    function setLanguage(l, animate = false) {
+        if (!LANGS.includes(l)) return Promise.resolve();
+        store.set('language', l);
+        return ensureLang(l).then(() => applyLanguage(l, animate))
+            .catch(() => { if (l !== 'en') return setLanguage('en', animate); });
     }
 
     /* ---------------- loader ---------------- */
@@ -124,7 +187,7 @@
         const btn = $('#langBtn'), menu = $('#langMenu');
         const set = (open) => { btn.setAttribute('aria-expanded', String(open)); menu.classList.toggle('is-open', open); };
         btn.addEventListener('click', (e) => { e.stopPropagation(); set(!menu.classList.contains('is-open')); });
-        $$('.lang__opt', menu).forEach((o) => o.addEventListener('click', () => { setLanguage(o.dataset.lang); set(false); btn.focus(); }));
+        $$('.lang__opt', menu).forEach((o) => o.addEventListener('click', () => { set(false); btn.focus(); setLanguage(o.dataset.lang, true).then(() => track('lang')); }));
         document.addEventListener('click', (e) => { if (!menu.contains(e.target)) set(false); });
         addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
     }
@@ -564,11 +627,81 @@
         });
     }
 
+    /* ---------------- métricas first-party + consentimento ----------------
+       Sem consentimento: só contagem anônima (nada gravado no aparelho).
+       Com consentimento: id anônimo em localStorage para contar retorno.
+       GPC / Do Not Track valem como "só o essencial". O painel marca 'notrack'. */
+    const TRACK = 'https://doublethree.com.br/api/portfolio-track';
+    const rid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now().toString(36));
+    const sid = rid();
+    const born = performance.now();
+    const gpc = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
+    const offTrack = store.get('notrack') === '1' || /^(localhost|127\.)/.test(location.hostname);
+    const consent = () => (gpc ? 'essential' : store.get('consent'));
+    // GPC/DNT ligado depois do aceite: o id de retorno sai do aparelho também
+    if (gpc) { try { localStorage.removeItem('vid'); } catch { /* bloqueado */ } }
+    function track(t, extra = {}) {
+        if (offTrack) return;
+        const body = { t, s: sid, l: lang, ...extra };
+        if (consent() === 'all') {
+            let v = store.get('vid');
+            if (!v) { v = rid(); store.set('vid', v); }
+            body.v = v;
+        }
+        const data = JSON.stringify(body);
+        try {
+            if (navigator.sendBeacon && navigator.sendBeacon(TRACK, new Blob([data], { type: 'text/plain' }))) return;
+        } catch { /* cai no fetch */ }
+        fetch(TRACK, { method: 'POST', body: data, keepalive: true, mode: 'no-cors', headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+    }
+    function initAnalytics() {
+        const q = new URLSearchParams(location.search);
+        track('pv', { p: location.pathname, r: document.referrer || undefined, u: q.get('utm_source') || q.get('ref') || undefined, w: screen.width });
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((en) => en.forEach((e) => {
+                if (e.isIntersecting) { track('sec', { sec: e.target.id }); io.unobserve(e.target); }
+            }), { threshold: 0.35 });
+            $$('main section[id]').forEach((s) => io.observe(s));
+        }
+        document.addEventListener('click', (e) => {
+            const a = e.target.closest && e.target.closest('a');
+            if (!a) return;
+            if (a.classList.contains('cv-link')) track('cv');
+            else if (a.host && a.host !== location.host) track('out', { sec: (a.hostname.split('.').slice(-2, -1)[0] || '').slice(0, 40) });
+        });
+        let left = false;
+        const leave = () => { if (left) return; left = true; track('leave', { d: Math.round((performance.now() - born) / 1000) }); };
+        addEventListener('pagehide', leave);
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') leave(); else left = false; });
+    }
+
+    function initCookies() {
+        const box = $('#cookie');
+        if (!box) return;
+        const show = (on) => {
+            box.hidden = !on;
+            if (on) requestAnimationFrame(() => box.classList.add('is-in'));
+            else box.classList.remove('is-in');
+        };
+        const decide = (v) => {
+            store.set('consent', v);
+            if (v !== 'all') { try { localStorage.removeItem('vid'); } catch { /* bloqueado */ } }
+            show(false);
+        };
+        $('#ckAccept').addEventListener('click', () => decide('all'));
+        $('#ckReject').addEventListener('click', () => decide('essential'));
+        const open = $('#ckOpen');
+        if (open) open.addEventListener('click', () => { show(true); $('#ckAccept').focus(); });
+        if (!consent()) setTimeout(() => show(true), 40 * F);
+    }
+
     /* ---------------- boot ---------------- */
 
     buildStack();
     buildCovers();
-    setLanguage(lang);
+    const wanted = lang;
+    applyLanguage(translations[wanted] ? wanted : 'en', false);
+    if (!translations[wanted]) setLanguage(wanted, false);
     initHeader();
     initMenu();
     initLang();
@@ -577,6 +710,8 @@
     initClock();
     initCopy();
     initContactForm();
+    initCookies();
+    initAnalytics();
     initScrollFx();
 
     const start = () => {

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacidade e cookies — Samuel Mauli</title>
+    <meta name="description" content="Como o portfólio de Samuel Mauli mede visitas sem guardar IP, e como retirar o consentimento.">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: oklch(0.155 0.006 265); --surface: oklch(0.205 0.008 265);
+            --line: oklch(1 0 0 / 0.075); --line-2: oklch(1 0 0 / 0.16);
+            --fg: oklch(0.95 0.004 265); --fg-2: oklch(0.76 0.008 265); --fg-3: oklch(0.6 0.01 265);
+            --accent: oklch(0.82 0.145 72);
+            --font: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "PingFang SC", sans-serif;
+            --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+        }
+        * { box-sizing: border-box; margin: 0; }
+        body { background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--font); -webkit-font-smoothing: antialiased; }
+        a { color: inherit; }
+        .wrap { width: min(760px, 100% - 32px); margin-inline: auto; padding-block: clamp(2rem, 6vw, 4.5rem) 5rem; }
+        .top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: clamp(3rem, 8vw, 5rem); }
+        .brand { font-weight: 700; letter-spacing: -0.03em; text-decoration: none; font-size: 1.125rem; }
+        select { font: 500 .8125rem var(--mono); color: var(--fg-2); background: var(--surface); border: 1px solid var(--line-2); border-radius: 999px; padding: .5rem .9rem; }
+        .kicker { font: 500 .75rem var(--mono); color: var(--accent); letter-spacing: .04em; }
+        h1 { font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.02; letter-spacing: -0.04em; font-weight: 700; margin-top: .75rem; }
+        .updated { margin-top: 1rem; font: .8125rem var(--mono); color: var(--fg-3); }
+        .intro { margin-top: 2rem; font-size: 1.1875rem; line-height: 1.55; color: var(--fg); max-width: 60ch; }
+        section { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: .25rem 1rem; padding-block: 1.75rem; border-top: 1px solid var(--line); }
+        section:first-of-type { margin-top: 3rem; }
+        section span { font: .75rem var(--mono); color: var(--fg-3); padding-top: .3rem; }
+        h2 { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; }
+        section p { grid-column: 2; color: var(--fg-2); max-width: 66ch; }
+        .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 3rem; }
+        .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.2rem; border-radius: 999px; border: 1px solid var(--line-2); font: 600 .875rem var(--font); color: var(--fg); background: transparent; text-decoration: none; cursor: pointer; }
+        .btn:hover { border-color: var(--fg-2); }
+        .btn--solid { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+        .state { margin-top: 1rem; font: .8125rem var(--mono); color: var(--fg-3); min-height: 1.4em; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        @media (max-width: 560px) { section { grid-template-columns: 1fr; } section p { grid-column: 1; } }
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <div class="top">
+            <a class="brand" href="./">samuel mauli</a>
+            <select id="lang" aria-label="Idioma / Language">
+                <option value="pt">Português</option><option value="en">English</option><option value="es">Español</option>
+                <option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option>
+                <option value="ja">日本語</option><option value="zh">中文</option>
+            </select>
+        </div>
+        <p class="kicker">// privacy</p>
+        <h1 id="title"></h1>
+        <p class="updated" id="updated"></p>
+        <p class="intro" id="intro"></p>
+        <div id="sections"></div>
+        <div class="actions">
+            <button class="btn btn--solid" id="reset" type="button"></button>
+            <a class="btn" id="back" href="./"></a>
+        </div>
+        <p class="state" id="state" role="status"></p>
+    </main>
+    <script src="assets/js/privacy-i18n.js?v=20261203"></script>
+    <script>
+        (() => {
+            const P = window.PRIVACY;
+            const HTML_LANG = { pt: 'pt-BR', en: 'en', es: 'es', fr: 'fr', de: 'de', it: 'it', ja: 'ja', zh: 'zh-CN' };
+            const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+            const set = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* bloqueado */ } };
+            let lang = get('language');
+            if (!P[lang]) {
+                const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+                lang = prefs.map((x) => String(x).slice(0, 2).toLowerCase()).find((x) => P[x]) || 'en';
+            }
+            const $ = (id) => document.getElementById(id);
+            const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+            function render(l) {
+                const T = P[l] || P.en;
+                document.documentElement.lang = HTML_LANG[l] || 'en';
+                document.title = T.title + ' — Samuel Mauli';
+                $('lang').value = l;
+                $('title').textContent = T.title;
+                $('updated').textContent = T.updated;
+                $('intro').textContent = T.intro;
+                $('sections').innerHTML = T.sections.map(([h, p], i) =>
+                    `<section><span>${String(i + 1).padStart(2, '0')}</span><h2>${esc(h)}</h2><p>${esc(p)}</p></section>`).join('');
+                $('reset').textContent = T.manage;
+                $('back').textContent = T.back;
+                const c = get('consent');
+                $('state').textContent = c ? `consent: ${c}` : '';
+            }
+            $('lang').addEventListener('change', (e) => { lang = e.target.value; set('language', lang); render(lang); });
+            // "Preferências de cookies": apaga a decisão e o id anônimo; o banner reaparece no site
+            $('reset').addEventListener('click', () => { set('consent', null); set('vid', null); location.href = './#contact'; });
+            render(lang);
+        })();
+    </script>
+</body>
+</html>
