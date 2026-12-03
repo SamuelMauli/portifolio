@@ -1,6 +1,7 @@
 // Textos do CV por idioma (?lang=xx). Formato ATS: 1 coluna, experiência por vaga.
 // Fatos: só o que está no site (index.html / assets/js/i18n.js) e nos CVs aprovados pelo Samuel.
-// exp[i] = [cargo, empresa, [bullets]] — a ordem casa com common.periods.
+// exp[i] = [cargo, empresa, [bullets]]; a ordem casa com common.periods.
+// Sem travessão nos textos: o Samuel acha que deixa cara de IA.
 window.CV = {
   common: {
     name: 'Samuel Giuseppe Mauli',
@@ -11,7 +12,7 @@ window.CV = {
       github: 'github.com/SamuelMauli',
       site: 'samuelmauli.github.io/portifolio',
     },
-    periods: ['2026 – {now}', '2024 – {now}', '2025 – {now}', '2024 – 2025'],
+    periods: ['2024 – {now}', '2025 – {now}', '2024 – 2025'],
   },
 
   pt: {
@@ -20,29 +21,28 @@ window.CV = {
     loc: 'Curitiba, PR, Brasil',
     present: 'Atual',
     h: { profile: 'Perfil', exp: 'Experiência', skills: 'Competências técnicas', edu: 'Formação', lang: 'Idiomas' },
-    summary: 'Engenheiro full-stack e Tech Lead com mais de 3 anos colocando software em produção para pagamentos, jurídico, setor público, energia e logística. Construo de ponta a ponta — React/Next.js e Flutter, back-ends em Go, Python, Node.js e Java, integrações com ERPs, bancos e governo — e IA generativa (agentes, RAG, LLMs on-premise). Lidero o time e respondo pelo que vai ao ar.',
+    summary: 'Tech Lead e engenheiro full-stack. Coloco software em produção para pagamentos, jurídico, setor público, energia e logística, de ponta a ponta: React/Next.js e Flutter no front, Go, Python, Node.js e Java no back-end, integrações com ERPs, bancos e governo, e IA generativa (agentes, RAG, LLMs on-premise). Lidero o time e respondo pelo que vai ao ar.',
     exp: [
-      ['Tech Lead', 'One Way', [
-        'Priorizo o backlog, defino a arquitetura e respondo pela entrega do time em produção.',
-        'Conduzi a remediação de segurança (acesso só por VPN, SSO via OIDC) e o disaster recovery com RPO/RTO definidos e restore testado.',
-      ]],
-      ['Engenheiro Full-Stack & IA · Tech Lead', 'Doublethree', [
-        'Agentes de IA e RAG para setor público e jurídico: análise de editais, busca híbrida (BM25 + embeddings) em pgvector e LLMs na infraestrutura do cliente (vLLM, Ollama).',
-        'Modelos explicáveis de risco jurídico (XGBoost, SHAP) com limite de confiança, revisão humana e snapshots verificáveis por hash, on-premise.',
-        'Orquestração de pagamentos em Go com aprovação RBAC, PIX/CNAB 240 idempotente e auditoria; conciliação com Airflow em Kubernetes.',
-        'Certificação ambiental geoespacial: geometria de imóveis rurais × bases federais, com certificado assinado (PostGIS, FastAPI).',
-        'Tech Lead: arquitetura e roadmap com clientes, code review, CI/CD, observabilidade (Prometheus, Grafana, Loki) e DR com RTO medido de 38 min.',
+      ['Tech Lead · Engenheiro Full-Stack & IA', 'Doublethree', [
+        'Lidero o time de tecnologia: priorizo o backlog, defino arquitetura e roadmap com os clientes, faço code review e respondo pela entrega em produção.',
+        'Licitaqui: agente que lê os editais do PNCP e do Comprasnet e entrega só os que a empresa pode ganhar, citando o trecho que prova cada ponto (RAG, busca híbrida BM25 + embeddings em pgvector).',
+        'Lexis: risco processual para provisão contábil com XGBoost e SHAP, LLMs on-premise via vLLM, revisão humana abaixo de 0,70 de confiança e snapshot selado por hash.',
+        'PaymentsHub: orquestrador de pagamentos em Go com aprovação RBAC, PIX e CNAB 240 idempotentes e mTLS por banco. Conciliação de depósitos judiciais com Airflow em Kubernetes.',
+        'Terra-fy: certificado socioambiental de imóvel rural que cruza o CAR com nove bases federais em PostGIS, assinado com ICP-Brasil em menos de 5 minutos.',
+        'Wave Energia: app React Native nas duas lojas e API de 184 mil linhas com três integrações de distribuidora em contingência.',
+        'OnMe: saúde mental corporativa com app React Native, painel de RH e ML local, sem IA de terceiro. GreenChain: rastreabilidade EUDR em Hyperledger Fabric, código publicado com DOI.',
+        'Segurança e infra: acesso só por VPN, SSO via OIDC, migração de AWS para VPS, observabilidade (Prometheus, Grafana, Loki) e DR com restore testado e RTO medido de 38 min.',
       ]],
       ['Desenvolvedor de Software Pleno', 'Grupo Negócios Públicos (Vanlink)', [
-        'Microsserviços em Go, Python e Node.js da plataforma SGI/CRM/ERP — pagamentos, cobrança e fluxos financeiros, com integrações resistentes a quedas de rede.',
-        'Reestruturei a extração de documentos com LLM (modelo, chunking, validação): de 8 minutos para 10 segundos por documento.',
-        'Dois apps Flutter (responsáveis e condutores) nas lojas, com rastreamento ao vivo, geocodificação, chat, push e consentimento LGPD.',
+        'Microsserviços em Go, Python e Node.js da plataforma SGI/CRM/ERP: pagamentos, cobrança e fluxos financeiros, com integrações que aguentam queda de rede.',
+        'Extração de propostas em PDF: troquei o modelo local de 3B por um LLM maior com chunking correto e o tempo caiu de 8 minutos para 10 segundos por documento, com 5 de 5 campos certos.',
+        'Dois apps Flutter nas lojas (responsáveis e condutores): rastreamento ao vivo, geocodificação, chat, consentimento LGPD e push por FCM e APNs. Corrigi um IDOR no chat.',
       ]],
       ['Desenvolvedor Java & PHP', 'Meisters Solutions', [
-        'APIs REST (Spring Boot, Laravel) e ETL/ELT em Python para a indústria farmacêutica; gestão da qualidade com IA generativa e agente com criptografia ponta a ponta na AWS.',
+        'APIs REST em Spring Boot e Laravel e pipelines ETL/ELT em Python para a indústria farmacêutica.',
+        'BlauSight, gestão da qualidade com IA generativa, e Ballesol CareAI, agente de IA com criptografia ponta a ponta na AWS.',
       ]],
     ],
-    early: ['Início de carreira (2022 – 2023)', 'suporte N1 na Prefeitura de Curitiba (ICI), consultoria Oracle Cloud (TRI CS) e suporte técnico (Positivo).'],
     skills: [
       ['Back-end', 'Go · Python/FastAPI · Node.js/NestJS · Java/Spring Boot · PHP/Laravel · REST · gRPC · SOAP'],
       ['Front e mobile', 'React · Next.js · TypeScript · Flutter · React Native'],
@@ -60,29 +60,28 @@ window.CV = {
     loc: 'Curitiba, PR, Brazil',
     present: 'Present',
     h: { profile: 'Profile', exp: 'Experience', skills: 'Technical skills', edu: 'Education', lang: 'Languages' },
-    summary: 'Full-stack engineer and Tech Lead with 3+ years shipping production software for payments, legal, public sector, energy and logistics. I build end to end — React/Next.js and Flutter, Go, Python, Node.js and Java back ends, integrations with ERPs, banks and government — and GenAI (agents, RAG, on-prem LLMs). I lead the team and own what goes to production.',
+    summary: 'Tech Lead and full-stack engineer. I ship production software for payments, legal, public sector, energy and logistics, end to end: React/Next.js and Flutter on the front, Go, Python, Node.js and Java on the back end, integrations with ERPs, banks and government, and GenAI (agents, RAG, on-prem LLMs). I lead the team and own what goes live.',
     exp: [
-      ['Tech Lead', 'One Way', [
-        'Own backlog prioritization, architecture decisions and the team’s delivery to production.',
-        'Led the security remediation (VPN-only access, SSO via OIDC) and disaster recovery with defined RPO/RTO and tested restores.',
-      ]],
-      ['Full-Stack & AI Engineer · Tech Lead', 'Doublethree', [
-        'AI agents and RAG for public-sector and legal clients: tender analysis, hybrid search (BM25 + embeddings) on pgvector, LLMs inside the client’s infrastructure (vLLM, Ollama).',
-        'Explainable legal-risk models (XGBoost, SHAP) with confidence thresholds, human-in-the-loop and hash-verifiable snapshots, on-prem.',
-        'Payment orchestration in Go with RBAC approvals, idempotent PIX/CNAB 240 and audit trail; reconciliation with Airflow on Kubernetes.',
-        'Geospatial compliance: rural property geometries × federal environmental datasets, issuing signed certificates (PostGIS, FastAPI).',
-        'Tech Lead: architecture and roadmap with clients, code review, CI/CD, observability (Prometheus, Grafana, Loki) and DR with a measured 38-min RTO.',
+      ['Tech Lead · Full-Stack & AI Engineer', 'Doublethree', [
+        'Lead the tech team: own the backlog, set architecture and roadmap with clients, review code and answer for what reaches production.',
+        'Licitaqui: agent that reads public tenders from PNCP and Comprasnet and surfaces only the ones the company can win, quoting the passage behind each claim (RAG, BM25 + embeddings hybrid search on pgvector).',
+        'Lexis: litigation-risk scoring for accounting provisions with XGBoost and SHAP, on-prem LLMs on vLLM, human review below 0.70 confidence and hash-sealed snapshots.',
+        'PaymentsHub: Go payment orchestrator with RBAC approvals, idempotent PIX and CNAB 240, mTLS per bank. Judicial deposit reconciliation with Airflow on Kubernetes.',
+        'Terra-fy: rural property compliance certificate matching CAR geometry against nine federal datasets in PostGIS, signed with ICP-Brasil in under 5 minutes.',
+        'Wave Energia: React Native app on both stores backed by a 184k-line API with three utility integrations in failover.',
+        'OnMe: corporate mental health with a React Native app, HR dashboard and local ML, no third-party AI. GreenChain: EUDR traceability on Hyperledger Fabric, code published with a DOI.',
+        'Security and infra: VPN-only access, SSO via OIDC, AWS to VPS migration, observability (Prometheus, Grafana, Loki) and DR with tested restores and a measured 38-min RTO.',
       ]],
       ['Mid-level Software Developer', 'Grupo Negócios Públicos (Vanlink)', [
-        'Go, Python and Node.js microservices behind the SGI/CRM/ERP platform — payments, billing and financial flows, with integrations resilient to network outages.',
-        'Rebuilt LLM document extraction (model choice, chunking, field validation): from 8 minutes to 10 seconds per document.',
-        'Shipped two Flutter apps (parents and drivers) to both stores with live tracking, geocoding, chat, push and LGPD consent.',
+        'Go, Python and Node.js microservices behind the SGI/CRM/ERP platform: payments, billing and financial flows, with integrations that survive network outages.',
+        'PDF proposal extraction: swapped a local 3B model for a larger LLM with proper chunking, cutting each document from 8 minutes to 10 seconds with 5 of 5 fields right.',
+        'Two Flutter apps on both stores (parents and drivers): live tracking, geocoding, chat, LGPD consent and push via FCM and APNs. Fixed an IDOR in the chat.',
       ]],
       ['Java & PHP Developer', 'Meisters Solutions', [
-        'REST APIs (Spring Boot, Laravel) and Python ETL/ELT for pharma clients; GenAI quality management and an end-to-end-encrypted AI agent on AWS.',
+        'REST APIs in Spring Boot and Laravel and Python ETL/ELT pipelines for the pharmaceutical industry.',
+        'BlauSight, a GenAI quality management system, and Ballesol CareAI, an AI agent with end-to-end encryption on AWS.',
       ]],
     ],
-    early: ['Early career (2022 – 2023)', 'IT support at Curitiba City Hall (ICI), Oracle Cloud consulting (TRI CS) and technical support (Positivo).'],
     skills: [
       ['Back end', 'Go · Python/FastAPI · Node.js/NestJS · Java/Spring Boot · PHP/Laravel · REST · gRPC · SOAP'],
       ['Front end & mobile', 'React · Next.js · TypeScript · Flutter · React Native'],
@@ -100,29 +99,28 @@ window.CV = {
     loc: 'Curitiba, PR, Brasil',
     present: 'Actual',
     h: { profile: 'Perfil', exp: 'Experiencia', skills: 'Competencias', edu: 'Formación', lang: 'Idiomas' },
-    summary: 'Ingeniero full-stack y Tech Lead con más de 3 años llevando software a producción en pagos, jurídico, sector público, energía y logística. Construyo de punta a punta: React/Next.js y Flutter, back ends en Go, Python, Node.js y Java, integraciones con ERPs, bancos y gobierno, e IA generativa (agentes, RAG, LLMs on-premise). Lidero el equipo y respondo por lo que sale a producción.',
+    summary: 'Tech Lead e ingeniero full-stack. Llevo a producción software para pagos, jurídico, sector público, energía y logística, de punta a punta: React/Next.js y Flutter en el front, Go, Python, Node.js y Java en el back end, integraciones con ERPs, bancos y gobierno, e IA generativa (agentes, RAG, LLMs on-premise). Lidero el equipo y respondo por lo que sale a producción.',
     exp: [
-      ['Tech Lead', 'One Way', [
-        'Priorizo el backlog, defino la arquitectura y respondo por la entrega a producción.',
-        'Lideré la remediación de seguridad (solo VPN, SSO vía OIDC) y el disaster recovery con RPO/RTO definidos y restore probado.',
-      ]],
-      ['Ingeniero Full-Stack/IA · Tech Lead', 'Doublethree', [
-        'Agentes IA y RAG para sector público y jurídico: análisis de licitaciones, búsqueda híbrida (BM25 + embeddings) en pgvector, LLMs en infra del cliente (vLLM, Ollama).',
-        'Modelos explicables de riesgo jurídico (XGBoost, SHAP), con umbral de confianza, revisión humana y snapshots con hash, on-premise.',
-        'Orquestación de pagos en Go: aprobación RBAC, PIX/CNAB 240 idempotente y auditoría; conciliación con Airflow en Kubernetes.',
-        'Certificación ambiental geoespacial: geometrías de inmuebles rurales × bases federales, con certificado firmado (PostGIS, FastAPI).',
-        'Tech Lead: arquitectura y roadmap con clientes, code review, CI/CD, observabilidad (Prometheus, Grafana, Loki) y DR con RTO medido de 38 min.',
+      ['Tech Lead · Ingeniero Full-Stack/IA', 'Doublethree', [
+        'Lidero el equipo técnico: gestiono el backlog, defino arquitectura y roadmap con los clientes, reviso código y respondo por lo que llega a producción.',
+        'Licitaqui: agente que lee licitaciones públicas de PNCP y Comprasnet y muestra solo las que la empresa puede ganar, citando el pasaje que respalda cada afirmación (RAG, búsqueda híbrida BM25 + embeddings en pgvector).',
+        'Lexis: scoring de riesgo jurídico para provisiones contables con XGBoost y SHAP, LLMs on-premise en vLLM, revisión humana bajo 0,70 de confianza y snapshots sellados con hash.',
+        'PaymentsHub: orquestador de pagos en Go con aprobaciones RBAC, PIX y CNAB 240 idempotentes, mTLS por banco. Conciliación de depósitos judiciales con Airflow en Kubernetes.',
+        'Terra-fy: certificado de cumplimiento de inmuebles rurales que cruza la geometría del CAR con nueve bases federales en PostGIS, firmado con ICP-Brasil en menos de 5 minutos.',
+        'Wave Energia: app React Native en ambas tiendas sobre una API de 184 mil líneas con tres integraciones de distribuidoras en failover.',
+        'OnMe: salud mental corporativa con app React Native, panel de RR. HH. y ML local, sin IA de terceros. GreenChain: trazabilidad EUDR en Hyperledger Fabric, código publicado con DOI.',
+        'Seguridad e infra: acceso solo por VPN, SSO vía OIDC, migración de AWS a VPS, observabilidad (Prometheus, Grafana, Loki) y DR con restores probados y RTO medido de 38 min.',
       ]],
       ['Desarrollador Software Pleno', 'Grupo Negócios Públicos (Vanlink)', [
-        'Microservicios Go, Python y Node.js de la plataforma SGI/CRM/ERP: pagos, cobranza y flujos financieros, integraciones resilientes a caídas de red.',
-        'Reestructuré extracción de documentos con LLM (modelo, chunking, validación): de 8 minutos a 10 segundos por documento.',
-        'Dos apps Flutter (responsables y conductores) en tiendas: rastreo en vivo, geocodificación, chat, push y consentimiento LGPD.',
+        'Microservicios en Go, Python y Node.js detrás de la plataforma SGI/CRM/ERP: pagos, cobranza y flujos financieros, con integraciones que resisten caídas de red.',
+        'Extracción de propuestas en PDF: cambié un modelo local de 3B por un LLM mayor con chunking adecuado, y cada documento pasó de 8 minutos a 10 segundos con 5 de 5 campos correctos.',
+        'Dos apps Flutter en ambas tiendas (responsables y conductores): rastreo en vivo, geocodificación, chat, consentimiento LGPD y push vía FCM y APNs. Corregí un IDOR en el chat.',
       ]],
       ['Desarrollador Java y PHP', 'Meisters Solutions', [
-        'APIs REST (Spring Boot, Laravel) y ETL/ELT en Python para farma; calidad con IA generativa y agente cifrado E2E en AWS.',
+        'APIs REST en Spring Boot y Laravel y pipelines ETL/ELT en Python para la industria farmacéutica.',
+        'BlauSight, un sistema de gestión de calidad con IA generativa, y Ballesol CareAI, un agente de IA con cifrado de extremo a extremo en AWS.',
       ]],
     ],
-    early: ['Inicio (2022 – 2023)', 'soporte N1 en la Alcaldía de Curitiba (ICI), consultoría Oracle Cloud (TRI CS) y soporte técnico (Positivo).'],
     skills: [
       ['Back end', 'Go · Python/FastAPI · Node.js/NestJS · Java/Spring Boot · PHP/Laravel · REST · gRPC · SOAP'],
       ['Front end y móvil', 'React · Next.js · TypeScript · Flutter · React Native'],
@@ -140,29 +138,28 @@ window.CV = {
     loc: 'Curitiba, PR, Brésil',
     present: 'Présent',
     h: { profile: 'Profil', exp: 'Expérience', skills: 'Compétences', edu: 'Formation', lang: 'Langues' },
-    summary: 'Ingénieur full-stack et Tech Lead, plus de 3 ans de logiciels en production (paiements, juridique, secteur public, énergie, logistique). De bout en bout : React/Next.js, Flutter, back ends Go, Python, Node.js, Java, intégrations ERP, banques et administration, IA générative (agents, RAG, LLM on-premise). Je dirige l’équipe et réponds de la production.',
+    summary: 'Tech Lead et ingénieur full-stack. Je livre en production des logiciels pour le paiement, le juridique, le secteur public, l\'énergie et la logistique, de bout en bout : React/Next.js et Flutter, back end Go, Python, Node.js et Java, intégrations ERP, banques et administration, IA générative (agents, RAG, LLM on-premise). Je dirige l\'équipe et réponds de ce qui part en production.',
     exp: [
-      ['Tech Lead', 'One Way', [
-        'Priorisation du backlog, architecture et livraison en production de l’équipe.',
-        'Remédiation sécurité (accès VPN seul, SSO OIDC) et reprise après sinistre : RPO/RTO définis, restaurations testées.',
-      ]],
-      ['Ingénieur Full-Stack/IA · Tech Lead', 'Doublethree', [
-        'Agents IA et RAG (public et juridique) : analyse d’appels d’offres, recherche hybride BM25 + embeddings sur pgvector, LLM chez le client (vLLM, Ollama).',
-        'Modèles explicables de risque juridique (XGBoost, SHAP), seuil de confiance, revue humaine, snapshots hachés, on-premise.',
-        'Orchestration des paiements en Go : approbations RBAC, PIX/CNAB 240 idempotent, audit ; réconciliation Airflow sur Kubernetes.',
-        'Conformité géospatiale : géométries de propriétés rurales × bases fédérales, certificats signés (PostGIS, FastAPI).',
-        'Tech Lead : architecture et roadmap clients, revue de code, CI/CD, observabilité (Prometheus, Grafana, Loki), PRA, RTO mesuré 38 min.',
+      ['Tech Lead · Ingénieur Full-Stack/IA', 'Doublethree', [
+        'Je dirige l\'équipe technique : backlog, architecture et roadmap avec les clients, revue de code, et je réponds de ce qui part en production.',
+        'Licitaqui : agent qui lit les appels d\'offres du PNCP et de Comprasnet et ne remonte que ceux que l\'entreprise peut gagner, en citant le passage derrière chaque affirmation (RAG, recherche hybride BM25 + embeddings sur pgvector).',
+        'Lexis : scoring du risque contentieux pour les provisions comptables avec XGBoost et SHAP, LLM on-premise sur vLLM, revue humaine sous 0,70 de confiance et snapshots scellés par hash.',
+        'PaymentsHub : orchestrateur de paiements en Go, validations RBAC, PIX et CNAB 240 idempotents, mTLS par banque. Rapprochement des dépôts judiciaires avec Airflow sur Kubernetes.',
+        'Terra-fy : certificat de conformité des propriétés rurales croisant la géométrie du CAR et neuf bases fédérales dans PostGIS, signé ICP-Brasil en moins de 5 minutes.',
+        'Wave Energia : app React Native sur les deux stores, API de 184 000 lignes, trois intégrations de distributeurs en failover.',
+        'OnMe : santé mentale en entreprise, app React Native, tableau de bord RH et ML local, sans IA tierce. GreenChain : traçabilité EUDR sur Hyperledger Fabric, code publié avec un DOI.',
+        'Sécurité et infra : accès VPN seul, SSO via OIDC, migration AWS vers VPS, observabilité (Prometheus, Grafana, Loki), DR avec restaurations testées et RTO mesuré de 38 min.',
       ]],
       ['Développeur Confirmé', 'Grupo Negócios Públicos (Vanlink)', [
-        'Microservices Go, Python et Node.js de la plateforme SGI/CRM/ERP : paiements, facturation, flux financiers, intégrations résilientes aux coupures.',
-        'Refonte extraction documentaire LLM (modèle, chunking, validation) : de 8 minutes à 10 secondes par document.',
-        'Deux apps Flutter (responsables et chauffeurs) sur les stores : suivi en direct, géocodage, chat, push, consentement LGPD.',
+        'Microservices Go, Python et Node.js de la plateforme SGI/CRM/ERP : paiements, facturation et flux financiers, avec des intégrations résistantes aux coupures réseau.',
+        'Extraction de propositions PDF : modèle local 3B remplacé par un LLM plus grand avec chunking adapté, de 8 minutes à 10 secondes par document, 5 champs sur 5 corrects.',
+        'Deux apps Flutter sur les deux stores (parents et conducteurs) : suivi en direct, géocodage, chat, consentement LGPD, push FCM et APNs. IDOR du chat corrigée.',
       ]],
       ['Développeur Java & PHP', 'Meisters Solutions', [
-        'APIs REST (Spring Boot, Laravel), ETL/ELT Python pour la pharma ; qualité par IA générative, agent chiffré E2E sur AWS.',
+        'APIs REST en Spring Boot et Laravel et pipelines ETL/ELT Python pour l\'industrie pharmaceutique.',
+        'BlauSight, gestion de la qualité en IA générative, et Ballesol CareAI, agent IA chiffré de bout en bout sur AWS.',
       ]],
     ],
-    early: ['Débuts (2022 – 2023)', 'support N1 mairie de Curitiba (ICI), conseil Oracle Cloud (TRI CS), support technique (Positivo).'],
     skills: [
       ['Back end', 'Go · Python/FastAPI · Node.js/NestJS · Java/Spring Boot · PHP/Laravel · REST · gRPC · SOAP'],
       ['Front end & mobile', 'React · Next.js · TypeScript · Flutter · React Native'],
@@ -180,29 +177,28 @@ window.CV = {
     loc: 'Curitiba, PR, Brasilien',
     present: 'heute',
     h: { profile: 'Profil', exp: 'Berufserfahrung', skills: 'Technische Kenntnisse', edu: 'Ausbildung', lang: 'Sprachen' },
-    summary: 'Full-Stack-Ingenieur und Tech Lead, 3+ Jahre Software in Produktion (Zahlungen, Recht, öffentlicher Sektor, Energie, Logistik). End-to-End: React/Next.js, Flutter, Back Ends in Go, Python, Node.js, Java, Integrationen mit ERPs, Banken, Behörden, generative KI (Agenten, RAG, On-Prem-LLMs). Ich führe das Team und verantworte, was live geht.',
+    summary: 'Tech Lead und Full-Stack-Ingenieur. Ich bringe Software für Zahlungsverkehr, Recht, öffentlichen Sektor, Energie und Logistik live, Ende zu Ende: React/Next.js und Flutter im Frontend, Go, Python, Node.js und Java im Backend, Anbindungen an ERPs, Banken und Behörden sowie generative KI (Agents, RAG, On-Prem-LLMs). Ich führe das Team und verantworte, was in Produktion geht.',
     exp: [
-      ['Tech Lead', 'One Way', [
-        'Backlog-Priorisierung, Architektur und Auslieferung des Teams in Produktion.',
-        'Sicherheitsremediation (nur VPN, SSO via OIDC) und Disaster Recovery mit definiertem RPO/RTO und getesteten Restores.',
-      ]],
-      ['Full-Stack/KI-Ingenieur · Tech Lead', 'Doublethree', [
-        'KI-Agenten und RAG für öffentlichen Sektor und Recht: Ausschreibungen, Hybridsuche (BM25 + Embeddings) auf pgvector, LLMs bei Kunden (vLLM, Ollama).',
-        'Erklärbare Rechtsrisikomodelle (XGBoost, SHAP) mit Konfidenzschwelle, menschlicher Prüfung und hash-prüfbaren Snapshots, On-Prem.',
-        'Zahlungsorchestrierung in Go mit RBAC-Freigaben, idempotentem PIX/CNAB 240 und Audit; Abgleich mit Airflow auf Kubernetes.',
-        'Geospatial-Compliance: Geometrien ländlicher Grundstücke × Bundesdatensätze, signierte Zertifikate (PostGIS, FastAPI).',
-        'Tech Lead: Architektur und Roadmap mit Kunden, Code Review, CI/CD, Observability (Prometheus, Grafana, Loki), DR mit gemessenem RTO von 38 Min.',
+      ['Tech Lead · Full-Stack/KI-Ingenieur', 'Doublethree', [
+        'Leitung des Tech-Teams: Backlog, Architektur und Roadmap mit Kunden, Code-Reviews, Verantwortung für alles in Produktion.',
+        'Licitaqui: Agent, der öffentliche Ausschreibungen von PNCP und Comprasnet liest und nur die zeigt, die das Unternehmen gewinnen kann, mit Zitat der Stelle hinter jeder Aussage (RAG, hybride Suche BM25 + Embeddings auf pgvector).',
+        'Lexis: Prozessrisiko-Scoring für bilanzielle Rückstellungen mit XGBoost und SHAP, On-Prem-LLMs auf vLLM, menschliche Prüfung unter 0,70 Konfidenz und hash-versiegelte Snapshots.',
+        'PaymentsHub: Zahlungsorchestrator in Go mit RBAC-Freigaben, idempotentem PIX und CNAB 240, mTLS pro Bank. Abgleich gerichtlicher Hinterlegungen mit Airflow auf Kubernetes.',
+        'Terra-fy: Compliance-Zertifikat für ländliche Grundstücke, das die CAR-Geometrie mit neun Bundesdatensätzen in PostGIS abgleicht und in unter 5 Minuten mit ICP-Brasil signiert.',
+        'Wave Energia: React-Native-App in beiden Stores, API mit 184.000 Zeilen, drei Versorger-Anbindungen im Failover.',
+        'OnMe: betriebliche mentale Gesundheit mit React-Native-App, HR-Dashboard und lokalem ML, ohne KI von Drittanbietern. GreenChain: EUDR-Rückverfolgbarkeit auf Hyperledger Fabric, Code mit DOI veröffentlicht.',
+        'Sicherheit und Infra: Zugang nur per VPN, SSO über OIDC, AWS-zu-VPS-Migration, Observability (Prometheus, Grafana, Loki), DR mit getesteten Restores und gemessener RTO von 38 Min.',
       ]],
       ['Software-Entwickler (Pleno)', 'Grupo Negócios Públicos (Vanlink)', [
-        'Microservices in Go, Python und Node.js der SGI/CRM/ERP-Plattform: Zahlungen, Abrechnung, Finanzflüsse, Integrationen robust gegen Netzausfälle.',
-        'LLM-Dokumentenextraktion neu aufgebaut (Modell, Chunking, Validierung): von 8 Minuten auf 10 Sekunden pro Dokument.',
-        'Zwei Flutter-Apps (Eltern und Fahrer) in beiden Stores: Live-Tracking, Geocoding, Chat, Push, LGPD-Einwilligung.',
+        'Microservices in Go, Python und Node.js hinter der SGI/CRM/ERP-Plattform: Zahlungen, Abrechnung und Finanzflüsse, mit Anbindungen, die Netzausfälle überstehen.',
+        'Extraktion aus PDF-Angeboten: lokales 3B-Modell durch größeres LLM mit sauberem Chunking ersetzt, 8 Minuten auf 10 Sekunden pro Dokument, 5 von 5 Feldern korrekt.',
+        'Zwei Flutter-Apps in beiden Stores (Eltern und Fahrer): Live-Tracking, Geocoding, Chat, LGPD-Einwilligung und Push über FCM und APNs. Eine IDOR im Chat behoben.',
       ]],
       ['Java- & PHP-Entwickler', 'Meisters Solutions', [
-        'REST-APIs (Spring Boot, Laravel), ETL/ELT in Python für Pharma; KI-Qualität, E2E-verschlüsselter Agent auf AWS.',
+        'REST-APIs in Spring Boot und Laravel sowie Python-ETL/ELT-Pipelines für die Pharmaindustrie.',
+        'BlauSight, ein GenAI-Qualitätsmanagementsystem, und Ballesol CareAI, ein KI-Agent mit Ende-zu-Ende-Verschlüsselung auf AWS.',
       ]],
     ],
-    early: ['Einstieg (2022 – 2023)', 'IT-Support Stadt Curitiba (ICI), Oracle-Cloud-Beratung (TRI CS) und technischer Support (Positivo).'],
     skills: [
       ['Back End', 'Go · Python/FastAPI · Node.js/NestJS · Java/Spring Boot · PHP/Laravel · REST · gRPC · SOAP'],
       ['Front End & Mobile', 'React · Next.js · TypeScript · Flutter · React Native'],
@@ -220,29 +216,28 @@ window.CV = {
     loc: 'Curitiba, PR, Brasile',
     present: 'Presente',
     h: { profile: 'Profilo', exp: 'Esperienza', skills: 'Competenze', edu: 'Formazione', lang: 'Lingue' },
-    summary: 'Ingegnere full-stack e Tech Lead, 3+ anni di software in produzione (pagamenti, legale, PA, energia, logistica). End to end: React/Next.js, Flutter, back end in Go, Python, Node.js, Java, integrazioni con ERP, banche, enti pubblici, IA generativa (agenti, RAG, LLM on-premise). Guido il team e rispondo di ciò che va in produzione.',
+    summary: 'Tech Lead e ingegnere full-stack. Porto in produzione software per pagamenti, legale, settore pubblico, energia e logistica, end to end: React/Next.js e Flutter sul front, Go, Python, Node.js e Java sul back end, integrazioni con ERP, banche e pubblica amministrazione, e GenAI (agenti, RAG, LLM on-premise). Guido il team e rispondo di ciò che va in produzione.',
     exp: [
-      ['Tech Lead', 'One Way', [
-        'Priorità del backlog, decisioni architetturali e consegna in produzione del team.',
-        'Remediation di sicurezza (solo VPN, SSO via OIDC) e disaster recovery con RPO/RTO definiti e restore testati.',
-      ]],
-      ['Ingegnere Full-Stack/IA · Tech Lead', 'Doublethree', [
-        'Agenti IA e RAG per PA e legale: analisi di bandi, ricerca ibrida (BM25 + embeddings) su pgvector, LLM nell’infrastruttura del cliente (vLLM, Ollama).',
-        'Modelli spiegabili di rischio legale (XGBoost, SHAP), soglia di confidenza, revisione umana, snapshot con hash, on-premise.',
-        'Orchestrazione pagamenti in Go: approvazioni RBAC, PIX/CNAB 240 idempotente, audit; riconciliazione Airflow su Kubernetes.',
-        'Certificazione geospaziale: geometrie di immobili rurali × banche dati federali, certificati firmati (PostGIS, FastAPI).',
-        'Tech Lead: architettura e roadmap con i clienti, code review, CI/CD, osservabilità (Prometheus, Grafana, Loki) e DR con RTO misurato di 38 min.',
+      ['Tech Lead · Ingegnere Full-Stack/IA', 'Doublethree', [
+        'Guido il team tecnico: gestisco il backlog, definisco architettura e roadmap con i clienti, faccio code review e rispondo di ciò che arriva in produzione.',
+        'Licitaqui: agente che legge i bandi pubblici di PNCP e Comprasnet e mostra solo quelli che l\'azienda può vincere, citando il passaggio che sostiene ogni affermazione (RAG, ricerca ibrida BM25 + embeddings su pgvector).',
+        'Lexis: scoring del rischio contenzioso per gli accantonamenti contabili con XGBoost e SHAP, LLM on-premise su vLLM, revisione umana sotto 0,70 di confidenza e snapshot sigillati con hash.',
+        'PaymentsHub: orchestratore di pagamenti in Go con approvazioni RBAC, PIX e CNAB 240 idempotenti, mTLS per banca. Riconciliazione dei depositi giudiziari con Airflow su Kubernetes.',
+        'Terra-fy: certificato di conformità per immobili rurali che incrocia la geometria del CAR con nove basi dati federali in PostGIS, firmato con ICP-Brasil in meno di 5 minuti.',
+        'Wave Energia: app React Native su entrambi gli store, con un\'API da 184 mila righe e tre integrazioni di distributori in failover.',
+        'OnMe: salute mentale aziendale con app React Native, dashboard HR e ML locale, senza IA di terzi. GreenChain: tracciabilità EUDR su Hyperledger Fabric, codice pubblicato con DOI.',
+        'Sicurezza e infra: accesso solo via VPN, SSO tramite OIDC, migrazione da AWS a VPS, osservabilità (Prometheus, Grafana, Loki) e DR con restore testati e RTO misurato di 38 min.',
       ]],
       ['Sviluppatore Software Pleno', 'Grupo Negócios Públicos (Vanlink)', [
-        'Microservizi Go, Python e Node.js della piattaforma SGI/CRM/ERP: pagamenti, fatturazione, flussi finanziari, integrazioni resilienti.',
-        'Riprogettata l’estrazione documenti con LLM (modello, chunking, validazione): da 8 minuti a 10 secondi per documento.',
-        'Due app Flutter (genitori e autisti) sugli store: tracking live, geocoding, chat, push e consenso LGPD.',
+        'Microservizi in Go, Python e Node.js dietro la piattaforma SGI/CRM/ERP: pagamenti, fatturazione e flussi finanziari, con integrazioni che reggono i cali di rete.',
+        'Estrazione da proposte PDF: ho sostituito un modello locale da 3B con un LLM più grande e un chunking adeguato, portando ogni documento da 8 minuti a 10 secondi con 5 campi su 5 corretti.',
+        'Due app Flutter su entrambi gli store (genitori e autisti): tracciamento in tempo reale, geocoding, chat, consenso LGPD e push via FCM e APNs. Ho corretto una IDOR nella chat.',
       ]],
       ['Sviluppatore Java & PHP', 'Meisters Solutions', [
-        'API REST (Spring Boot, Laravel) e ETL/ELT Python per farmaceutica; qualità con IA generativa e agente E2E su AWS.',
+        'API REST in Spring Boot e Laravel e pipeline ETL/ELT in Python per l\'industria farmaceutica.',
+        'BlauSight, un sistema di gestione della qualità basato su GenAI, e Ballesol CareAI, un agente IA con cifratura end-to-end su AWS.',
       ]],
     ],
-    early: ['Esordio (2022 – 2023)', 'supporto N1 al Comune di Curitiba (ICI), consulenza Oracle Cloud (TRI CS) e supporto tecnico (Positivo).'],
     skills: [
       ['Back end', 'Go · Python/FastAPI · Node.js/NestJS · Java/Spring Boot · PHP/Laravel · REST · gRPC · SOAP'],
       ['Front end & mobile', 'React · Next.js · TypeScript · Flutter · React Native'],
@@ -260,29 +255,28 @@ window.CV = {
     loc: 'ブラジル・パラナ州クリチバ',
     present: '現在',
     h: { profile: '概要', exp: '職歴', skills: '技術スキル', edu: '学歴', lang: '言語' },
-    summary: '3年以上、決済・法務・公共・エネルギー・物流分野で本番ソフトウェアを提供してきたフルスタックエンジニア兼Tech Lead。React/Next.js・Flutter、Go・Python・Node.js・Javaによるバックエンド、ERP・銀行・行政との連携、生成AI（エージェント、RAG、オンプレミスLLM）まで一貫して構築。チームを率い、本番リリースに責任を持つ。',
+    summary: 'Tech Leadとして、フルスタックエンジニアを務めています。決済、法務、公共、エネルギー、物流向けの本番ソフトウェアを一貫して手がけています。フロントはReact/Next.jsとFlutter、バックエンドはGo、Python、Node.js、Java、ERP・銀行・行政との連携、そして生成AI（エージェント、RAG、オンプレミスLLM）まで担当します。チームを率い、本番にリリースするものに責任を持ちます。',
     exp: [
-      ['Tech Lead', 'One Way', [
-        'バックログの優先順位付け、アーキテクチャ決定、チームの本番デリバリーに責任を持つ。',
-        'セキュリティ是正（VPNのみのアクセス、OIDCによるSSO）と、RPO/RTOを定義し復旧テストを実施した災害復旧を主導。',
-      ]],
-      ['フルスタック＆AIエンジニア · Tech Lead', 'Doublethree', [
-        'RAGとAIエージェントを公共・法務向けに提供：入札書類の分析、pgvector上のハイブリッド検索（BM25 + embeddings）、顧客基盤でのLLM（vLLM、Ollama）。',
-        '説明可能な法務リスクモデル（XGBoost、SHAP）。信頼度しきい値、人による確認、ハッシュ検証可能なスナップショットをオンプレミスで実装。',
-        'Goによる決済オーケストレーション：RBAC承認、冪等なPIX/CNAB 240、監査証跡。Kubernetes上のAirflowで照合。',
-        '地理空間コンプライアンス：農村地所の形状×連邦環境データ、署名付き証明書の発行（PostGIS、FastAPI）。',
-        'Tech Lead：顧客とのアーキテクチャ・ロードマップ策定、コードレビュー、CI/CD、可観測性（Prometheus、Grafana、Loki）、計測済みRTO 38分のDR。',
+      ['Tech Lead · フルスタック＆AIエンジニア', 'Doublethree', [
+        '技術チームを率い、バックログの管理、顧客とのアーキテクチャ・ロードマップ策定、コードレビューを担当し、本番に出るものに責任を持つ。',
+        'Licitaqui：PNCPとComprasnetの公共入札を読み込み、自社が勝てる案件だけを抽出するエージェント。各主張の根拠となる箇所を引用する（RAG、pgvectorでのBM25＋埋め込みのハイブリッド検索）。',
+        'Lexis：会計引当金の訴訟リスクをXGBoostとSHAPでスコアリング。vLLM上のオンプレミスLLM、信頼度0.70未満は人間がレビュー、ハッシュで封印したスナップショット。',
+        'PaymentsHub：GoによるRBAC承認付き決済オーケストレーター。冪等なPIXとCNAB 240、銀行ごとのmTLS。KubernetesのAirflowで裁判所供託金を照合。',
+        'Terra-fy：CARのジオメトリを9つの連邦データセットとPostGISで突き合わせる農村不動産のコンプライアンス証明書。ICP-Brasilで署名し、5分未満で発行。',
+        'Wave Energia：両ストアで公開のReact Nativeアプリ。18.4万行のAPIを基盤に、3社の電力会社連携をフェイルオーバーで運用。',
+        'OnMe：React Nativeアプリ、人事ダッシュボード、ローカルMLによる企業向けメンタルヘルス（外部AIは不使用）。GreenChain：Hyperledger FabricによるEUDRトレーサビリティ。コードはDOI付きで公開。',
+        'セキュリティとインフラ：VPN限定アクセス、OIDCによるSSO、AWSからVPSへの移行、可観測性（Prometheus、Grafana、Loki）、復元テスト済みでRTO実測38分のDR。',
       ]],
       ['ソフトウェア開発者（中堅）', 'Grupo Negócios Públicos (Vanlink)', [
-        'SGI/CRM/ERPプラットフォームを支えるGo・Python・Node.jsのマイクロサービス：決済、請求、財務フロー。ネットワーク障害に強い連携。',
-        'LLMによる文書抽出を再構築（モデル選定、チャンキング、検証）：1文書あたり8分から10秒へ短縮。',
-        'Flutterアプリ2本（保護者・ドライバー）をストアに公開：リアルタイム追跡、ジオコーディング、チャット、プッシュ、LGPD同意管理。',
+        'SGI/CRM/ERPプラットフォームを支えるGo、Python、Node.jsのマイクロサービス。決済、請求、財務フローを担当し、ネットワーク障害に耐える連携を実装。',
+        'PDF提案書の抽出：ローカルの3Bモデルを、適切なチャンク分割を施した大型LLMに置き換え、1文書あたり8分から10秒に短縮。5項目すべてで正解。',
+        '両ストアで公開の2つのFlutterアプリ（保護者向けとドライバー向け）：リアルタイム追跡、ジオコーディング、チャット、LGPD同意、FCMとAPNsによるプッシュ。チャットのIDORを修正。',
       ]],
       ['Java・PHP開発者', 'Meisters Solutions', [
-        'REST API（Spring Boot、Laravel）とPythonによるETL/ELT（製薬業界向け）。生成AIによる品質管理と、AWS上のエンドツーエンド暗号化AIエージェント。',
+        '製薬業界向けに、Spring BootとLaravelのREST API、PythonのETL/ELTパイプラインを開発。',
+        '生成AIによる品質管理システムBlauSightと、AWS上でエンドツーエンド暗号化したAIエージェントBallesol CareAIを開発。',
       ]],
     ],
-    early: ['キャリア初期（2022～2023）', 'Curitiba市役所（ICI）でのN1サポート、Oracle Cloudコンサルティング（TRI CS）、技術サポート（Positivo）。'],
     skills: [
       ['バックエンド', 'Go · Python/FastAPI · Node.js/NestJS · Java/Spring Boot · PHP/Laravel · REST · gRPC · SOAP'],
       ['フロント・モバイル', 'React · Next.js · TypeScript · Flutter · React Native'],
@@ -300,29 +294,28 @@ window.CV = {
     loc: '巴西巴拉那州库里蒂巴',
     present: '至今',
     h: { profile: '个人简介', exp: '工作经历', skills: '专业技能', edu: '教育背景', lang: '语言' },
-    summary: '全栈工程师兼 Tech Lead，3年以上为支付、法律、公共部门、能源和物流行业交付生产级软件。端到端构建：React/Next.js 与 Flutter，Go、Python、Node.js 和 Java 后端，与 ERP、银行及政府系统集成，以及生成式 AI（智能体、RAG、本地部署 LLM）。带领团队，对上线产品负责。',
+    summary: 'Tech Lead 兼全栈工程师。我端到端交付支付、法律、公共部门、能源和物流领域的生产级软件：前端用 React/Next.js 和 Flutter，后端用 Go、Python、Node.js 和 Java，对接 ERP、银行和政府系统，并做生成式 AI（智能体、RAG、本地部署 LLM）。我带领团队，对上线的一切负责。',
     exp: [
-      ['Tech Lead', 'One Way', [
-        '负责需求优先级、架构决策及团队的生产交付。',
-        '主导安全整改（仅限 VPN 访问、基于 OIDC 的 SSO）及灾备体系，明确 RPO/RTO 并完成恢复测试。',
-      ]],
-      ['全栈与 AI 工程师 · Tech Lead', 'Doublethree', [
-        '面向公共部门和法律客户的 AI 智能体与 RAG：招标文件分析、pgvector 上的混合检索（BM25 + embeddings），以及客户基础设施内的 LLM（vLLM、Ollama）。',
-        '可解释的法律风险模型（XGBoost、SHAP），含置信度阈值、人工复核及可按哈希校验的快照，本地部署。',
-        'Go 支付编排：RBAC 审批、幂等的 PIX/CNAB 240 与审计；基于 Kubernetes 上的 Airflow 对账。',
-        '地理空间合规：农村地产几何数据与联邦环境数据库比对，签发带签名的证书（PostGIS、FastAPI）。',
-        'Tech Lead：与客户共同制定架构与路线图，代码评审，CI/CD，可观测性（Prometheus、Grafana、Loki），以及实测 RTO 为 38 分钟的灾备。',
+      ['Tech Lead · 全栈与 AI 工程师', 'Doublethree', [
+        '带领技术团队：管理待办事项，与客户一起确定架构和路线图，做代码评审，并对上线内容负责。',
+        'Licitaqui：读取 PNCP 和 Comprasnet 公开招标的智能体，只呈现公司能中标的项目，并引用支撑每项结论的原文段落（RAG，基于 pgvector 的 BM25 + embeddings 混合检索）。',
+        'Lexis：用 XGBoost 和 SHAP 为会计准备金做诉讼风险评分，LLM 本地部署在 vLLM 上，置信度低于 0.70 转人工复核，快照用哈希封存。',
+        'PaymentsHub：Go 编写的支付编排器，含 RBAC 审批、幂等的 PIX 与 CNAB 240、按银行配置 mTLS。用 Kubernetes 上的 Airflow 对账司法保证金。',
+        'Terra-fy：农村地产合规证书，在 PostGIS 中将 CAR 几何数据与九个联邦数据集比对，用 ICP-Brasil 签名，5 分钟内完成。',
+        'Wave Energia：已上架两大应用商店的 React Native 应用，后端是 18.4 万行代码的 API，接入三家电力公司并支持故障切换。',
+        'OnMe：企业心理健康产品，含 React Native 应用、HR 看板和本地 ML，不使用第三方 AI。GreenChain：基于 Hyperledger Fabric 的 EUDR 溯源，代码已带 DOI 公开发布。',
+        '安全与基础设施：仅限 VPN 访问、OIDC 单点登录、从 AWS 迁移到 VPS、可观测性（Prometheus、Grafana、Loki），以及已验证恢复、实测 RTO 为 38 分钟的灾备。',
       ]],
       ['中级软件开发工程师', 'Grupo Negócios Públicos (Vanlink)', [
-        'SGI/CRM/ERP 平台背后的 Go、Python 和 Node.js 微服务：支付、计费和财务流程，集成可抵御网络中断。',
-        '重构 LLM 文档提取（模型、分块、校验）：每份文档从 8 分钟降至 10 秒。',
-        '两款 Flutter 应用（家长与司机）上架两大商店：实时追踪、地理编码、聊天、推送及 LGPD 同意。',
+        'SGI/CRM/ERP 平台背后的 Go、Python 和 Node.js 微服务：支付、计费和财务流程，集成能扛住网络中断。',
+        'PDF 报价单提取：把本地 3B 模型换成更大的 LLM 并做好分块，每份文档从 8 分钟降到 10 秒，5 个字段全部正确。',
+        '两款已上架两大应用商店的 Flutter 应用（家长端和司机端）：实时追踪、地理编码、聊天、LGPD 同意以及通过 FCM 和 APNs 的推送。修复了聊天中的 IDOR 漏洞。',
       ]],
       ['Java 与 PHP 开发工程师', 'Meisters Solutions', [
-        'Spring Boot、Laravel 的 REST API，以及面向制药客户的 Python ETL/ELT；生成式 AI 质量管理，以及 AWS 上端到端加密的 AI 智能体。',
+        '为制药行业开发 Spring Boot 和 Laravel 的 REST API 以及 Python ETL/ELT 管道。',
+        'BlauSight（生成式 AI 质量管理系统）和 Ballesol CareAI（在 AWS 上端到端加密的 AI 智能体）。',
       ]],
     ],
-    early: ['职业起步（2022 – 2023）', '库里蒂巴市政厅（ICI）N1 技术支持、Oracle Cloud 咨询（TRI CS）及技术支持（Positivo）。'],
     skills: [
       ['后端', 'Go · Python/FastAPI · Node.js/NestJS · Java/Spring Boot · PHP/Laravel · REST · gRPC · SOAP'],
       ['前端与移动端', 'React · Next.js · TypeScript · Flutter · React Native'],

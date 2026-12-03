@@ -95,10 +95,10 @@
         const flag = (cc) => (cc && /^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(...[...cc].map((c) => 127397 + c.charCodeAt(0))) : '');
         let regionName;
         try { regionName = new Intl.DisplayNames(['pt-BR'], { type: 'region' }); } catch { regionName = null; }
-        const country = (cc) => (cc ? `${flag(cc)} ${esc(regionName ? regionName.of(cc) : cc)}` : '—');
+        const country = (cc) => (cc ? `${flag(cc)} ${esc(regionName ? regionName.of(cc) : cc)}` : '–');
         const LANG = { pt: 'Português', en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', it: 'Italiano', ja: '日本語', zh: '中文' };
         const SEC = { home: 'início', about: 'sobre', experience: 'experiência', projects: 'projetos', skills: 'stack', contact: 'contato' };
-        const dur = (s) => (s == null ? '—' : s < 60 ? `${s}s` : `${Math.floor(s / 60)}m${String(s % 60).padStart(2, '0')}`);
+        const dur = (s) => (s == null ? '–' : s < 60 ? `${s}s` : `${Math.floor(s / 60)}m${String(s % 60).padStart(2, '0')}`);
         const when = (iso) => {
             const d = new Date(iso.replace(' ', 'T') + 'Z');
             return d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
@@ -167,7 +167,7 @@
                 <div class="card c3 bars"><h2>ORIGEM</h2>${bars([...(j.referrers || []), ...(j.utm || []).map((u) => ({ k: 'utm:' + u.k, n: u.n }))])}</div>
                 <div class="card c3 bars"><h2>IDIOMA</h2>${bars(j.idiomas, (k) => esc(LANG[k] || k))}</div>
                 <div class="card c3 bars"><h2>APARELHO · NAVEGADOR</h2>${bars([...(j.devices || []), ...(j.browsers || [])])}</div>
-                <div class="card c12"><h2>QUEM ACESSOU — últimas ${j.sessoes.length} sessões (sem IP; país pela Cloudflare)</h2>
+                <div class="card c12"><h2>QUEM ACESSOU: últimas ${j.sessoes.length} sessões (sem IP; país pela Cloudflare)</h2>
                     <div class="tbl"><table>
                         <thead><tr><th>quando</th><th>país</th><th>aparelho</th><th>idioma</th><th>veio de</th><th>o que viu</th><th>tempo</th><th>ações</th></tr></thead>
                         <tbody>${j.sessoes.map((s) => `<tr>
@@ -198,7 +198,7 @@
             try {
                 const r = await fetch(`${API}/api/portfolio-stats?days=${days}`, { headers: { Authorization: `Bearer ${tk}` }, cache: 'no-store' });
                 if (r.status === 401) { ss.set('painelToken', null); return login('Token recusado.'); }
-                if (r.status === 429) return login('Muitas tentativas — espere alguns minutos.');
+                if (r.status === 429) return login('Muitas tentativas. Espere alguns minutos.');
                 if (!r.ok) return login(`Erro ${r.status} no servidor.`);
                 render(await r.json());
             } catch {

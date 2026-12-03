@@ -1,5 +1,5 @@
 /* =========================================================
-   Samuel Mauli — portfólio (redesign 12/2026)
+   Samuel Mauli, portfólio (redesign 12/2026)
    Monocromático frio + um acento quente. Movimento em frames (30fps).
    ========================================================= */
 
@@ -18,7 +18,7 @@
     --fg-2: oklch(0.76 0.008 265);
     --fg-3: oklch(0.6 0.01 265);
 
-    /* único acento: âmbar de lâmpada de sódio — usado com parcimônia */
+    /* único acento: âmbar de lâmpada de sódio, usado com parcimônia */
     --accent: oklch(0.82 0.145 72);
     --live: oklch(0.8 0.16 155);
 
@@ -779,17 +779,6 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
 .loader__ascii { font-family: var(--mono); font-size: .8125rem; color: var(--fg-3); white-space: pre; }
 .loader__ascii b { font-weight: 400; color: var(--fg); }
 
-/* ---------- início de carreira (compacto) ---------- */
-
-.job--early .job__title { font-size: clamp(1.35rem, 2.4vw, 1.875rem); color: var(--fg-2); }
-.early { padding-left: 1.5rem; margin-top: 1.5rem; display: grid; gap: .1rem; max-width: 640px; }
-.early li {
-    display: grid; grid-template-columns: 3.25rem 5.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline;
-    padding-block: .55rem; font-size: .9375rem; color: var(--fg-3);
-}
-.early b { color: var(--fg-2); font-weight: 600; }
-.early .mono { font-family: var(--mono); font-size: .75rem; }
-
 /* ---------- barra de progresso de leitura ---------- */
 
 .progress {
@@ -952,7 +941,7 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
 .footer__legal a:hover, .footer__legal button:hover { color: var(--fg); }
 @media (prefers-reduced-motion: reduce) { .cookie { transition: none; } }
 
-/* mobile: o botão de idioma não fica na borda direita — o menu ocupa a largura útil */
+/* mobile: o botão de idioma não fica na borda direita, o menu ocupa a largura útil */
 @media (max-width: 560px) {
     .lang__menu { position: fixed; left: 16px; right: 16px; top: 64px; width: auto; transform-origin: top center; }
 }

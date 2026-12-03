@@ -1,4 +1,4 @@
-/* Samuel Mauli — portfólio (redesign 12/2026). Zero framework. */
+/* Samuel Mauli, portfólio (redesign 12/2026). Zero framework. */
 (() => {
     'use strict';
 
@@ -17,7 +17,7 @@
 
     const LANGS = ['pt', 'en', 'es', 'fr', 'de', 'it', 'ja', 'zh'];
     const HTML_LANG = { pt: 'pt-BR', en: 'en', es: 'es', fr: 'fr', de: 'de', it: 'it', ja: 'ja', zh: 'zh-CN' };
-    const V = '20261203b';
+    const V = '20261203d';
     const cvHref = (l) => `Doc/SamuelMauli_${l}.pdf?v=${V}`;
     // idioma salvo > idiomas do navegador (em ordem de preferência) > inglês
     let lang = store.get('language');
@@ -122,7 +122,8 @@
         let fontsOk = false;
         (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { fontsOk = true; });
         const tick = (now) => {
-            let p = Math.min(1, (now - start) / dur);
+            // o timestamp do rAF pode ser anterior ao performance.now(): p negativo quebraria o repeat()
+            let p = Math.max(0, Math.min(1, (now - start) / dur));
             if (!fontsOk) p = Math.min(p, 0.86);
             const e = 1 - Math.pow(1 - p, 3);
             pct.textContent = String(Math.round(e * 100)).padStart(2, '0');

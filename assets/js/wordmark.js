@@ -87,7 +87,7 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, W, H);
         const T = 2 * Math.PI;
-        // dois lotes: em casa (tinta) e deslocados (acento) — 2 fills por quadro
+        // dois lotes: em casa (tinta) e deslocados (acento): 2 fills por quadro
         ctx.beginPath(); ctx.fillStyle = INK;
         for (let i = 0; i < n; i++) {
             const d = Math.abs(px[i] - hx[i]) + Math.abs(py[i] - hy[i]);

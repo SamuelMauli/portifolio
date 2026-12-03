@@ -1,16 +1,16 @@
-# Portfólio — Samuel Mauli
+# Portfólio: Samuel Mauli
 
 Site pessoal em **[samuelmauli.github.io/portifolio](https://samuelmauli.github.io/portifolio/)**: plataformas SaaS, apps mobile publicados e a infraestrutura que sustenta os dois.
 
-HTML, CSS e JavaScript puros — sem framework, sem build step, sem dependência de runtime.
+HTML, CSS e JavaScript puros, sem framework, sem build step, sem dependência de runtime.
 
 ## Identidade
 
 | Token | Valor |
 |---|---|
-| Fundo | `oklch(0.155 0.006 265)` — near-black frio |
+| Fundo | `oklch(0.155 0.006 265)`, near-black frio |
 | Texto | `oklch(0.95 0.004 265)` · `0.76` · `0.56` |
-| Acento único | `oklch(0.82 0.145 72)` — âmbar, usado com parcimônia |
+| Acento único | `oklch(0.82 0.145 72)`, âmbar, usado com parcimônia |
 | Tipografia | Schibsted Grotesk (display/texto) · IBM Plex Mono só para dado exato |
 | Movimento | durações em frames a 30fps, easing `cubic-bezier(.52,0,.48,1)` |
 
@@ -23,7 +23,7 @@ privacidade.html        política de privacidade e cookies (8 idiomas)
 painel.html             painel de visitas (noindex, pede token)
 assets/css/site.css     tokens, layout, motion, liquid glass
 assets/js/i18n.js       textos pt / en / es (carregados sempre)
-assets/js/i18n/xx.js    fr, de, it, ja, zh — carregados sob demanda
+assets/js/i18n/xx.js    fr, de, it, ja, zh, carregados sob demanda
 assets/js/privacy-i18n.js  textos da política
 assets/js/site.js       i18n + efeito máquina de escrever, analytics, cookies, UI
 assets/js/ascii.js      fundos ASCII (asciify-engine) do hero e das seções
@@ -65,7 +65,7 @@ python3 -m http.server 8000   # http://localhost:8000
 
 ## Deploy
 
-GitHub Pages pelo workflow em `.github/workflows/` — todo push em `main` publica.
+GitHub Pages pelo workflow em `.github/workflows/`, todo push em `main` publica.
 
 ## Acessibilidade
 
