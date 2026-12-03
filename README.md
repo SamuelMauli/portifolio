@@ -8,21 +8,22 @@ HTML, CSS e JavaScript puros — sem framework, sem build step, sem dependência
 
 | Token | Valor |
 |---|---|
-| Fundo | `#080808` |
-| Acento | `#E8FF47` |
-| Superfícies | `#111111` · `#161616` · `#1C1C1C` |
-| Display | Syne |
-| Texto | DM Sans |
+| Fundo | `oklch(0.155 0.006 265)` — near-black frio |
+| Texto | `oklch(0.95 0.004 265)` · `0.76` · `0.56` |
+| Acento único | `oklch(0.82 0.145 72)` — âmbar, usado com parcimônia |
+| Tipografia | Geist (display/texto) · Geist Mono só para dado exato |
+| Movimento | durações em frames a 30fps, easing `cubic-bezier(.52,0,.48,1)` |
 
 ## Estrutura
 
 ```
-index.html            página única, seções: hero, sobre, experiência,
-                      projetos (com filtro por categoria), stack e contato
-assets/css/           main.css · animations.css · responsive.css
-assets/js/            main.js · parallax.js
-assets/images/        hero, projetos e ícones
-components/           efeitos isolados
+index.html            página única: loader, hero, sobre, experiência,
+                      projetos (8 destaques + índice com filtro), stack e contato
+assets/css/site.css   tokens, layout e motion
+assets/js/i18n.js     textos pt / en / es
+assets/js/site.js     loader, menu, revelações, capas gerativas (SVG),
+                      índice, cursor, relógio e formulário
+Doc/                  currículos em PDF
 ```
 
 ## Rodar local
@@ -35,12 +36,11 @@ python3 -m http.server 8000   # http://localhost:8000
 
 GitHub Pages pelo workflow em `.github/workflows/` — todo push em `main` publica.
 
-## Acessibilidade — estado atual
+## Acessibilidade
 
-`prefers-reduced-motion` hoje cobre apenas o spinner e a confirmação do formulário
-(`assets/css/main.css`). Parallax, revelações de scroll e o efeito do hero **não**
-respeitam a preferência ainda, e o estilo de foco visível está definido em um único
-seletor. Pendente.
+`prefers-reduced-motion` desliga loader, scroll suave, revelações, cursor e parallax.
+Navegação por teclado no menu (Esc fecha), no seletor de idioma e no índice de projetos;
+alvos de toque com no mínimo 44px.
 
 ---
 

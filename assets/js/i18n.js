@@ -353,409 +353,156 @@ const translations = {
     }
 };
 
-// ===== LANGUAGE SYSTEM =====
-// Idioma corrente — o mesmo valor que setLanguage() persiste. Serve para o
-// JS traduzir strings que ele mesmo injeta (status do formulário, rótulo do
-// botão durante o envio), já que essas não existem no HTML inicial.
-function currentLanguage() {
-    var lang = localStorage.getItem('language');
-    return (lang && translations[lang]) ? lang : 'pt';
-}
-
-function t(key) {
-    var lang = currentLanguage();
-    if (translations[lang] && translations[lang][key]) return translations[lang][key];
-    if (translations.pt && translations.pt[key]) return translations.pt[key];
-    return key;
-}
-
-// Trusted translations only - all HTML content is developer-controlled
-function setLanguage(lang) {
-    document.querySelectorAll('[data-key]').forEach(function(el) {
-        var key = el.getAttribute('data-key');
-        if (translations[lang] && translations[lang][key]) {
-            // These are trusted developer-defined strings, not user input
-            el.innerHTML = translations[lang][key];
-        }
-    });
-
-    // Update typing effect
-    var typingEl = document.querySelector('.typing-text');
-    if (typingEl) {
-        typingEl.setAttribute('data-text', translations[lang].heroRole);
-    }
-
-    // CV downloads match selected language
-    var cvUrls = {
-        pt: 'Doc/SamuelMauli_PtBr.pdf?v=20261026',
-        en: 'Doc/SamuelMauli_en.pdf?v=20261026',
-        es: 'Doc/SamuelMauli_Es.pdf?v=20261026'
-    };
-    var cvLink = document.getElementById('cv-download-link');
-    var cvLinkMobile = document.getElementById('cv-download-link-mobile');
-    if (cvLink) cvLink.href = cvUrls[lang] || cvUrls.en;
-    if (cvLinkMobile) cvLinkMobile.href = cvUrls[lang] || cvUrls.en;
-
-    // Update active language button
-    document.querySelectorAll('.language-btn').forEach(function(btn) {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
-    });
-
-    localStorage.setItem('language', lang);
-}
-
-// ===== INITIALIZATION =====
-document.addEventListener('DOMContentLoaded', function() {
-    initLoading();
-    initNavigation();
-    initTypingEffect();
-    initCounters();
-    initProjectFilters();
-    initContactForm();
-    initScrollReveal();
-    initScrollSpy();
-
-    // Language
-    document.querySelectorAll('.language-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() { setLanguage(btn.dataset.lang); });
-    });
-    setLanguage(localStorage.getItem('language') || 'pt');
+// ===== Chaves do redesign (12/2026) =====
+Object.assign(translations.pt, {
+    loading: "Carregando",
+    menuOpen: "Menu",
+    menuClose: "Fechar",
+    menuSocial: "Redes",
+    menuLang: "Idioma",
+    heroRoleLine: "Cofundador, Tech Lead & Arquiteto de Software",
+    heroAvailable: "Disponível para projetos selecionados",
+    heroCv: "Baixar CV",
+    heroScrollHint: "Role para explorar",
+    marquee: "Setor público,Jurídico,Saúde,Energia,Pagamentos,ESG,Mobile,IA on-premise,SRE",
+    aboutTitleA: "Sobre",
+    aboutTitleB: "mim",
+    experienceKicker: "Trajetória",
+    projectsKicker: "Trabalho selecionado",
+    projectsTitleA: "Projetos",
+    projIndexTitle: "Índice completo",
+    projIndexHint: "Clique em uma linha para abrir os detalhes",
+    projOpen: "Ver detalhes",
+    skillsKicker: "Ferramentas do dia a dia",
+    contactKicker: "Contato",
+    contactTitleA: "Vamos construir",
+    contactTitleB: "algo juntos?",
+    contactCopy: "Copiar e-mail",
+    contactCopied: "Copiado",
+    footerNav: "Navegação",
+    footerTop: "Voltar ao topo",
+    footerLocal: "Horário em Curitiba",
+    mLines: "linhas de código",
+    mRoutes: "rotas de API",
+    mCert: "do pagamento ao certificado assinado",
+    mTokens: "tokens saem do perímetro do cliente",
+    mLatency: "por documento, antes 8 minutos",
+    mChaincodes: "chaincodes com endosso 2-de-3",
+    mRto: "de RTO medido em restore real",
+    mApps: "apps Flutter nas duas lojas",
+    catAi: "IA / ML",
+    catPlatform: "Plataforma",
+    catMobile: "Mobile",
+    catSystem: "Sistema",
+    catInfra: "Infra",
+    proj18Subtitle: "Rastreabilidade em blockchain para a EUDR",
+    proj18Desc: "Rastreabilidade de cadeia de suprimentos para a regulação europeia antidesmatamento (EUDR). Ledger permissionado em <strong>Hyperledger Fabric</strong> com quatro chaincodes e endosso 2-de-3, passaporte digital do produto (DPP) público, carimbo de tempo RFC 3161 e uma varredura de integridade que compara banco e ledger evento a evento — divergência vira alerta, não surpresa na auditoria. Backend em Go, front em Next.js, código publicado no Zenodo com DOI.",
+    proj19Subtitle: "Due diligence EUDR plugada no ERP do cliente",
+    proj19Desc: "Add-on que lê fornecedores, materiais, pedidos e movimentos do ERP do cliente, registra cada evento da cadeia com hash encadeado, valida a origem geográfica em PostGIS contra PRODES, DETER e MapBiomas e calcula o status de conformidade EUDR por produto. Exporta EPCIS e passaporte digital, ancora integridade em ledger e é white-label por configuração, sem rebuild. API Go em arquitetura hexagonal.",
+    proj20Subtitle: "ERP de gente e contratos, white-label",
+    proj20Desc: "ERP de pessoas e contratos white-label: API em Go, painel web e app Flutter para iOS e Android com a marca do cliente. Dado pessoal cifrado campo a campo, segredos em Vault com auto-unseal por KMS, backup cifrado com restore provado e CI de PR isolado da produção. Mais de 1.200 commits e regra de negócio no fuso certo — desconto em folha no dia civil de São Paulo, não no UTC."
 });
 
-// ===== LOADING =====
-function initLoading() {
-    var screen = document.getElementById('loading-screen');
-    var progress = screen.querySelector('.loading-progress');
-    var width = 0;
+Object.assign(translations.en, {
+    loading: "Loading",
+    menuOpen: "Menu",
+    menuClose: "Close",
+    menuSocial: "Social",
+    menuLang: "Language",
+    heroRoleLine: "Co-founder, Tech Lead & Software Architect",
+    heroAvailable: "Available for selected projects",
+    heroCv: "Download CV",
+    heroScrollHint: "Scroll to explore",
+    marquee: "Public sector,Legal,Healthcare,Energy,Payments,ESG,Mobile,On-premise AI,SRE",
+    aboutTitleA: "About",
+    aboutTitleB: "me",
+    experienceKicker: "Career",
+    projectsKicker: "Selected work",
+    projectsTitleA: "Projects",
+    projIndexTitle: "Full index",
+    projIndexHint: "Click a row to open the details",
+    projOpen: "View details",
+    skillsKicker: "Everyday tools",
+    contactKicker: "Contact",
+    contactTitleA: "Let's build",
+    contactTitleB: "something together?",
+    contactCopy: "Copy e-mail",
+    contactCopied: "Copied",
+    footerNav: "Navigation",
+    footerTop: "Back to top",
+    footerLocal: "Local time in Curitiba",
+    mLines: "lines of code",
+    mRoutes: "API routes",
+    mCert: "from payment to signed certificate",
+    mTokens: "tokens leave the client's perimeter",
+    mLatency: "per document, down from 8 minutes",
+    mChaincodes: "chaincodes with 2-of-3 endorsement",
+    mRto: "RTO measured on a real restore",
+    mApps: "Flutter apps on both stores",
+    catAi: "AI / ML",
+    catPlatform: "Platform",
+    catMobile: "Mobile",
+    catSystem: "System",
+    catInfra: "Infra",
+    proj18Subtitle: "Blockchain traceability for the EUDR",
+    proj18Desc: "Supply-chain traceability for the EU Deforestation Regulation (EUDR). Permissioned ledger on <strong>Hyperledger Fabric</strong> with four chaincodes and 2-of-3 endorsement, a public Digital Product Passport (DPP), RFC 3161 timestamping and an integrity scan that compares database and ledger event by event — drift becomes an alert, not an audit surprise. Go backend, Next.js front end, code published on Zenodo with a DOI.",
+    proj19Subtitle: "EUDR due diligence plugged into the client's ERP",
+    proj19Desc: "Add-on that reads suppliers, materials, orders and movements from the client's ERP, records every chain event with a chained hash, validates geographic origin in PostGIS against PRODES, DETER and MapBiomas, and computes EUDR compliance status per product. Exports EPCIS and a digital passport, anchors integrity on a ledger and is white-label by configuration, no rebuild. Go API in hexagonal architecture.",
+    proj20Subtitle: "White-label people and contracts ERP",
+    proj20Desc: "White-label people and contracts ERP: Go API, web console and a Flutter app for iOS and Android under the client's brand. Personal data encrypted field by field, secrets in Vault with KMS auto-unseal, encrypted backups with a proven restore and PR CI isolated from production. Over 1,200 commits and business rules in the right time zone — payroll deductions on the São Paulo calendar day, not UTC."
+});
 
-    var interval = setInterval(function() {
-        width += Math.random() * 35;
-        if (width >= 100) {
-            width = 100;
-            clearInterval(interval);
-            setTimeout(function() { screen.classList.add('hidden'); }, 300);
-        }
-        progress.style.width = width + '%';
-    }, 200);
-}
+Object.assign(translations.es, {
+    loading: "Cargando",
+    menuOpen: "Menú",
+    menuClose: "Cerrar",
+    menuSocial: "Redes",
+    menuLang: "Idioma",
+    heroRoleLine: "Cofundador, Tech Lead y Arquitecto de Software",
+    heroAvailable: "Disponible para proyectos seleccionados",
+    heroCv: "Descargar CV",
+    heroScrollHint: "Desplázate para explorar",
+    marquee: "Sector público,Jurídico,Salud,Energía,Pagos,ESG,Mobile,IA on-premise,SRE",
+    aboutTitleA: "Sobre",
+    aboutTitleB: "mí",
+    experienceKicker: "Trayectoria",
+    projectsKicker: "Trabajo seleccionado",
+    projectsTitleA: "Proyectos",
+    projIndexTitle: "Índice completo",
+    projIndexHint: "Haz clic en una fila para ver los detalles",
+    projOpen: "Ver detalles",
+    skillsKicker: "Herramientas del día a día",
+    contactKicker: "Contacto",
+    contactTitleA: "¿Construimos",
+    contactTitleB: "algo juntos?",
+    contactCopy: "Copiar e-mail",
+    contactCopied: "Copiado",
+    footerNav: "Navegación",
+    footerTop: "Volver arriba",
+    footerLocal: "Hora en Curitiba",
+    mLines: "líneas de código",
+    mRoutes: "rutas de API",
+    mCert: "del pago al certificado firmado",
+    mTokens: "tokens salen del perímetro del cliente",
+    mLatency: "por documento, antes 8 minutos",
+    mChaincodes: "chaincodes con respaldo 2 de 3",
+    mRto: "de RTO medido en un restore real",
+    mApps: "apps Flutter en las dos tiendas",
+    catAi: "IA / ML",
+    catPlatform: "Plataforma",
+    catMobile: "Mobile",
+    catSystem: "Sistema",
+    catInfra: "Infra",
+    proj18Subtitle: "Trazabilidad en blockchain para la EUDR",
+    proj18Desc: "Trazabilidad de la cadena de suministro para el reglamento europeo contra la deforestación (EUDR). Ledger permisionado en <strong>Hyperledger Fabric</strong> con cuatro chaincodes y respaldo 2 de 3, pasaporte digital de producto (DPP) público, sellado de tiempo RFC 3161 y un escaneo de integridad que compara base de datos y ledger evento por evento — la divergencia se vuelve alerta, no sorpresa en la auditoría. Backend en Go, front en Next.js, código publicado en Zenodo con DOI.",
+    proj19Subtitle: "Due diligence EUDR conectada al ERP del cliente",
+    proj19Desc: "Add-on que lee proveedores, materiales, pedidos y movimientos del ERP del cliente, registra cada evento de la cadena con hash encadenado, valida el origen geográfico en PostGIS contra PRODES, DETER y MapBiomas y calcula el estado de cumplimiento EUDR por producto. Exporta EPCIS y pasaporte digital, ancla la integridad en un ledger y es white-label por configuración, sin rebuild. API Go en arquitectura hexagonal.",
+    proj20Subtitle: "ERP de personas y contratos, white-label",
+    proj20Desc: "ERP de personas y contratos white-label: API en Go, panel web y app Flutter para iOS y Android con la marca del cliente. Datos personales cifrados campo a campo, secretos en Vault con auto-unseal por KMS, backup cifrado con restore probado y CI de PR aislado de producción. Más de 1.200 commits y reglas de negocio en la zona horaria correcta — descuentos de nómina en el día civil de São Paulo, no en UTC."
+});
 
-// ===== NAVIGATION =====
-function initNavigation() {
-    var navbar = document.getElementById('navbar');
-    var toggle = document.getElementById('nav-toggle');
-    var menu = document.getElementById('nav-menu');
+Object.assign(translations.pt, { proj13Title: "Pipeline de extração documental", proj16Title: "Infraestrutura própria (SRE)", proj17Title: "Agentes de WhatsApp" });
 
-    // Mobile toggle
-    toggle.addEventListener('click', function() {
-        toggle.classList.toggle('active');
-        menu.classList.toggle('active');
-    });
+Object.assign(translations.en, { proj13Title: "Document extraction pipeline", proj16Title: "In-house infrastructure (SRE)", proj17Title: "WhatsApp agents" });
 
-    // Close on link click
-    menu.querySelectorAll('.nav-link').forEach(function(link) {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            var target = document.querySelector(link.getAttribute('href'));
-            if (target) {
-                window.scrollTo({ top: target.offsetTop - 72, behavior: 'smooth' });
-            }
-            toggle.classList.remove('active');
-            menu.classList.remove('active');
-        });
-    });
-
-    // Scroll effect
-    window.addEventListener('scroll', function() {
-        navbar.classList.toggle('scrolled', window.scrollY > 50);
-    }, { passive: true });
-}
-
-// ===== TYPING EFFECT =====
-function initTypingEffect() {
-    var el = document.querySelector('.typing-text');
-    if (!el) return;
-
-    var texts = (el.getAttribute('data-text') || '').split(',');
-    var textIdx = 0, charIdx = 0, deleting = false, speed = 100;
-
-    function type() {
-        texts = (el.getAttribute('data-text') || '').split(',');
-        var current = texts[textIdx] || '';
-
-        if (deleting) {
-            el.textContent = current.substring(0, charIdx - 1);
-            charIdx--;
-            speed = 40;
-        } else {
-            el.textContent = current.substring(0, charIdx + 1);
-            charIdx++;
-            speed = 80;
-        }
-
-        if (!deleting && charIdx === current.length) {
-            speed = 2500;
-            deleting = true;
-        } else if (deleting && charIdx === 0) {
-            deleting = false;
-            textIdx = (textIdx + 1) % texts.length;
-            speed = 400;
-        }
-
-        setTimeout(type, speed);
-    }
-
-    type();
-}
-
-// ===== COUNTERS =====
-// Anos completos desde uma data — usado pelo contador de experiência para não
-// depender de alguém lembrar de trocar o número todo aniversário. O
-// `data-count` do HTML continua servindo de valor de fallback, caso o atributo
-// de data esteja ausente ou mal formado.
-function anosCompletosDesde(dataIso) {
-    var partes = String(dataIso || '').split('-');
-    if (partes.length !== 3) return null;
-
-    var ano = parseInt(partes[0], 10);
-    var mes = parseInt(partes[1], 10);
-    var dia = parseInt(partes[2], 10);
-    if (!ano || !mes || !dia) return null;
-
-    var hoje = new Date();
-    var anos = hoje.getFullYear() - ano;
-    // Ainda não chegou o mês/dia do aniversário neste ano: desconta um.
-    var mesAtual = hoje.getMonth() + 1;
-    if (mesAtual < mes || (mesAtual === mes && hoje.getDate() < dia)) anos -= 1;
-    return anos > 0 ? anos : null;
-}
-
-function initCounters() {
-    var counters = document.querySelectorAll('[data-count]');
-    var observer = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-                var el = entry.target;
-                var target = parseInt(el.dataset.count);
-                if (el.dataset.countSince) {
-                    var calculado = anosCompletosDesde(el.dataset.countSince);
-                    if (calculado !== null) target = calculado;
-                }
-                var duration = 1500;
-                var step = target / (duration / 16);
-                var current = 0;
-
-                function update() {
-                    current += step;
-                    if (current < target) {
-                        el.textContent = Math.floor(current);
-                        requestAnimationFrame(update);
-                    } else {
-                        el.textContent = target;
-                    }
-                }
-                update();
-                observer.unobserve(el);
-            }
-        });
-    }, { threshold: 0.5 });
-
-    counters.forEach(function(c) { observer.observe(c); });
-}
-
-// ===== PROJECT FILTERS =====
-function initProjectFilters() {
-    var buttons = document.querySelectorAll('.filter-btn');
-    var cards = document.querySelectorAll('.project-card');
-
-    buttons.forEach(function(btn) {
-        btn.addEventListener('click', function() {
-            var filter = btn.dataset.filter;
-            buttons.forEach(function(b) { b.classList.remove('active'); });
-            btn.classList.add('active');
-
-            cards.forEach(function(card) {
-                var match = filter === 'all' || card.dataset.category === filter;
-                if (!match) { card.style.display = 'none'; return; }
-                card.style.display = '';
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(16px)';
-                card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-                requestAnimationFrame(function() {
-                    card.style.opacity = '1';
-                    card.style.transform = 'translateY(0)';
-                });
-                // Limpa o estilo inline após a entrada, senão o transform/transition
-                // grudado sobrepõe o :hover do CSS e mata a interação do card.
-                setTimeout(function() {
-                    card.style.transition = '';
-                    card.style.transform = '';
-                    card.style.opacity = '';
-                }, 460);
-            });
-        });
-    });
-}
-
-// ===== CONTACT FORM =====
-// Envia de verdade pela infraestrutura da doublethree, em vez de abrir um
-// mailto: (que dependia de o visitante ter cliente de e-mail configurado e
-// perdia a mensagem em quem usa webmail). O endpoint grava a mensagem e a
-// encaminha para o e-mail pessoal do Samuel, com o remetente autenticado da
-// doublethree — por isso não cai em spam.
-var CONTACT_ENDPOINT = 'https://doublethree.com.br/api/portfolio-contact';
-
-function initContactForm() {
-    var form = document.getElementById('contactForm');
-    if (!form) return;
-
-    var botao = document.getElementById('contactSubmit');
-    var status = document.getElementById('contactStatus');
-    var confirmacao = document.getElementById('contactSent');
-    var botaoNovaMensagem = document.getElementById('contactAgain');
-    var rotuloBotao = botao ? botao.querySelector('[data-key="formSubmit"]') : null;
-
-    // "Enviar outra mensagem" traz o formulário de volta, em branco.
-    if (botaoNovaMensagem) {
-        botaoNovaMensagem.addEventListener('click', function() {
-            if (confirmacao) confirmacao.hidden = true;
-            form.hidden = false;
-            var primeiroCampo = form.querySelector('#name');
-            if (primeiroCampo) primeiroCampo.focus();
-        });
-    }
-
-    function mostrarStatus(tipo, chave) {
-        if (!status) return;
-        status.className = 'form-status form-status-' + tipo;
-        status.textContent = t(chave);
-        status.setAttribute('data-key', chave);
-    }
-
-    function limparStatus() {
-        if (!status) return;
-        status.className = 'form-status';
-        status.textContent = '';
-        status.removeAttribute('data-key');
-    }
-
-    form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        limparStatus();
-
-        var dados = Object.fromEntries(new FormData(form));
-        var consentimento = form.querySelector('#consent');
-
-        if (!dados.name || !dados.email || !dados.subject || !dados.message) {
-            mostrarStatus('error', 'formErrorRequired');
-            return;
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(dados.email))) {
-            mostrarStatus('error', 'formErrorEmail');
-            return;
-        }
-        if (consentimento && !consentimento.checked) {
-            mostrarStatus('error', 'formErrorConsent');
-            return;
-        }
-
-        if (botao) {
-            botao.disabled = true;
-            botao.classList.add('is-sending');
-        }
-        if (rotuloBotao) rotuloBotao.textContent = t('formSending');
-
-        fetch(CONTACT_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                name: dados.name,
-                email: dados.email,
-                subject: dados.subject,
-                message: dados.message,
-                website: dados.website || ''
-            }),
-            signal: AbortSignal.timeout(15000)
-        }).then(function(res) {
-            return res.json().catch(function() { return {}; }).then(function(corpo) {
-                return { status: res.status, corpo: corpo };
-            });
-        }).then(function(r) {
-            if (r.status === 201) {
-                form.reset();
-                limparStatus();
-                // Troca o formulário pelo card de confirmação — o check é
-                // desenhado por CSS quando o elemento deixa de estar hidden.
-                if (confirmacao) {
-                    form.hidden = true;
-                    confirmacao.hidden = false;
-                    confirmacao.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                } else {
-                    mostrarStatus('success', 'formSuccess');
-                }
-                return;
-            }
-            if (r.status === 429) {
-                mostrarStatus('error', 'formErrorRate');
-                return;
-            }
-            if (r.status === 400 && r.corpo && r.corpo.error) {
-                // Erro de validação do servidor: mostra a mensagem dele, que é
-                // mais específica que qualquer texto genérico traduzido.
-                if (status) {
-                    status.className = 'form-status form-status-error';
-                    status.textContent = r.corpo.error;
-                    status.removeAttribute('data-key');
-                }
-                return;
-            }
-            mostrarStatus('error', 'formErrorGeneric');
-        }).catch(function() {
-            mostrarStatus('error', 'formErrorNetwork');
-        }).finally(function() {
-            if (botao) {
-                botao.disabled = false;
-                botao.classList.remove('is-sending');
-            }
-            // Resolve pelo idioma corrente em vez de restaurar um texto
-            // capturado no init — o visitante pode ter trocado o idioma.
-            if (rotuloBotao) rotuloBotao.textContent = t('formSubmit');
-        });
-    });
-}
-
-// ===== SCROLL REVEAL =====
-function initScrollReveal() {
-    var observer = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('[data-aos]').forEach(function(el) { observer.observe(el); });
-}
-
-// ===== SCROLL SPY =====
-function initScrollSpy() {
-    var sections = document.querySelectorAll('section[id]');
-    var links = document.querySelectorAll('.nav-link');
-
-    window.addEventListener('scroll', function() {
-        var scrollPos = window.scrollY + 150;
-        sections.forEach(function(section) {
-            var top = section.offsetTop;
-            var height = section.offsetHeight;
-            var id = section.id;
-
-            if (scrollPos >= top && scrollPos < top + height) {
-                links.forEach(function(link) {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === '#' + id) {
-                        link.classList.add('active');
-                    }
-                });
-            }
-        });
-    }, { passive: true });
-}
+Object.assign(translations.es, { proj13Title: "Pipeline de extracción documental", proj16Title: "Infraestructura propia (SRE)", proj17Title: "Agentes de WhatsApp" });

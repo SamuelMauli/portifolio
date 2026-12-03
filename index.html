@@ -1,874 +1,543 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Samuel Mauli — Cofundador, Tech Lead &amp; Arquiteto de Software</title>
     <meta name="description" content="Samuel Mauli — cofundador, tech lead e arquiteto de software. Lidero equipes de desenvolvimento e a entrega de produto de ponta a ponta em setor público, jurídico, saúde, energia e pagamentos: apps mobile nas duas lojas, IA on-premise e a infraestrutura que sustenta tudo.">
-    <meta name="keywords" content="cofundador, tech lead, líder de engenharia, arquiteto de software, gestão de equipe de desenvolvimento, gestão de projetos, Go, Python, TypeScript, React Native, Flutter, Next.js, IA on-premise, SRE, SaaS, Curitiba">
     <meta name="author" content="Samuel Mauli">
-    <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+    <meta name="theme-color" content="#121318">
+    <link rel="canonical" href="https://samuelmauli.github.io/portifolio/">
 
-    <title>Samuel Mauli | Cofundador, Tech Lead &amp; Arquiteto de Software</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="assets/css/main.css?v=20261026e">
-    <link rel="stylesheet" href="assets/css/responsive.css?v=20261026e">
-
-    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
-
-    <meta property="og:title" content="Samuel Mauli | Cofundador, Tech Lead &amp; Arquiteto de Software">
-    <meta property="og:description" content="Lidero equipes de desenvolvimento e a entrega de produto de ponta a ponta — do problema de negócio à produção. Produtos no ar em setor público, jurídico, saúde, energia e pagamentos, apps mobile nas duas lojas e IA dentro do perímetro do cliente.">
+    <meta property="og:title" content="Samuel Mauli — Cofundador, Tech Lead &amp; Arquiteto de Software">
+    <meta property="og:description" content="Lidero equipes de desenvolvimento e a entrega de produto de ponta a ponta — do problema de negócio à produção. Setor público, jurídico, saúde, energia e pagamentos; apps nas duas lojas e IA dentro do perímetro do cliente.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://samuelmauli.github.io/portifolio/">
-</head>
+    <meta name="twitter:card" content="summary">
 
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/site.css?v=20261203">
+</head>
 <body>
-    <!-- Loading -->
-    <div id="loading-screen" class="loading-screen">
-        <div class="loading-content">
-            <div class="loading-logo">SM</div>
-            <div class="loading-bar"><div class="loading-progress"></div></div>
+    <a class="skip" href="#main">Pular para o conteúdo</a>
+
+    <div class="loader" id="loader" aria-hidden="true">
+        <div class="loader__inner">
+            <svg class="loader__mark" viewBox="0 0 72 72">
+                <path d="M47 17C43 13 38 12 33 12c-8 0-14 5-14 12 0 15 31 9 31 24 0 7-6 12-15 12-6 0-11-2-15-6"/>
+                <path d="M12 60V30l12 16 12-16"/>
+            </svg>
+            <div class="loader__row">
+                <span data-key="loading">Carregando</span>
+                <span class="loader__bar"><i></i></span>
+                <span class="loader__pct">0</span>
+            </div>
         </div>
     </div>
 
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#home" class="nav-logo">
-                <span class="logo-text">Samuel</span><span class="logo-accent">Mauli</span>
+    <div class="atmo" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"></div>
+
+    <header class="site-header" id="header">
+        <div class="wrap site-header__bar">
+            <a href="#home" class="brand" aria-label="Samuel Mauli — início">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                    <path d="M21.5 7.5c-1.6-1.6-3.6-2.3-5.6-2.3-3.4 0-5.9 2-5.9 5 0 6.3 12.6 3.7 12.6 10 0 3-2.6 5.1-6.3 5.1-2.4 0-4.5-.9-6.1-2.5"/>
+                </svg>
+                <span>samuelmauli</span>
             </a>
-
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#home" class="nav-link active" data-key="navHome">Início</a></li>
-                <li><a href="#about" class="nav-link" data-key="navAbout">Sobre</a></li>
-                <li><a href="#experience" class="nav-link" data-key="navExperience">Experiência</a></li>
-                <li><a href="#projects" class="nav-link" data-key="navProjects">Projetos</a></li>
-                <li><a href="#skills" class="nav-link" data-key="navSkills">Stack</a></li>
-                <li><a href="#contact" class="nav-link" data-key="navContact">Contato</a></li>
-                <li class="nav-item-mobile-only">
-                    <a href="Doc/SamuelMauli_en.pdf" download class="btn btn-accent btn-sm" id="cv-download-link-mobile">
-                        <span data-key="navCurriculum">Currículo</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    </a>
-                </li>
-            </ul>
-
-            <div class="nav-actions">
-                <div class="language-selector">
-                    <button class="language-btn" data-lang="pt" title="Português">
-                        <img src="assets/images/icons/brasil.jpg" alt="PT">
+            <div class="header-actions">
+                <div class="lang">
+                    <button class="lang__btn" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z"/></svg>
+                        <span id="langCurrent">PT</span>
                     </button>
-                    <button class="language-btn" data-lang="en" title="English">
-                        <img src="assets/images/icons/uk.png" alt="EN">
-                    </button>
-                    <button class="language-btn" data-lang="es" title="Español">
-                        <img src="assets/images/icons/Es.png" alt="ES">
-                    </button>
+                    <div class="lang__menu" id="langMenu" role="menu" aria-labelledby="langBtn">
+                        <button class="lang__opt" role="menuitemradio" data-lang="pt" aria-checked="true">Português <span>PT</span></button>
+                        <button class="lang__opt" role="menuitemradio" data-lang="en" aria-checked="false">English <span>EN</span></button>
+                        <button class="lang__opt" role="menuitemradio" data-lang="es" aria-checked="false">Español <span>ES</span></button>
+                    </div>
                 </div>
-                <a href="Doc/SamuelMauli_en.pdf" download class="btn btn-accent btn-sm nav-cv-btn" id="cv-download-link">
-                    <span data-key="navCurriculum">Currículo</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                </a>
-                <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
+                <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="overlay">
+                    <span class="menu-btn__label"><span data-key="menuOpen">Menu</span><span data-key="menuClose">Fechar</span></span>
+                    <span class="menu-btn__icon" aria-hidden="true"></span>
                 </button>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <main>
-        <!-- Hero -->
-        <section id="home" class="hero-section">
-            <div class="hero-bg">
-                <div class="hero-grid"></div>
-                <div class="hero-glow hero-glow-1"></div>
-                <div class="hero-glow hero-glow-2"></div>
+    <div class="overlay" id="overlay" aria-hidden="true">
+        <div class="wrap overlay__grid">
+            <nav aria-label="Principal">
+                <ul class="overlay__nav">
+                    <li><a href="#home" style="--i:0"><small>01</small><span data-key="navHome">Início</span></a></li>
+                    <li><a href="#about" style="--i:1"><small>02</small><span data-key="navAbout">Sobre</span></a></li>
+                    <li><a href="#experience" style="--i:2"><small>03</small><span data-key="navExperience">Experiência</span></a></li>
+                    <li><a href="#projects" style="--i:3"><small>04</small><span data-key="navProjects">Projetos</span></a></li>
+                    <li><a href="#skills" style="--i:4"><small>05</small><span data-key="navSkills">Stack</span></a></li>
+                    <li><a href="#contact" style="--i:5"><small>06</small><span data-key="navContact">Contato</span></a></li>
+                </ul>
+            </nav>
+            <div class="overlay__side">
+                <div>
+                    <h2 data-key="menuSocial">Redes</h2>
+                    <a href="https://github.com/SamuelMauli" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://www.linkedin.com/in/samuelmauli/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="mailto:samuel.mauli@gmail.com">E-mail</a>
+                </div>
+                <div>
+                    <h2 data-key="navCurriculum">Currículo</h2>
+                    <a href="Doc/SamuelMauli_PtBr.pdf" class="cv-link" target="_blank" rel="noopener">PDF</a>
+                </div>
             </div>
-            <div class="container hero-content">
-                <div class="hero-text">
-                    <p class="hero-greeting" data-key="heroGreeting">Olá, eu sou</p>
-                    <h1 class="hero-name">Samuel<br>Mauli<span class="accent-dot">.</span></h1>
-                    <div class="hero-role-wrapper">
-                        <span class="hero-role-label">&gt;</span>
-                        <span class="hero-role typing-text" data-text-keys="heroRole"></span>
-                        <span class="typing-cursor">|</span>
-                    </div>
-                    <p class="hero-description" data-key="heroDescription">
-                        Lidero equipes de desenvolvimento e a entrega de produto de ponta a ponta — do
-                        problema de negócio ao que roda em produção. Cofundador da Doublethree e tech lead,
-                        com produtos no ar em <span class="text-accent">setor público, jurídico, saúde, energia e pagamentos</span>, apps
-                        <span class="text-accent">mobile</span> nas duas lojas e
-                        <span class="text-accent">IA dentro do perímetro do cliente</span>.
+        </div>
+    </div>
+
+    <main id="main">
+        <!-- HERO -->
+        <section class="hero wrap" id="home">
+            <div class="hero__main">
+                <div class="hero__intro">
+                    <p class="hero__status" data-hero style="--d:0"><span class="dot" aria-hidden="true"></span><span data-key="heroAvailable">Disponível para projetos selecionados</span></p>
+                </div>
+                <h1 class="hero__name" aria-label="Samuel Mauli">
+                    <span class="line" aria-hidden="true"><span class="mask"><span style="--i:0;--from:2.7rem">Sam</span></span><span class="mask"><span style="--i:1;--from:-2rem">uel</span></span></span>
+                    <span class="line" aria-hidden="true"><span class="mask"><span style="--i:2;--from:4.3rem">Mau</span></span><span class="mask"><span style="--i:3;--from:-1.4rem">li</span></span></span>
+                </h1>
+                <div class="hero__grid hero__intro">
+                    <p class="hero__role" data-hero style="--d:1">
+                        <span data-key="heroRoleLine">Cofundador, Tech Lead &amp; Arquiteto de Software</span>
                     </p>
-                    <div class="hero-buttons">
-                        <a href="#projects" class="btn btn-accent">
-                            <span data-key="heroBtnProjects">Ver Projetos</span>
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                        </a>
-                        <a href="#contact" class="btn btn-outline">
-                            <span data-key="heroBtnContact">Contato</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="hero-visual">
-                    <div class="hero-photo-wrapper">
-                        <img src="assets/images/hero/samuel-photo-v2.jpg?v=20261109" alt="Samuel Mauli" class="hero-photo">
-                        <div class="photo-border"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="scroll-indicator">
-                <div class="scroll-line"></div>
-                <span data-key="heroScroll">scroll</span>
-            </div>
-        </section>
-
-        <!-- About -->
-        <section id="about" class="about-section">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-number">01</span>
-                    <h2 class="section-title" data-key="aboutTitle">Sobre Mim</h2>
-                    <div class="section-line"></div>
-                </div>
-
-                <div class="about-content">
-                    <div class="about-text">
-                        <p class="about-lead" data-key="aboutLead">
-                            Cofundador e tech lead. Lidero equipes de desenvolvimento e levo produto do problema de negócio à produção, em frentes que vão de setor público e jurídico a saúde, energia e pagamentos — e depois respondo por mantê-lo no ar.
-                        </p>
-                        <p data-key="aboutDesc1">
-                            Lidero o time de desenvolvimento e decido a arquitetura pelo problema, não pela moda. Escrevo backend em <strong>Go</strong>, <strong>Python</strong>, <strong>Node/TypeScript</strong>, <strong>Java</strong> e <strong>PHP</strong>: Go onde a garantia de idempotência e concorrência importa (orquestração bancária, faturamento), Python onde o ecossistema de dados e ML manda (geoprocessamento em PostGIS, XGBoost, vLLM), Node onde o time inteiro compartilha tipos com o front. No front-end, <strong>React</strong> e <strong>Next.js</strong>; no mobile, <strong>React Native</strong> e <strong>Flutter</strong> — com <strong>seis apps publicados</strong> na App Store e na Google Play, incluindo os casos difíceis: APNs direto quando o Firebase corrompe no iOS, build assinado sem depender de pipeline gerenciado.
-                        </p>
-                        <p data-key="aboutDesc2">
-                            Aplico <strong>IA onde ela resolve algo mensurável</strong>, e prefiro rodar dentro do perímetro do cliente: embeddings multilíngues em ONNX dentro do próprio processo Node, LLMs servidos por vLLM on-premise, XGBoost com SHAP obrigatório quando a decisão vai para uma auditoria. Em um pipeline de extração documental, trocar o modelo local por um modelo maior com chunking correto levou o tempo de 8 minutos para 10 segundos.
-                        </p>
-                        <p data-key="aboutDesc3">
-                            Também sou o <strong>SRE da própria operação</strong>: migrei tudo de AWS EC2 para um VPS que hoje sustenta cerca de 20 processos de oito negócios, com Caddy, observabilidade completa (Prometheus, Grafana, Loki, Alertmanager) e backup com <strong>PITR provado</strong> — restore que parou a 1,2 segundo do alvo, com RTO medido em 38 minutos. Backup sem restore testado eu não chamo de backup.
-                        </p>
-                    </div>
-                    <div class="about-stats">
-                        <div class="stat-card">
-                            <span class="stat-number" data-count-since="2022-01-07" data-count="4">0</span><span class="stat-suffix">+</span>
-                            <span class="stat-label" data-key="aboutStat1">Anos de Experiência</span>
-                        </div>
-                        <div class="stat-card">
-                            <span class="stat-number" data-count="45">0</span><span class="stat-suffix">+</span>
-                            <span class="stat-label" data-key="aboutStat2">Projetos Entregues</span>
-                        </div>
-                        <div class="stat-card">
-                            <span class="stat-number" data-count="10">0</span>
-                            <span class="stat-label" data-key="aboutStat3">Produtos Próprios</span>
-                        </div>
-                        <div class="stat-card">
-                            <span class="stat-number" data-count="6">0</span>
-                            <span class="stat-label" data-key="aboutStat4">Apps nas Lojas</span>
-                        </div>
-                        <div class="stat-card">
-                            <span class="stat-number" data-count="12">0</span><span class="stat-suffix">+</span>
-                            <span class="stat-label" data-key="aboutStat5">Linguagens</span>
-                        </div>
-                        <div class="stat-card">
-                            <span class="stat-number" data-count="3">0</span>
-                            <span class="stat-label" data-key="aboutStat6">Idiomas</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience -->
-        <section id="experience" class="experience-section">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-number">02</span>
-                    <h2 class="section-title" data-key="experienceTitle">Experiência</h2>
-                    <div class="section-line"></div>
-                </div>
-
-                <div class="experience-grid">
-                    <!-- Exp: One Way (Tech Lead) -->
-                    <div class="exp-card" data-aos="fade-up">
-                        <div class="exp-accent"></div>
-                        <div class="exp-header">
-                            <div class="exp-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                            </div>
-                            <div>
-                                <h3 class="exp-title" data-key="expOwTitle">Tech Lead</h3>
-                                <span class="exp-company">One Way</span>
-                            </div>
-                            <span class="exp-period" data-key="expOwPeriod">2026 — Presente</span>
-                        </div>
-                        <p class="exp-description" data-key="expOwDesc">
-                            Tech lead de uma equipe de desenvolvimento: priorizo o backlog, defino a arquitetura e respondo pela entrega dos produtos em produção. Conduzi a remediação de segurança do parque (acesso VPN-only, SSO por OIDC, allowlist por forward-auth), o desenho de disaster recovery com RPO e RTO definidos e recuperação de backup provada, e o alinhamento entre o que o time entrega e o que roda de verdade em produção. Menos discussão de ferramenta, mais clareza do que precisa ser entregue — e um time que sabe onde está pisando.
-                        </p>
-                        <div class="exp-tags">
-                            <span class="tag">Tech Lead</span><span class="tag">Gestão de Equipe</span><span class="tag">Arquitetura</span>
-                            <span class="tag">Disaster Recovery</span><span class="tag">OIDC / SSO</span><span class="tag">Dokploy</span>
-                            <span class="tag">Observabilidade</span>
-                        </div>
-                    </div>
-
-                    <!-- Exp 2: Doublethree -->
-                    <div class="exp-card" data-aos="fade-up">
-                        <div class="exp-accent"></div>
-                        <div class="exp-header">
-                            <div class="exp-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-                            </div>
-                            <div>
-                                <h3 class="exp-title" data-key="exp2Title">Cofundador &amp; Líder de Tecnologia</h3>
-                                <span class="exp-company">Doublethree</span>
-                            </div>
-                            <span class="exp-period" data-key="exp2Period">2024 — Presente</span>
-                        </div>
-                        <p class="exp-description" data-key="exp2Desc">
-                            Cofundador: lidero a equipe de desenvolvimento e respondo pela gestão dos projetos de ponta a ponta — da conversa com o cliente ao que roda em produção. Construí e mantenho no ar um portfólio que atravessa <strong>setor público, jurídico, saúde, energia, pagamentos e ESG</strong>, cada produto resolvendo uma dor real de negócio: certificação socioambiental por satélite, inteligência de capital e fomento, agente autônomo de licitações, orquestração de pagamentos bancários em Go, saúde mental corporativa com ML local, provisionamento judicial preditivo com IA on-premise, conciliação de depósitos judiciais, CRM móvel white-label, portaria inteligente e gestão de energia em condomínios.
-                        </p>
-                        <p class="exp-description" data-key="exp2Desc2">
-                            Do lado <strong>mobile</strong>, publiquei e mantenho quatro apps nas lojas sob a Doublethree: um app de energia por assinatura em React Native (com API de 184 mil linhas por trás, três integrações de distribuidora capturando fatura por contingência), o app de saúde mental corporativa em React Native, um CRM móvel white-label com Expo Router e builds nativos versionados, e um app de escala de plantão em Flutter com Firebase. Faço o ciclo completo — bump de versão, build assinado, upload por ASC API e Play Developer API — sem pipeline gerenciado.
-                        </p>
-                        <p class="exp-description" data-key="exp2Desc3">
-                            Também respondo pela infraestrutura: migração completa de AWS EC2 para VPS (bancos e objetos), cerca de 20 processos de oito negócios atrás de Caddy, observabilidade com Prometheus/Grafana/Loki/Alertmanager e backup com PITR provado (RTO medido em 38 minutos).
-                        </p>
-                        <div class="exp-tags">
-                            <span class="tag">Liderança</span><span class="tag">React Native</span><span class="tag">Flutter</span><span class="tag">Expo</span>
-                            <span class="tag">Go</span><span class="tag">Python</span><span class="tag">Node.js</span><span class="tag">Next.js</span>
-                            <span class="tag">PostGIS</span><span class="tag">XGBoost</span><span class="tag">vLLM</span><span class="tag">ONNX</span>
-                            <span class="tag">Docker</span><span class="tag">Prometheus</span>
-                        </div>
-                    </div>
-
-                    <!-- Exp 1: Grupo Negocios Publicos -->
-                    <div class="exp-card" data-aos="fade-up">
-                        <div class="exp-accent"></div>
-                        <div class="exp-header">
-                            <div class="exp-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                            </div>
-                            <div>
-                                <h3 class="exp-title" data-key="exp1Title">Desenvolvedor Pleno</h3>
-                                <span class="exp-company">Grupo Negócios Públicos (Vanlink)</span>
-                            </div>
-                            <span class="exp-period" data-key="exp1Period">2025 — Presente</span>
-                        </div>
-                        <p class="exp-description" data-key="exp1Desc">
-                            Lidero o desenvolvimento e a arquitetura da plataforma integrada de SGI e CRM, e sou responsável pelos <strong>dois aplicativos móveis em Flutter publicados na App Store e na Google Play</strong> — o app dos responsáveis e o app dos condutores. No mobile, resolvi os problemas que não estão no tutorial: tracking em tempo real do condutor para o responsável, gate de consentimento LGPD servido pelo backend, geocoding com validação cruzada de endereço de escola, e push notification com caminho diferente por plataforma (FCM no Android, <strong>APNs direto no iOS</strong> depois que o projeto Firebase corrompeu). Também corrigi um IDOR no fluxo de chat entre responsável e condutor.
-                        </p>
-                        <p class="exp-description" data-key="exp1Desc2">
-                            No backend, engenharia de controle de pagamento e orquestração de APIs com gateways e mensageria, atuação cross-stack em PHP, Go, Python e Node.js, e automação de processos com IA — incluindo um pipeline de extração documental que saiu de 8 minutos para 10 segundos por documento ao trocar o modelo local por um LLM maior com chunking correto. Infraestrutura on-premise atrás de VPN, Docker, CI/CD e bancos MySQL e PostgreSQL.
-                        </p>
-                        <div class="exp-tags">
-                            <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">APNs</span><span class="tag">FCM</span>
-                            <span class="tag">PHP</span><span class="tag">Go</span><span class="tag">Python</span><span class="tag">Node.js</span>
-                            <span class="tag">CI/CD</span><span class="tag">Docker</span><span class="tag">LLMs</span>
-                            <span class="tag">MySQL</span><span class="tag">PostgreSQL</span>
-                        </div>
-                    </div>
-
-                    <!-- Exp 3: Meisters Solutions -->
-                    <div class="exp-card" data-aos="fade-up">
-                        <div class="exp-accent"></div>
-                        <div class="exp-header">
-                            <div class="exp-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
-                            </div>
-                            <div>
-                                <h3 class="exp-title" data-key="exp3Title">Java & PHP Developer</h3>
-                                <span class="exp-company">Meisters Solutions</span>
-                            </div>
-                            <span class="exp-period" data-key="exp3Period">2024 — 2025</span>
-                        </div>
-                        <p class="exp-description" data-key="exp3Desc">
-                            Desenvolvedor Full-Stack com Java (Spring Boot, Hibernate/JPA, Maven) e PHP (Laravel) para APIs RESTful de alta performance. Liderança técnica em projetos de Python e Machine Learning, focado na otimização de pipelines de dados (ETL/ELT) para o setor farmacêutico. Criação do BlauSight — sistema de gestão da qualidade com IA generativa — e do Ballesol CareAI, agente de IA com criptografia E2E hospedado em AWS.
-                        </p>
-                        <div class="exp-tags">
-                            <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Laravel</span>
-                            <span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">AWS</span>
-                            <span class="tag">ETL/ELT</span><span class="tag">Docker</span>
-                        </div>
-                    </div>
-
-                    <!-- Exp 4: Positivo -->
-                    <div class="exp-card" data-aos="fade-up">
-                        <div class="exp-accent"></div>
-                        <div class="exp-header">
-                            <div class="exp-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-                            </div>
-                            <div>
-                                <h3 class="exp-title" data-key="exp4Title">Agente de Suporte TI</h3>
-                                <span class="exp-company">Positivo Tecnologia</span>
-                            </div>
-                            <span class="exp-period" data-key="exp4Period">2023 — 2024</span>
-                        </div>
-                        <p class="exp-description" data-key="exp4Desc">
-                            Integrei o time de Tech Services da Positivo no suporte técnico à International Meal Company (IMC). Responsável pela administração e triagem do backlog, distribuição de demandas à equipe e aplicação de boas práticas ITIL para priorização por criticidade. Mantive comunicação direta com fornecedores para resolução de questões técnicas envolvendo infraestrutura, redes e sistemas críticos de operação. Experiência prática em troubleshooting de ambientes complexos e gestão de SLAs em operação de larga escala.
-                        </p>
-                        <div class="exp-tags">
-                            <span class="tag">ITIL</span><span class="tag">Troubleshooting</span><span class="tag">SLA</span>
-                            <span class="tag">Infraestrutura</span><span class="tag">Gestão de Backlog</span>
-                        </div>
-                    </div>
-
-                    <!-- Exp 5: TRI CS -->
-                    <div class="exp-card" data-aos="fade-up">
-                        <div class="exp-accent"></div>
-                        <div class="exp-header">
-                            <div class="exp-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                            </div>
-                            <div>
-                                <h3 class="exp-title" data-key="exp5Title">Consultor Técnico Oracle</h3>
-                                <span class="exp-company">TRI CS Inc.</span>
-                            </div>
-                            <span class="exp-period" data-key="exp5Period">2023</span>
-                        </div>
-                        <p class="exp-description" data-key="exp5Desc">
-                            Atuei em projetos nacionais e internacionais de implementação do ecossistema Oracle. Desenvolvi integrações entre sistemas corporativos utilizando Oracle Integration Cloud (OIC), construindo fluxos de orquestração, transformação de dados e conexões com APIs REST/SOAP. Criei relatórios analíticos e operacionais com Oracle BI Publisher para tomada de decisão. Experiência em ambientes enterprise com ciclos de implementação complexos e stakeholders multinacionais.
-                        </p>
-                        <div class="exp-tags">
-                            <span class="tag">Oracle Cloud</span><span class="tag">OIC</span><span class="tag">BI Publisher</span>
-                            <span class="tag">REST/SOAP</span><span class="tag">Integrações</span><span class="tag">Enterprise</span>
-                        </div>
-                    </div>
-
-                    <!-- Exp 6: ICI -->
-                    <div class="exp-card" data-aos="fade-up">
-                        <div class="exp-accent"></div>
-                        <div class="exp-header">
-                            <div class="exp-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                            </div>
-                            <div>
-                                <h3 class="exp-title" data-key="exp6Title">Técnico de Suporte N1</h3>
-                                <span class="exp-company">ICI — Instituto Curitiba de Informática</span>
-                            </div>
-                            <span class="exp-period" data-key="exp6Period">2022 — 2023</span>
-                        </div>
-                        <p class="exp-description" data-key="exp6Desc">
-                            Suporte técnico direto à Prefeitura de Curitiba, abrangendo diagnóstico e resolução de problemas de software, hardware e rede. Colaboração constante com equipes de infraestrutura, NOC e técnicos de campo para escalonamento eficiente de incidentes. Responsável pela documentação de chamados e contribuição ativa à base de conhecimento do projeto, garantindo rastreabilidade e melhoria contínua dos processos de atendimento.
-                        </p>
-                        <div class="exp-tags">
-                            <span class="tag">Suporte N1</span><span class="tag">Redes</span><span class="tag">Hardware</span>
-                            <span class="tag">NOC</span><span class="tag">Documentação</span><span class="tag">ITSM</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects -->
-        <section id="projects" class="projects-section">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-number">03</span>
-                    <h2 class="section-title" data-key="projectsTitle">Projetos em Destaque</h2>
-                    <div class="section-line"></div>
-                </div>
-
-                <div class="projects-filter">
-                    <button class="filter-btn active" data-filter="all" data-key="projFilterAll">Todos</button>
-                    <button class="filter-btn" data-filter="ai" data-key="projFilterAi">IA / ML</button>
-                    <button class="filter-btn" data-filter="platform" data-key="projFilterPlatform">Plataformas</button>
-                    <button class="filter-btn" data-filter="mobile" data-key="projFilterMobile">Mobile</button>
-                    <button class="filter-btn" data-filter="system" data-key="projFilterSystem">Sistemas</button>
-                    <button class="filter-btn" data-filter="infra" data-key="projFilterInfra">Infra</button>
-                </div>
-
-                <div class="projects-grid">
-
-                    <!-- Terra-fy -->
-                    <article class="project-card" data-category="platform" data-aos="fade-up">
-                        <div class="project-icon" style="--icon-bg: #10B981; --icon-bg-light: rgba(16,185,129,0.12)">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
-                        </div>
-                        <h3 class="project-title">Terra-fy</h3>
-                        <p class="project-subtitle" data-key="proj1Subtitle">Certificação socioambiental por satélite</p>
-                        <p class="project-description" data-key="proj1Desc">
-                            Plataforma SaaS que emite certificado socioambiental de imóvel rural cruzando a geometria oficial do CAR contra nove bases federais em PostGIS — PRODES, DETER, IBAMA, INCRA, FUNAI, ICMBio e outras. O certificado sai em PDF assinado com ICP-Brasil A1, com QR e hash verificáveis, em menos de 5 minutos após o pagamento. Cobertura nacional, com tile server MVT próprio para o mapa. 65 mil linhas de código.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">FastAPI</span><span class="tag">PostGIS</span><span class="tag">MapLibre</span><span class="tag">pyHanko</span><span class="tag">Stripe</span><span class="tag">AWS</span>
-                        </div>
-                    </article>
-
-                    <!-- Aportia -->
-                    <article class="project-card" data-category="ai" data-aos="fade-up">
-                        <div class="project-icon" style="--icon-bg: #A855F7; --icon-bg-light: rgba(168,85,247,0.12)">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>
-                        </div>
-                        <h3 class="project-title">Aportia</h3>
-                        <p class="project-subtitle" data-key="proj2Subtitle">Inteligência de capital e fomento (BYOK)</p>
-                        <p class="project-description" data-key="proj2Desc">
-                            Plataforma que monitora fontes oficiais de capital e fomento, calcula um score de fit explicável critério por critério entre o perfil da empresa e cada oportunidade, e analisa o documento inteiro com IA. O modelo BYOK é o diferencial: a chave de LLM é do cliente (OpenAI, Anthropic, Groq ou Gemini) e a análise nunca sai da conta dele. Busca híbrida BM25 + embeddings sobre base do TCU e Lei 14.133/21. 28 entidades de dados, 50 rotas de API.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Next.js</span><span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">LLM</span><span class="tag">BM25</span><span class="tag">BYOK</span>
-                        </div>
-                    </article>
-
-                    <!-- Licitaqui -->
-                    <article class="project-card" data-category="ai" data-aos="fade-up">
-                        <div class="project-icon" style="--icon-bg: #F59E0B; --icon-bg-light: rgba(245,158,11,0.12)">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m14.5 12.5-8 8a2.12 2.12 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>
-                        </div>
-                        <h3 class="project-title">Licitaqui</h3>
-                        <p class="project-subtitle" data-key="proj3Subtitle">Agente autônomo de licitações públicas</p>
-                        <p class="project-description" data-key="proj3Desc">
-                            Agente que lê continuamente os editais publicados no Brasil (PNCP e Comprasnet) e entrega só os que a empresa pode ganhar, citando o trecho literal que prova cada afirmação. Valida que o edital existe de fato antes de indexar — sem edital fantasma. Faz análise jurídica multi-passe de habilitação, detecta restrições de competitividade e cruza jurisprudência do TCU contra cada risco. Chat especialista com RAG sobre os editais da conta. 51 entidades, 68 rotas de API, 79 mil linhas.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Next.js</span><span class="tag">pgvector</span><span class="tag">Playwright</span><span class="tag">RAG</span><span class="tag">LLM on-prem</span>
-                        </div>
-                    </article>
-
-                    <!-- Agentes de WhatsApp -->
-                    <article class="project-card" data-category="ai" data-aos="fade-up">
-                        <div class="project-icon" style="--icon-bg: #25D366; --icon-bg-light: rgba(37,211,102,0.12)">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></svg>
-                        </div>
-                        <h3 class="project-title">Agentes de WhatsApp</h3>
-                        <p class="project-subtitle" data-key="proj17Subtitle">Camada de WhatsApp sobre a Cloud API da Meta</p>
-                        <p class="project-description" data-key="proj17Desc">
-                            Camada conversacional de WhatsApp que conecta os produtos da casa ao canal onde o cliente realmente responde. Sobre a Cloud API oficial da Meta, com webhook assinado e verificado: entrega de resultados (o Licitaqui manda ao usuário só os editais que ele pode ganhar), qualificação de leads e atendimento com agente de IA. O LLM responde com RAG sobre a base da conta e a IA pode rodar on-premise, sem o dado da conversa sair do perímetro do cliente.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">WhatsApp Cloud API</span><span class="tag">Webhook</span><span class="tag">LLM</span><span class="tag">RAG</span><span class="tag">On-prem</span>
-                        </div>
-                    </article>
-
-                    <!-- PaymentsHub -->
-                    <article class="project-card" data-category="system" data-aos="fade-up">
-                        <div class="project-icon" style="--icon-bg: #3B82F6; --icon-bg-light: rgba(59,130,246,0.12)">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
-                        </div>
-                        <h3 class="project-title">PaymentsHub</h3>
-                        <p class="project-subtitle" data-key="proj4Subtitle">Orquestração de pagamentos bancários</p>
-                        <p class="project-description" data-key="proj4Desc">
-                            Orquestrador de pagamentos escrito em Go para quem paga em escala. Recebe o lote do ERP, pré-valida contra a API do banco, exige aprovação humana com RBAC e executa por PIX REST ou lote CNAB 240 via SFTP auditado. Idempotência por pagamento, certificados mTLS versionados por conexão bancária, webhooks assinados com retry rastreável e trilha de eventos imutável. 21 tabelas versionadas, 50 rotas HTTP, binários separados de API e worker.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Go</span><span class="tag">PostgreSQL</span><span class="tag">River</span><span class="tag">MinIO</span><span class="tag">CNAB 240</span><span class="tag">PIX</span>
-                        </div>
-                    </article>
-
-                    <!-- OnMe -->
-                    <article class="project-card" data-category="ai" data-aos="fade-up">
-                        <div class="project-icon" style="--icon-bg: #EC4899; --icon-bg-light: rgba(236,72,153,0.12)">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-                        </div>
-                        <h3 class="project-title">OnMe</h3>
-                        <p class="project-subtitle" data-key="proj5Subtitle">Saúde mental corporativa com ML local</p>
-                        <p class="project-description" data-key="proj5Desc">
-                            Plataforma completa de saúde mental corporativa em três superfícies sobre um backend único: app do colaborador em React Native, painel do RH e um motor de ML próprio. O diferencial é privacidade real: embeddings multilíngues rodam em ONNX Runtime dentro do próprio processo Node, sem nenhuma chamada a IA de terceiro. Taxonomia COPSOQ III com sete dimensões de risco psicossocial, resumo extrativo por TextRank e plano de ação na hierarquia da NR-01. 96 mil linhas somando as quatro peças.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">NestJS</span><span class="tag">React Native</span><span class="tag">ONNX Runtime</span><span class="tag">Prisma</span><span class="tag">NR-01</span>
-                        </div>
-                    </article>
-
-                    <!-- Lexis Predict -->
-                    <article class="project-card" data-category="ai" data-aos="fade-up">
-                        <div class="project-icon" style="--icon-bg: #6366F1; --icon-bg-light: rgba(99,102,241,0.12)">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5a3 3 0 1 0-5.997.125"/><path d="M12 5a3 3 0 1 1 5.997.125"/><path d="M6.003 5.125A3 3 0 0 0 4.5 8.5"/><path d="M17.997 5.125A3 3 0 0 1 19.5 8.5"/><path d="M12 5v14"/><path d="M8 19a3 3 0 0 0 8 0"/></svg>
-                        </div>
-                        <h3 class="project-title">Lexis Predict</h3>
-                        <p class="project-subtitle" data-key="proj6Subtitle">Provisionamento judicial preditivo</p>
-                        <p class="project-description" data-key="proj6Desc">
-                            Classificação preditiva de risco processual para provisão contábil sob CPC 25 / IAS 37, com IA 100% on-premise — nenhum token sai do perímetro do cliente. XGBoost e LightGBM com explicação SHAP obrigatória das top-5 features, LLMs servidos por vLLM (Llama 3.3 70B FP8, Sabiá-3, BGE-M3), e snapshot contábil selado por trigger no banco: imutável e verificável offline por hash. Classificação com confiança abaixo de 0,70 vai para revisão humana. 50 mil linhas.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">vLLM</span><span class="tag">SHAP</span><span class="tag">DuckDB</span><span class="tag">k3s</span>
-                        </div>
-                    </article>
-
-                    <!-- Lexis Vault -->
-                    <article class="project-card" data-category="system" data-aos="fade-up">
-                        <div class="project-icon" style="--icon-bg: #14B8A6; --icon-bg-light: rgba(20,184,166,0.12)">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M12 9v-.5"/><path d="M12 15.5V15"/></svg>
-                        </div>
-                        <h3 class="project-title">Lexis Vault</h3>
-                        <p class="project-subtitle" data-key="proj7Subtitle">Conciliação de depósitos judiciais</p>
-                        <p class="project-description" data-key="proj7Desc">
-                            O extrato do banco fala em ID de depósito, o tribunal fala em número de processo — o Vault amarra os dois. Ingere extrato bancário em CNAB 240 por SFTP, sincroniza processos e alvarás via DataJud/CNJ e PROJUDI (SOAP), e concilia depósito ↔ processo ↔ alvará num motor de quatro camadas. Orquestração em Airflow: CNAB diário, tribunais a cada duas horas. 21 tabelas, deploy em Kubernetes.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">FastAPI</span><span class="tag">Airflow</span><span class="tag">PostgreSQL</span><span class="tag">CNAB 240</span><span class="tag">Kubernetes</span>
-                        </div>
-                    </article>
-
-                    <!-- Cadência -->
-                    <article class="project-card" data-category="mobile" data-aos="fade-up">
-                        <div class="project-icon" style="--icon-bg: #0EA5E9; --icon-bg-light: rgba(14,165,233,0.12)">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h7v7H3z"/><path d="M14 3h7v7h-7z"/><path d="M3 14h7v7H3z"/><path d="M14 14h7v7h-7z"/></svg>
-                        </div>
-                        <h3 class="project-title">Cadência</h3>
-                        <p class="project-subtitle" data-key="proj8Subtitle">CRM móvel white-label para agências</p>
-                        <p class="project-description" data-key="proj8Desc">
-                            CRM móvel publicado nas duas lojas, para agências e assessorias operarem fora do escritório. Pipeline de negócios, contatos, atividades, entregas por cliente, biblioteca de mídia e faturamento — 29 telas em nove domínios, com Expo Router e builds nativos iOS e Android versionados. Backend multi-tenant white-label: cada agência entra pelo próprio subdomínio, com a própria marca. 30 entidades de dados.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">React Native</span><span class="tag">Expo Router</span><span class="tag">NestJS</span><span class="tag">Multi-tenant</span><span class="tag">iOS</span><span class="tag">Android</span>
-                        </div>
-                    </article>
-
-                    <!-- LogiSentry -->
-                    <article class="project-card" data-category="system" data-aos="fade-up">
-                        <div class="project-icon" style="--icon-bg: #94A3B8; --icon-bg-light: rgba(148,163,184,0.12)">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/><path d="M14 8h4l4 4v5a1 1 0 0 1-1 1h-2"/></svg>
-                        </div>
-                        <h3 class="project-title">LogiSentry</h3>
-                        <p class="project-subtitle" data-key="proj9Subtitle">Portaria inteligente B2B</p>
-                        <p class="project-description" data-key="proj9Desc">
-                            SaaS multi-tenant que unifica agendamento de caminhão, controle de visitante e reserva de sala numa portaria só — com PWA de totem rodando no tablet da recepção. Monorepo Turborepo com três aplicações (web, API, totem), design system próprio e internacionalização em cinco idiomas. 20 entidades, 35 telas, billing por assinatura via Stripe.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Turborepo</span><span class="tag">NestJS</span><span class="tag">Next.js</span><span class="tag">Prisma</span><span class="tag">Stripe</span><span class="tag">PWA</span>
-                        </div>
-                    </article>
-
-                    <!-- AmperCondo -->
-                    <article class="project-card" data-category="system" data-aos="fade-up">
-                        <div class="project-icon" style="--icon-bg: #84CC16; --icon-bg-light: rgba(132,204,22,0.12)">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
-                        </div>
-                        <h3 class="project-title">AmperCondo</h3>
-                        <p class="project-subtitle" data-key="proj10Subtitle">Gestão de energia em condomínios</p>
-                        <p class="project-description" data-key="proj10Desc">
-                            Acaba com o rateio de energia por fração ideal: medidor por unidade, leitura mensal, tarifa configurável e cobrança individual por boleto ou PIX com baixa automática por webhook. Backend em Go com arquitetura hexagonal e multi-tenant por schema PostgreSQL (search_path no middleware), quatro papéis de acesso e faturamento idempotente — nunca cobra a mesma leitura duas vezes. 15 tabelas, event bus interno.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Go</span><span class="tag">Hexagonal</span><span class="tag">PostgreSQL</span><span class="tag">ASAAS</span><span class="tag">Multi-tenant</span>
-                        </div>
-                    </article>
-
-                    <!-- Wave Energia -->
-                    <article class="project-card" data-category="mobile" data-aos="fade-up">
-                        <div class="project-icon" style="--icon-bg: #FBBF24; --icon-bg-light: rgba(251,191,36,0.12)">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-                        </div>
-                        <h3 class="project-title">Wave Energia</h3>
-                        <p class="project-subtitle" data-key="proj11Subtitle">App e plataforma de energia por assinatura</p>
-                        <p class="project-description" data-key="proj11Desc">
-                            Ecossistema de energia por assinatura: app mobile React Native publicado nas duas lojas mais a API que sustenta a operação — 184 mil linhas, o maior código do meu portfólio. Três integrações de distribuidora capturando fatura por contingência (quando uma falha, a outra assume), reconciliação de faturas em lote, leitura de PDF de concessionária, bandeira tarifária e créditos de energia. Integração com Solarz para 14 usinas.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">React Native</span><span class="tag">Node.js</span><span class="tag">AWS</span><span class="tag">Integrações</span><span class="tag">iOS</span><span class="tag">Android</span>
-                        </div>
-                    </article>
-
-                    <!-- Vanlink — apps de transporte escolar -->
-                    <article class="project-card" data-category="mobile" data-aos="fade-up">
-                        <div class="project-icon" style="--icon-bg: #16BA55; --icon-bg-light: rgba(22,186,85,0.12)">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>
-                        </div>
-                        <h3 class="project-title">Vanlink — apps de transporte escolar</h3>
-                        <p class="project-subtitle" data-key="proj12Subtitle">Dois apps Flutter em produção nas lojas</p>
-                        <p class="project-description" data-key="proj12Desc">
-                            App dos pais e app do condutor, ambos em Flutter e publicados na App Store e Google Play. Tracking em tempo real do condutor para o responsável, fluxo “encontrar van” com chat, geocoding com validação cruzada de endereço de escola e gate de consentimento LGPD servido pelo backend. Push resolvido de forma diferente em cada app: FCM no Android e no condutor, APNs direto no app dos pais depois que o Firebase corrompeu no iOS. Corrigi também um IDOR no chat.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">APNs</span><span class="tag">FCM</span><span class="tag">Geocoding</span><span class="tag">LGPD</span>
-                        </div>
-                    </article>
-
-                    <!-- Pipeline de extração documental com LLM -->
-                    <article class="project-card" data-category="ai" data-aos="fade-up">
-                        <div class="project-icon" style="--icon-bg: #F97316; --icon-bg-light: rgba(249,115,22,0.12)">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></svg>
-                        </div>
-                        <h3 class="project-title">Pipeline de extração documental com LLM</h3>
-                        <p class="project-subtitle" data-key="proj13Subtitle">De 8 minutos para 10 segundos</p>
-                        <p class="project-description" data-key="proj13Desc">
-                            Pipeline de leitura de PDF de propostas comerciais no ERP da Vanlink. A versão com modelo local de 3B alucinava campos e levava de 4 a 8 minutos por documento; migrei para Claude Sonnet 5 com chunking adequado e o tempo caiu para 10 segundos, com 5 de 5 campos corretos onde antes errava. A IA local continua servida pela rede Docker interna, nunca pelo domínio público.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">LLM</span><span class="tag">Claude</span><span class="tag">Ollama</span><span class="tag">Docker</span><span class="tag">PHP</span><span class="tag">Python</span>
-                        </div>
-                    </article>
-
-                    <!-- wselect — plataforma de ensino -->
-                    <article class="project-card" data-category="platform" data-aos="fade-up">
-                        <div class="project-icon" style="--icon-bg: #8B5CF6; --icon-bg-light: rgba(139,92,246,0.12)">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.1 2.7 3 6 3s6-1.9 6-3v-5"/></svg>
-                        </div>
-                        <h3 class="project-title">wselect — plataforma de ensino</h3>
-                        <p class="project-subtitle" data-key="proj14Subtitle">LMS em produção</p>
-                        <p class="project-description" data-key="proj14Desc">
-                            Plataforma de ensino a distância em produção, com 106 mil linhas de código e deploy automatizado por GitHub Actions em VPS próprio. Gestão de cursos, trilhas, matrículas e acompanhamento de alunos.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">GitHub Actions</span><span class="tag">LMS</span>
-                        </div>
-                    </article>
-
-                    <!-- Escala NOC -->
-                    <article class="project-card" data-category="mobile" data-aos="fade-up">
-                        <div class="project-icon" style="--icon-bg: #22D3EE; --icon-bg-light: rgba(34,211,238,0.12)">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="m9 16 2 2 4-4"/></svg>
-                        </div>
-                        <h3 class="project-title">Escala NOC</h3>
-                        <p class="project-subtitle" data-key="proj15Subtitle">App de escala de plantão</p>
-                        <p class="project-description" data-key="proj15Desc">
-                            App Flutter para gestão de escala de plantão de um centro de operações de rede, com backend Firebase. Distribuição de turnos, troca entre plantonistas e notificação de mudança.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Flutter</span><span class="tag">Firebase</span><span class="tag">iOS</span><span class="tag">Android</span>
-                        </div>
-                    </article>
-
-                    <!-- Infraestrutura própria (SRE) -->
-                    <article class="project-card" data-category="infra" data-aos="fade-up">
-                        <div class="project-icon" style="--icon-bg: #64748B; --icon-bg-light: rgba(100,116,139,0.12)">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></svg>
-                        </div>
-                        <h3 class="project-title">Infraestrutura própria (SRE)</h3>
-                        <p class="project-subtitle" data-key="proj16Subtitle">20 processos, 8 negócios, 1 servidor</p>
-                        <p class="project-description" data-key="proj16Desc">
-                            Migrei toda a operação de AWS EC2 para um VPS de 8 vCPU e 32 GB, incluindo bancos e objetos, e hoje sustento cerca de 20 processos de oito negócios distintos atrás de Caddy com certificado wildcard por DNS-01. Observabilidade completa com Prometheus, Grafana, Loki, Alertmanager e exporters. O backup tem PITR provado, não presumido: um restore com recovery_target_time parou a 1,2 segundo do alvo, com dado validado e RTO medido em 38 minutos.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Docker</span><span class="tag">Caddy</span><span class="tag">PostgreSQL</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">PITR</span>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills / Stack -->
-        <section id="skills" class="skills-section">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-number">04</span>
-                    <h2 class="section-title" data-key="skillsTitle">Tech Stack</h2>
-                    <div class="section-line"></div>
-                </div>
-
-                <div class="skills-grid">
-                    <div class="skill-category" data-aos="fade-up">
-                        <h3 class="skill-cat-title" data-key="skillsCat1">Linguagens</h3>
-                        <div class="skill-items">
-                            <div class="skill-chip"><span>Java</span></div>
-                            <div class="skill-chip"><span>Python</span></div>
-                            <div class="skill-chip"><span>Go</span></div>
-                            <div class="skill-chip"><span>Rust</span></div>
-                            <div class="skill-chip"><span>PHP</span></div>
-                            <div class="skill-chip"><span>TypeScript</span></div>
-                            <div class="skill-chip"><span>JavaScript</span></div>
-                            <div class="skill-chip"><span>C++</span></div>
-                            <div class="skill-chip"><span>Dart</span></div>
-                            <div class="skill-chip"><span>Kotlin</span></div>
-                            <div class="skill-chip"><span>Swift</span></div>
-                            <div class="skill-chip"><span>SQL</span></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-category" data-aos="fade-up">
-                        <h3 class="skill-cat-title">Frameworks & Libraries</h3>
-                        <div class="skill-items">
-                            <div class="skill-chip"><span>Spring Boot</span></div>
-                            <div class="skill-chip"><span>Laravel</span></div>
-                            <div class="skill-chip"><span>React</span></div>
-                            <div class="skill-chip"><span>Next.js</span></div>
-                            <div class="skill-chip"><span>Vue.js</span></div>
-                            <div class="skill-chip"><span>Node.js</span></div>
-                            <div class="skill-chip"><span>Flask</span></div>
-                            <div class="skill-chip"><span>Flutter</span></div>
-                            <div class="skill-chip"><span>Hibernate/JPA</span></div>
-                            <div class="skill-chip"><span>jQuery</span></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-category" data-aos="fade-up">
-                        <h3 class="skill-cat-title" data-key="skillsCat3">IA / ML & Dados</h3>
-                        <div class="skill-items">
-                            <div class="skill-chip"><span>TensorFlow</span></div>
-                            <div class="skill-chip"><span>PyTorch</span></div>
-                            <div class="skill-chip"><span>Scikit-learn</span></div>
-                            <div class="skill-chip"><span>OpenCV</span></div>
-                            <div class="skill-chip"><span>LLMs</span></div>
-                            <div class="skill-chip"><span>NLP</span></div>
-                            <div class="skill-chip"><span>Computer Vision</span></div>
-                            <div class="skill-chip"><span>ETL/ELT</span></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-category" data-aos="fade-up">
-                        <h3 class="skill-cat-title" data-key="skillsCat4">Cloud & DevOps</h3>
-                        <div class="skill-items">
-                            <div class="skill-chip"><span>AWS</span></div>
-                            <div class="skill-chip"><span>Docker</span></div>
-                            <div class="skill-chip"><span>CI/CD</span></div>
-                            <div class="skill-chip"><span>Git</span></div>
-                            <div class="skill-chip"><span>Linux</span></div>
-                            <div class="skill-chip"><span>Nginx</span></div>
-                            <div class="skill-chip"><span>Redis</span></div>
-                            <div class="skill-chip"><span>RabbitMQ</span></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-category" data-aos="fade-up">
-                        <h3 class="skill-cat-title">Databases</h3>
-                        <div class="skill-items">
-                            <div class="skill-chip"><span>PostgreSQL</span></div>
-                            <div class="skill-chip"><span>MySQL</span></div>
-                            <div class="skill-chip"><span>MongoDB</span></div>
-                            <div class="skill-chip"><span>PostGIS</span></div>
-                            <div class="skill-chip"><span>Amazon Redshift</span></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-category" data-aos="fade-up">
-                        <h3 class="skill-cat-title" data-key="skillsCat6">Mobile & Multiplataforma</h3>
-                        <div class="skill-items">
-                            <div class="skill-chip"><span>Flutter</span></div>
-                            <div class="skill-chip"><span>Kotlin</span></div>
-                            <div class="skill-chip"><span>Swift</span></div>
-                            <div class="skill-chip"><span>React Native</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact -->
-        <section id="contact" class="contact-section">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-number">05</span>
-                    <h2 class="section-title" data-key="contactTitle">Vamos Conversar?</h2>
-                    <div class="section-line"></div>
-                </div>
-
-                <div class="contact-content">
-                    <div class="contact-info">
-                        <p class="contact-lead" data-key="contactDesc">
-                            Estou sempre aberto a novas oportunidades, projetos desafiadores e parcerias estratégicas. Vamos construir algo extraordinário juntos.
-                        </p>
-                        <div class="contact-methods">
-                            <a href="mailto:samuel.mauli@gmail.com" class="contact-card">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                                <div>
-                                    <span class="contact-label">Email</span>
-                                    <span class="contact-value">samuel.mauli@gmail.com</span>
-                                </div>
+                    <div>
+                        <p class="hero__desc" data-hero style="--d:2" data-key="heroDescription">Lidero equipes de desenvolvimento e a entrega de produto de ponta a ponta — do problema de negócio ao que roda em produção.</p>
+                        <div class="hero__ctas" data-hero style="--d:3">
+                            <a class="btn btn--solid magnetic cv-link" href="Doc/SamuelMauli_PtBr.pdf" target="_blank" rel="noopener">
+                                <span class="dot" aria-hidden="true"></span><span data-key="heroCv">Baixar CV</span>
                             </a>
-                            <a href="https://www.linkedin.com/in/samuelmauli/" class="contact-card" target="_blank">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-                                <div>
-                                    <span class="contact-label">LinkedIn</span>
-                                    <span class="contact-value">in/samuelmauli</span>
-                                </div>
-                            </a>
-                            <a href="https://github.com/SamuelMauli" class="contact-card" target="_blank">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                                <div>
-                                    <span class="contact-label">GitHub</span>
-                                    <span class="contact-value">SamuelMauli</span>
-                                </div>
-                            </a>
-                            <a href="tel:+5547992770701" class="contact-card">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                                <div>
-                                    <span class="contact-label" data-key="contactPhone">Telefone</span>
-                                    <span class="contact-value">+55 (47) 99277-0701</span>
-                                </div>
+                            <span class="hero__divider" aria-hidden="true"></span>
+                            <a class="btn magnetic" href="https://github.com/SamuelMauli" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+                                GitHub
                             </a>
                         </div>
                     </div>
+                </div>
+            </div>
+            <div class="hero__foot">
+                <span class="scroll-cue"><i aria-hidden="true"></i><span data-key="heroScrollHint">Role para explorar</span></span>
+                <span class="hide-sm">Curitiba, BR · <span class="mono" data-clock>--:--</span></span>
+            </div>
+        </section>
 
-                    <form class="contact-form" id="contactForm" novalidate>
-                        <div class="form-group">
-                            <label for="name" data-key="formName">Nome</label>
-                            <input type="text" id="name" name="name" required autocomplete="name">
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" required autocomplete="email">
-                        </div>
-                        <div class="form-group">
-                            <label for="subject" data-key="formSubject">Assunto</label>
-                            <input type="text" id="subject" name="subject" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="message" data-key="formMessage">Mensagem</label>
-                            <textarea id="message" name="message" rows="5" required></textarea>
-                        </div>
+        <!-- MARQUEE -->
+        <div class="marquees" aria-hidden="true">
+            <div class="marquee" data-marquee></div>
+            <div class="marquee marquee--rev" data-marquee></div>
+        </div>
 
-                        <!-- Honeypot: invisível para humanos, irresistível para bots.
-                             Fora do fluxo de tab e do leitor de tela. -->
-                        <div class="form-honeypot" aria-hidden="true">
-                            <label for="website">Não preencha este campo</label>
-                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        <!-- SOBRE -->
+        <section class="section" id="about">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 class="h-section title-split" data-split><span class="mask"><span style="--i:0;--from:2.4rem" data-key="aboutTitleA">Sobre</span></span> <span class="mask"><span style="--i:1;--from:-1.7rem" data-key="aboutTitleB">mim</span></span></h2>
+                    <span class="section-num">01 / 05</span>
+                </div>
+                <div class="about__layout">
+                    <div class="frame" data-reveal>
+                        <span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span>
+                        <p class="about__lead" id="aboutLead" data-key="aboutLead">Cofundador e tech lead.</p>
+                        <div class="about__cols">
+                            <p data-key="aboutDesc1"></p>
+                            <p data-key="aboutDesc2"></p>
+                            <p data-key="aboutDesc3"></p>
                         </div>
+                    </div>
+                    <div class="stats" data-reveal>
+                        <div class="stat cross"><span class="stat__n"><span data-count-since="2022-01-07" data-count="4">0</span><sup>+</sup></span><span class="stat__l" data-key="aboutStat1">Anos de Experiência</span></div>
+                        <div class="stat cross"><span class="stat__n"><span data-count="45">0</span><sup>+</sup></span><span class="stat__l" data-key="aboutStat2">Projetos Entregues</span></div>
+                        <div class="stat cross"><span class="stat__n"><span data-count="10">0</span></span><span class="stat__l" data-key="aboutStat3">Produtos Próprios</span></div>
+                        <div class="stat cross"><span class="stat__n"><span data-count="6">0</span></span><span class="stat__l" data-key="aboutStat4">Apps nas Lojas</span></div>
+                        <div class="stat cross"><span class="stat__n"><span data-count="12">0</span><sup>+</sup></span><span class="stat__l" data-key="aboutStat5">Linguagens</span></div>
+                        <div class="stat cross"><span class="stat__n"><span data-count="3">0</span></span><span class="stat__l" data-key="aboutStat6">Idiomas</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                        <div class="form-consent">
-                            <label for="consent">
-                                <input type="checkbox" id="consent" name="consent" required>
-                                <span data-key="formConsent">Concordo que meus dados sejam usados apenas para responder este contato.</span>
-                            </label>
+        <!-- EXPERIÊNCIA -->
+        <section class="section" id="experience">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 class="h-section title-split" data-split><span class="mask"><span style="--i:0;--from:3.1rem" data-key="experienceTitle">Experiência</span></span></h2>
+                    <span class="section-num">02 / 05</span>
+                </div>
+                <div class="timeline" id="timeline">
+                    <span class="timeline__rail" aria-hidden="true"><i></i></span>
+
+                    <article class="job" data-reveal>
+                        <div class="job__when"><span class="job__period" data-key="expOwPeriod">2026 — Presente</span><span class="job__company">One Way</span></div>
+                        <div>
+                            <h3 class="job__title"><span data-key="expOwTitle">Tech Lead</span><span class="job__at">One Way</span></h3>
+                            <div class="job__body"><p data-key="expOwDesc"></p></div>
+                            <ul class="pills"><li>Tech Lead</li><li>Gestão de Equipe</li><li>Arquitetura</li><li>Disaster Recovery</li><li>OIDC / SSO</li><li>Dokploy</li><li>Observabilidade</li></ul>
                         </div>
+                    </article>
 
-                        <button type="submit" class="btn btn-accent btn-full" id="contactSubmit">
-                            <span class="btn-spinner" aria-hidden="true"></span>
-                            <span data-key="formSubmit">Enviar Mensagem</span>
-                            <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                        </button>
-
-                        <p class="form-status" id="contactStatus" role="status" aria-live="polite"></p>
-                    </form>
-
-                    <!-- Confirmação: substitui o formulário quando a mensagem sai -->
-                    <div class="form-sent" id="contactSent" role="status" aria-live="polite" hidden>
-                        <div class="form-sent-check" aria-hidden="true">
-                            <svg viewBox="0 0 52 52">
-                                <circle class="check-circle" cx="26" cy="26" r="23" fill="none"/>
-                                <path class="check-mark" fill="none" d="M14 27l8 8 16-16"/>
-                            </svg>
+                    <article class="job" data-reveal>
+                        <div class="job__when"><span class="job__period" data-key="exp2Period">2024 — Presente</span><span class="job__company">Doublethree</span></div>
+                        <div>
+                            <h3 class="job__title"><span data-key="exp2Title">Cofundador &amp; Líder de Tecnologia</span><span class="job__at">Doublethree</span></h3>
+                            <div class="job__body"><p data-key="exp2Desc"></p><p data-key="exp2Desc2"></p><p data-key="exp2Desc3"></p></div>
+                            <ul class="pills"><li>Liderança</li><li>React Native</li><li>Flutter</li><li>Expo</li><li>Go</li><li>Python</li><li>Node.js</li><li>Next.js</li><li>PostGIS</li><li>XGBoost</li><li>vLLM</li><li>ONNX</li><li>Docker</li><li>Prometheus</li></ul>
                         </div>
-                        <h3 class="form-sent-title" data-key="formSentTitle">Mensagem enviada</h3>
-                        <p class="form-sent-text" data-key="formSentText">Chegou direto no meu e-mail. Retorno em até 1 dia útil.</p>
-                        <button type="button" class="btn btn-outline btn-sm" id="contactAgain">
-                            <span data-key="formSentAgain">Enviar outra mensagem</span>
-                        </button>
+                    </article>
+
+                    <article class="job" data-reveal>
+                        <div class="job__when"><span class="job__period" data-key="exp1Period">2025 — Presente</span><span class="job__company">Grupo Negócios Públicos</span></div>
+                        <div>
+                            <h3 class="job__title"><span data-key="exp1Title">Desenvolvedor Pleno</span><span class="job__at">Grupo Negócios Públicos (Vanlink)</span></h3>
+                            <div class="job__body"><p data-key="exp1Desc"></p><p data-key="exp1Desc2"></p></div>
+                            <ul class="pills"><li>Flutter</li><li>Dart</li><li>APNs</li><li>FCM</li><li>PHP</li><li>Go</li><li>Python</li><li>Node.js</li><li>CI/CD</li><li>Docker</li><li>LLMs</li><li>MySQL</li><li>PostgreSQL</li></ul>
+                        </div>
+                    </article>
+
+                    <article class="job" data-reveal>
+                        <div class="job__when"><span class="job__period" data-key="exp3Period">2024 — 2025</span><span class="job__company">Meisters Solutions</span></div>
+                        <div>
+                            <h3 class="job__title"><span data-key="exp3Title">Java &amp; PHP Developer</span><span class="job__at">Meisters Solutions</span></h3>
+                            <div class="job__body"><p data-key="exp3Desc"></p></div>
+                            <ul class="pills"><li>Java</li><li>Spring Boot</li><li>Laravel</li><li>Python</li><li>TensorFlow</li><li>AWS</li><li>ETL/ELT</li><li>Docker</li></ul>
+                        </div>
+                    </article>
+
+                    <article class="job job--minor" data-reveal>
+                        <div class="job__when"><span class="job__period" data-key="exp4Period">2023 — 2024</span><span class="job__company">Positivo Tecnologia</span></div>
+                        <div>
+                            <h3 class="job__title"><span data-key="exp4Title">Agente de Suporte TI</span><span class="job__at">Positivo Tecnologia</span></h3>
+                            <div class="job__body"><p data-key="exp4Desc"></p></div>
+                            <ul class="pills"><li>ITIL</li><li>Troubleshooting</li><li>SLA</li><li>Infraestrutura</li><li>Gestão de Backlog</li></ul>
+                        </div>
+                    </article>
+
+                    <article class="job job--minor" data-reveal>
+                        <div class="job__when"><span class="job__period" data-key="exp5Period">2023</span><span class="job__company">TRI CS Inc.</span></div>
+                        <div>
+                            <h3 class="job__title"><span data-key="exp5Title">Consultor Técnico Oracle</span><span class="job__at">TRI CS Inc.</span></h3>
+                            <div class="job__body"><p data-key="exp5Desc"></p></div>
+                            <ul class="pills"><li>Oracle Cloud</li><li>OIC</li><li>BI Publisher</li><li>REST/SOAP</li><li>Integrações Enterprise</li></ul>
+                        </div>
+                    </article>
+
+                    <article class="job job--minor" data-reveal>
+                        <div class="job__when"><span class="job__period" data-key="exp6Period">2022 — 2023</span><span class="job__company">ICI</span></div>
+                        <div>
+                            <h3 class="job__title"><span data-key="exp6Title">Técnico de Suporte N1</span><span class="job__at">ICI — Instituto Curitiba de Informática</span></h3>
+                            <div class="job__body"><p data-key="exp6Desc"></p></div>
+                            <ul class="pills"><li>Suporte N1</li><li>Redes</li><li>Hardware</li><li>NOC</li><li>Documentação</li><li>ITSM</li></ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJETOS -->
+        <section class="section" id="projects">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 class="h-section title-split" data-split><span class="mask"><span style="--i:0;--from:-2.6rem" data-key="projectsTitleA">Projetos</span></span></h2>
+                    <span class="section-num">03 / 05</span>
+                </div>
+
+                <div class="feats">
+                    <article class="feat" data-reveal>
+                        <div class="cover" data-art="contour"><div class="cover__art"></div>
+                            <div class="cover__name"><span>terra-fy</span><span>01</span></div>
+                            <div class="cover__metric">&lt;5<small>min</small></div>
+                            <p class="cover__label" data-key="mCert">do pagamento ao certificado assinado</p>
+                        </div>
+                        <div>
+                            <p class="feat__meta"><span data-key="catPlatform">Plataforma</span><span class="mono">FastAPI · PostGIS</span></p>
+                            <h3 class="feat__title">Terra-fy</h3>
+                            <p class="feat__sub" data-key="proj1Subtitle"></p>
+                            <p class="feat__desc" data-key="proj1Desc"></p>
+                            <ul class="pills"><li>FastAPI</li><li>PostGIS</li><li>MapLibre</li><li>pyHanko</li><li>Stripe</li><li>AWS</li></ul>
+                        </div>
+                    </article>
+
+                    <article class="feat" data-reveal>
+                        <div class="cover" data-art="rings"><div class="cover__art"></div>
+                            <div class="cover__name"><span>licitaqui</span><span>02</span></div>
+                            <div class="cover__metric">79<small>k</small></div>
+                            <p class="cover__label" data-key="mLines">linhas de código</p>
+                        </div>
+                        <div>
+                            <p class="feat__meta"><span data-key="catAi">IA / ML</span><span class="mono">RAG · pgvector</span></p>
+                            <h3 class="feat__title">Licitaqui</h3>
+                            <p class="feat__sub" data-key="proj3Subtitle"></p>
+                            <p class="feat__desc" data-key="proj3Desc"></p>
+                            <ul class="pills"><li>Next.js</li><li>pgvector</li><li>Playwright</li><li>RAG</li><li>LLM on-prem</li></ul>
+                        </div>
+                    </article>
+
+                    <article class="feat" data-reveal>
+                        <div class="cover" data-art="bars"><div class="cover__art"></div>
+                            <div class="cover__name"><span>wave-energia</span><span>03</span></div>
+                            <div class="cover__metric">184<small>k</small></div>
+                            <p class="cover__label" data-key="mLines">linhas de código</p>
+                        </div>
+                        <div>
+                            <p class="feat__meta"><span data-key="catMobile">Mobile</span><span class="mono">iOS · Android</span></p>
+                            <h3 class="feat__title">Wave Energia</h3>
+                            <p class="feat__sub" data-key="proj11Subtitle"></p>
+                            <p class="feat__desc" data-key="proj11Desc"></p>
+                            <ul class="pills"><li>React Native</li><li>Node.js</li><li>AWS</li><li>Integrações</li><li>iOS</li><li>Android</li></ul>
+                        </div>
+                    </article>
+
+                    <article class="feat" data-reveal>
+                        <div class="cover" data-art="ledger"><div class="cover__art"></div>
+                            <div class="cover__name"><span>paymentshub</span><span>04</span></div>
+                            <div class="cover__metric">50</div>
+                            <p class="cover__label" data-key="mRoutes">rotas de API</p>
+                        </div>
+                        <div>
+                            <p class="feat__meta"><span data-key="catSystem">Sistema</span><span class="mono">Go · PIX · CNAB 240</span></p>
+                            <h3 class="feat__title">PaymentsHub</h3>
+                            <p class="feat__sub" data-key="proj4Subtitle"></p>
+                            <p class="feat__desc" data-key="proj4Desc"></p>
+                            <ul class="pills"><li>Go</li><li>PostgreSQL</li><li>River</li><li>MinIO</li><li>CNAB 240</li><li>PIX</li></ul>
+                        </div>
+                    </article>
+
+                    <article class="feat" data-reveal>
+                        <div class="cover" data-art="chain"><div class="cover__art"></div>
+                            <div class="cover__name"><span>greenchain</span><span>05</span></div>
+                            <div class="cover__metric">4</div>
+                            <p class="cover__label" data-key="mChaincodes">chaincodes com endosso 2-de-3</p>
+                        </div>
+                        <div>
+                            <p class="feat__meta"><span data-key="catPlatform">Plataforma</span><span class="mono">DOI 10.5281/zenodo.24696001</span></p>
+                            <h3 class="feat__title">GreenChain</h3>
+                            <p class="feat__sub" data-key="proj18Subtitle"></p>
+                            <p class="feat__desc" data-key="proj18Desc"></p>
+                            <ul class="pills"><li>Hyperledger Fabric</li><li>Go</li><li>Next.js</li><li>PostgreSQL</li><li>RFC 3161</li><li>EUDR</li></ul>
+                        </div>
+                    </article>
+
+                    <article class="feat" data-reveal>
+                        <div class="cover" data-art="wave"><div class="cover__art"></div>
+                            <div class="cover__name"><span>onme</span><span>06</span></div>
+                            <div class="cover__metric">96<small>k</small></div>
+                            <p class="cover__label" data-key="mLines">linhas de código</p>
+                        </div>
+                        <div>
+                            <p class="feat__meta"><span data-key="catAi">IA / ML</span><span class="mono">ONNX · NR-01</span></p>
+                            <h3 class="feat__title">OnMe</h3>
+                            <p class="feat__sub" data-key="proj5Subtitle"></p>
+                            <p class="feat__desc" data-key="proj5Desc"></p>
+                            <ul class="pills"><li>NestJS</li><li>React Native</li><li>ONNX Runtime</li><li>Prisma</li><li>NR-01</li></ul>
+                        </div>
+                    </article>
+
+                    <article class="feat" data-reveal>
+                        <div class="cover" data-art="scatter"><div class="cover__art"></div>
+                            <div class="cover__name"><span>lexis-predict</span><span>07</span></div>
+                            <div class="cover__metric">0</div>
+                            <p class="cover__label" data-key="mTokens">tokens saem do perímetro do cliente</p>
+                        </div>
+                        <div>
+                            <p class="feat__meta"><span data-key="catAi">IA / ML</span><span class="mono">CPC 25 · IAS 37</span></p>
+                            <h3 class="feat__title">Lexis Predict</h3>
+                            <p class="feat__sub" data-key="proj6Subtitle"></p>
+                            <p class="feat__desc" data-key="proj6Desc"></p>
+                            <ul class="pills"><li>Python</li><li>XGBoost</li><li>vLLM</li><li>SHAP</li><li>DuckDB</li><li>k3s</li></ul>
+                        </div>
+                    </article>
+
+                    <article class="feat" data-reveal>
+                        <div class="cover" data-art="pipe"><div class="cover__art"></div>
+                            <div class="cover__name"><span>doc-pipeline</span><span>08</span></div>
+                            <div class="cover__metric">10<small>s</small></div>
+                            <p class="cover__label" data-key="mLatency">por documento, antes 8 minutos</p>
+                        </div>
+                        <div>
+                            <p class="feat__meta"><span data-key="catAi">IA / ML</span><span class="mono">48× mais rápido</span></p>
+                            <h3 class="feat__title" data-key="proj13Title">Pipeline de extração documental</h3>
+                            <p class="feat__sub" data-key="proj13Subtitle"></p>
+                            <p class="feat__desc" data-key="proj13Desc"></p>
+                            <ul class="pills"><li>LLM</li><li>Claude</li><li>Ollama</li><li>Docker</li><li>PHP</li><li>Python</li></ul>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="index-head">
+                    <div>
+                        <h3 data-key="projIndexTitle">Índice completo</h3>
+                        <p data-key="projIndexHint">Clique em uma linha para abrir os detalhes</p>
+                    </div>
+                    <div class="filters" role="group" aria-label="Filtrar projetos">
+                        <button class="filter" data-filter="all" aria-pressed="true" data-key="projFilterAll">Todos</button>
+                        <button class="filter" data-filter="ai" aria-pressed="false" data-key="projFilterAi">IA / ML</button>
+                        <button class="filter" data-filter="platform" aria-pressed="false" data-key="projFilterPlatform">Plataformas</button>
+                        <button class="filter" data-filter="mobile" aria-pressed="false" data-key="projFilterMobile">Mobile</button>
+                        <button class="filter" data-filter="system" aria-pressed="false" data-key="projFilterSystem">Sistemas</button>
+                        <button class="filter" data-filter="infra" aria-pressed="false" data-key="projFilterInfra">Infra</button>
+                    </div>
+                </div>
+
+                <ul class="idx-list" id="idxList">
+                    <li class="idx" data-cat="platform" data-peek="EUDR" data-peek-key="proj19Subtitle">
+                        <button class="idx__row" aria-expanded="false"><span class="idx__n">09</span><span class="idx__name">OriginOne</span><span class="idx__sub" data-key="proj19Subtitle"></span><span class="idx__cat" data-key="catPlatform">Plataforma</span><span class="idx__plus" aria-hidden="true"></span></button>
+                        <div class="idx__panel"><div><div class="idx__inner"><p data-key="proj19Desc"></p><ul class="pills"><li>Go</li><li>Hexagonal</li><li>PostGIS</li><li>Next.js</li><li>EPCIS</li><li>Hyperledger Fabric</li><li>White-label</li></ul></div></div></div>
+                    </li>
+                    <li class="idx" data-cat="platform" data-peek="1.2k" data-peek-key="proj20Subtitle">
+                        <button class="idx__row" aria-expanded="false"><span class="idx__n">10</span><span class="idx__name">TechOne</span><span class="idx__sub" data-key="proj20Subtitle"></span><span class="idx__cat" data-key="catPlatform">Plataforma</span><span class="idx__plus" aria-hidden="true"></span></button>
+                        <div class="idx__panel"><div><div class="idx__inner"><p data-key="proj20Desc"></p><ul class="pills"><li>Go</li><li>Flutter</li><li>Vault</li><li>AWS KMS</li><li>PostgreSQL</li><li>White-label</li></ul></div></div></div>
+                    </li>
+                    <li class="idx" data-cat="ai" data-peek="BYOK" data-peek-key="proj2Subtitle">
+                        <button class="idx__row" aria-expanded="false"><span class="idx__n">11</span><span class="idx__name">Aportia</span><span class="idx__sub" data-key="proj2Subtitle"></span><span class="idx__cat" data-key="catAi">IA / ML</span><span class="idx__plus" aria-hidden="true"></span></button>
+                        <div class="idx__panel"><div><div class="idx__inner"><p data-key="proj2Desc"></p><ul class="pills"><li>Next.js</li><li>Prisma</li><li>PostgreSQL</li><li>LLM</li><li>BM25</li><li>BYOK</li></ul></div></div></div>
+                    </li>
+                    <li class="idx" data-cat="mobile" data-peek="2" data-peek-key="mApps">
+                        <button class="idx__row" aria-expanded="false"><span class="idx__n">12</span><span class="idx__name">Vanlink</span><span class="idx__sub" data-key="proj12Subtitle"></span><span class="idx__cat" data-key="catMobile">Mobile</span><span class="idx__plus" aria-hidden="true"></span></button>
+                        <div class="idx__panel"><div><div class="idx__inner"><p data-key="proj12Desc"></p><ul class="pills"><li>Flutter</li><li>Dart</li><li>APNs</li><li>FCM</li><li>Geocoding</li><li>LGPD</li></ul></div></div></div>
+                    </li>
+                    <li class="idx" data-cat="infra" data-peek="38min" data-peek-key="mRto">
+                        <button class="idx__row" aria-expanded="false"><span class="idx__n">13</span><span class="idx__name" data-key="proj16Title">Infraestrutura própria</span><span class="idx__sub" data-key="proj16Subtitle"></span><span class="idx__cat" data-key="catInfra">Infra</span><span class="idx__plus" aria-hidden="true"></span></button>
+                        <div class="idx__panel"><div><div class="idx__inner"><p data-key="proj16Desc"></p><ul class="pills"><li>Docker</li><li>Caddy</li><li>PostgreSQL</li><li>Prometheus</li><li>Grafana</li><li>PITR</li></ul></div></div></div>
+                    </li>
+                    <li class="idx" data-cat="system" data-peek="21" data-peek-key="proj7Subtitle">
+                        <button class="idx__row" aria-expanded="false"><span class="idx__n">14</span><span class="idx__name">Lexis Vault</span><span class="idx__sub" data-key="proj7Subtitle"></span><span class="idx__cat" data-key="catSystem">Sistema</span><span class="idx__plus" aria-hidden="true"></span></button>
+                        <div class="idx__panel"><div><div class="idx__inner"><p data-key="proj7Desc"></p><ul class="pills"><li>FastAPI</li><li>Airflow</li><li>PostgreSQL</li><li>CNAB 240</li><li>Kubernetes</li></ul></div></div></div>
+                    </li>
+                    <li class="idx" data-cat="ai" data-peek="RAG" data-peek-key="proj17Subtitle">
+                        <button class="idx__row" aria-expanded="false"><span class="idx__n">15</span><span class="idx__name" data-key="proj17Title">Agentes de WhatsApp</span><span class="idx__sub" data-key="proj17Subtitle"></span><span class="idx__cat" data-key="catAi">IA / ML</span><span class="idx__plus" aria-hidden="true"></span></button>
+                        <div class="idx__panel"><div><div class="idx__inner"><p data-key="proj17Desc"></p><ul class="pills"><li>WhatsApp Cloud API</li><li>Webhook</li><li>LLM</li><li>RAG</li><li>On-prem</li></ul></div></div></div>
+                    </li>
+                    <li class="idx" data-cat="mobile" data-peek="29" data-peek-key="proj8Subtitle">
+                        <button class="idx__row" aria-expanded="false"><span class="idx__n">16</span><span class="idx__name">Cadência</span><span class="idx__sub" data-key="proj8Subtitle"></span><span class="idx__cat" data-key="catMobile">Mobile</span><span class="idx__plus" aria-hidden="true"></span></button>
+                        <div class="idx__panel"><div><div class="idx__inner"><p data-key="proj8Desc"></p><ul class="pills"><li>React Native</li><li>Expo Router</li><li>NestJS</li><li>Multi-tenant</li><li>iOS</li><li>Android</li></ul></div></div></div>
+                    </li>
+                    <li class="idx" data-cat="system" data-peek="35" data-peek-key="proj9Subtitle">
+                        <button class="idx__row" aria-expanded="false"><span class="idx__n">17</span><span class="idx__name">LogiSentry</span><span class="idx__sub" data-key="proj9Subtitle"></span><span class="idx__cat" data-key="catSystem">Sistema</span><span class="idx__plus" aria-hidden="true"></span></button>
+                        <div class="idx__panel"><div><div class="idx__inner"><p data-key="proj9Desc"></p><ul class="pills"><li>Turborepo</li><li>NestJS</li><li>Next.js</li><li>Prisma</li><li>Stripe</li><li>PWA</li></ul></div></div></div>
+                    </li>
+                    <li class="idx" data-cat="system" data-peek="15" data-peek-key="proj10Subtitle">
+                        <button class="idx__row" aria-expanded="false"><span class="idx__n">18</span><span class="idx__name">AmperCondo</span><span class="idx__sub" data-key="proj10Subtitle"></span><span class="idx__cat" data-key="catSystem">Sistema</span><span class="idx__plus" aria-hidden="true"></span></button>
+                        <div class="idx__panel"><div><div class="idx__inner"><p data-key="proj10Desc"></p><ul class="pills"><li>Go</li><li>Hexagonal</li><li>PostgreSQL</li><li>ASAAS</li><li>Multi-tenant</li></ul></div></div></div>
+                    </li>
+                    <li class="idx" data-cat="platform" data-peek="106k" data-peek-key="mLines">
+                        <button class="idx__row" aria-expanded="false"><span class="idx__n">19</span><span class="idx__name">wselect</span><span class="idx__sub" data-key="proj14Subtitle"></span><span class="idx__cat" data-key="catPlatform">Plataforma</span><span class="idx__plus" aria-hidden="true"></span></button>
+                        <div class="idx__panel"><div><div class="idx__inner"><p data-key="proj14Desc"></p><ul class="pills"><li>PHP</li><li>MySQL</li><li>GitHub Actions</li><li>LMS</li></ul></div></div></div>
+                    </li>
+                    <li class="idx" data-cat="mobile" data-peek="NOC" data-peek-key="proj15Subtitle">
+                        <button class="idx__row" aria-expanded="false"><span class="idx__n">20</span><span class="idx__name">Escala NOC</span><span class="idx__sub" data-key="proj15Subtitle"></span><span class="idx__cat" data-key="catMobile">Mobile</span><span class="idx__plus" aria-hidden="true"></span></button>
+                        <div class="idx__panel"><div><div class="idx__inner"><p data-key="proj15Desc"></p><ul class="pills"><li>Flutter</li><li>Firebase</li><li>iOS</li><li>Android</li></ul></div></div></div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- STACK -->
+        <section class="section" id="skills">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 class="h-section title-split" data-split><span class="mask"><span style="--i:0;--from:2.2rem" data-key="skillsTitle">Tech Stack</span></span></h2>
+                    <span class="section-num">04 / 05</span>
+                </div>
+            </div>
+            <div class="wrap">
+                <ul class="stack" id="stack" data-reveal></ul>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section class="section" id="contact">
+            <div class="wrap">
+                <h2 class="contact__title title-split" data-split>
+                    <span class="line"><span class="mask"><span style="--i:0;--from:3.3rem" data-key="contactTitleA">Vamos construir</span></span></span>
+                    <span class="line"><span class="mask"><span style="--i:1;--from:-2.4rem" data-key="contactTitleB">algo juntos?</span></span></span>
+                </h2>
+                <div class="contact__grid">
+                    <div data-reveal>
+                        <p class="contact__desc" data-key="contactDesc"></p>
+                        <a class="mail" href="mailto:samuel.mauli@gmail.com">samuel.mauli@gmail.com <span class="arrow" aria-hidden="true"></span></a>
+                        <div><button class="copy" id="copyMail" data-mail="samuel.mauli@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><span data-key="contactCopy">Copiar e-mail</span></button></div>
+                        <nav class="links" aria-label="Contato">
+                            <a href="https://www.linkedin.com/in/samuelmauli/" target="_blank" rel="noopener"><b>LinkedIn</b><span>in/samuelmauli</span><span class="arrow" aria-hidden="true"></span></a>
+                            <a href="https://github.com/SamuelMauli" target="_blank" rel="noopener"><b>GitHub</b><span>SamuelMauli</span><span class="arrow" aria-hidden="true"></span></a>
+                            <a href="tel:+5547992770701"><b data-key="contactPhone">Telefone</b><span>+55 (47) 99277-0701</span><span class="arrow" aria-hidden="true"></span></a>
+                        </nav>
+                    </div>
+
+                    <div data-reveal style="--d:4">
+                        <form class="form" id="contactForm" novalidate>
+                            <div class="form__row">
+                                <div class="field"><input id="name" name="name" type="text" autocomplete="name" placeholder=" " required maxlength="120"><label for="name" data-key="formName">Nome</label></div>
+                                <div class="field"><input id="email" name="email" type="email" autocomplete="email" placeholder=" " required maxlength="200"><label for="email">Email</label></div>
+                            </div>
+                            <div class="field"><input id="subject" name="subject" type="text" placeholder=" " required maxlength="160"><label for="subject" data-key="formSubject">Assunto</label></div>
+                            <div class="field"><textarea id="message" name="message" placeholder=" " required maxlength="4000" rows="5"></textarea><label for="message" data-key="formMessage">Mensagem</label></div>
+                            <div class="hp" aria-hidden="true"><label for="website">Não preencha este campo</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+                            <label class="consent"><input type="checkbox" id="consent" name="consent" required><span data-key="formConsent">Concordo que meus dados sejam usados apenas para responder este contato.</span></label>
+                            <div class="form__foot">
+                                <button type="submit" class="btn btn--solid magnetic" id="contactSubmit"><span data-key="formSubmit">Enviar Mensagem</span><span class="arrow" aria-hidden="true"></span></button>
+                                <p class="form-status" id="contactStatus" role="status" aria-live="polite"></p>
+                            </div>
+                        </form>
+                        <div class="frame sent" id="contactSent" hidden tabindex="-1">
+                            <span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span>
+                            <span class="sent__check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg></span>
+                            <h3 data-key="formSentTitle">Mensagem enviada</h3>
+                            <p data-key="formSentText">Chegou direto no meu e-mail. Retorno em até 1 dia útil.</p>
+                            <button type="button" class="btn" id="contactAgain" data-key="formSentAgain">Enviar outra mensagem</button>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container footer-content">
-            <div class="footer-left">
-                <span class="footer-logo">SM<span class="accent-dot">.</span></span>
-                <p class="footer-text" data-key="footerText">&copy; 2026 Samuel Mauli. Curitiba, PR.</p>
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer__top">
+                <p class="footer__lede" data-key="heroRoleLine">Cofundador, Tech Lead &amp; Arquiteto de Software</p>
+                <div>
+                    <h2 data-key="footerNav">Navegação</h2>
+                    <a href="#about" data-key="navAbout">Sobre</a>
+                    <a href="#experience" data-key="navExperience">Experiência</a>
+                    <a href="#projects" data-key="navProjects">Projetos</a>
+                    <a href="#contact" data-key="navContact">Contato</a>
+                </div>
+                <div>
+                    <h2 data-key="menuSocial">Redes</h2>
+                    <a href="https://github.com/SamuelMauli" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://www.linkedin.com/in/samuelmauli/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="mailto:samuel.mauli@gmail.com">E-mail</a>
+                </div>
+                <div>
+                    <h2 data-key="footerLocal">Horário em Curitiba</h2>
+                    <p class="clock" data-clock>--:--</p>
+                    <a href="#home" class="to-top"><span data-key="footerTop">Voltar ao topo</span><span class="arrow" aria-hidden="true"></span></a>
+                </div>
             </div>
-            <div class="footer-social">
-                <a href="https://github.com/SamuelMauli" target="_blank" aria-label="GitHub">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                </a>
-                <a href="https://www.linkedin.com/in/samuelmauli/" target="_blank" aria-label="LinkedIn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-                </a>
-                <a href="mailto:samuel.mauli@gmail.com" aria-label="Email">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                </a>
+        </div>
+        <p class="footer__giant" aria-hidden="true">Samuel Mauli</p>
+        <div class="footer__base">
+            <div class="wrap" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+                <span data-key="footerText">&copy; 2026 Samuel Mauli. Curitiba, PR.</span>
+                <span>HTML, CSS &amp; JS — zero framework</span>
             </div>
         </div>
     </footer>
 
-    <script src="assets/js/main.js?v=20261026e"></script>
-</body>
+    <div class="peek" aria-hidden="true"><div class="peek__m"></div><div class="peek__l"></div></div>
 
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+    <script src="assets/js/i18n.js?v=20261203" defer></script>
+    <script src="assets/js/site.js?v=20261203" defer></script>
+</body>
 </html>
