@@ -33,16 +33,18 @@ for (const lang of langs) {
   await p.evaluate(() => document.fonts.ready);
   const m = await p.evaluate(() => {
     const page = document.getElementById('page'), body = document.querySelector('.body');
-    const bb = body.getBoundingClientRect().bottom - parseFloat(getComputedStyle(body).paddingBottom);
-    const cols = [...body.querySelectorAll('main > :last-child, aside > :last-child')].map((c) => c.getBoundingClientRect().bottom - bb);
+    // #end fica depois do último bloco: precisa terminar antes do fim da área útil
+    const colOver = document.getElementById('end').getBoundingClientRect().top - body.getBoundingClientRect().bottom;
     return { doc: document.documentElement.scrollHeight, pageScroll: page.scrollHeight, bodyClient: body.clientHeight,
-             bodyScroll: body.scrollHeight, colOver: Math.max(...cols), lang: document.documentElement.lang };
+             bodyScroll: body.scrollHeight, colOver, lang: document.documentElement.lang,
+             named: !!document.getElementById('name').textContent && document.querySelectorAll('.job').length > 0 };
   });
   // overflow: documento mais alto que A4, ou coluna mais alta que a área útil do corpo
-  const over = m.doc > A4_PX || m.pageScroll > A4_PX || m.bodyScroll > m.bodyClient + 1 || m.colOver > 0.5;
+  // render vazio (JS quebrado) também é falha
+  const over = !m.named || m.doc > A4_PX || m.pageScroll > A4_PX || m.bodyScroll > m.bodyClient + 1 || m.colOver > 0.5;
   console.log(`${lang}: doc=${m.doc}px page=${m.pageScroll}px (A4=${A4_PX}) body ${m.bodyScroll}/${m.bodyClient} folga=${(-m.colOver).toFixed(0)}px ${over ? 'OVERFLOW' : 'ok'}`);
-  if (over) { failed = true; await p.close(); continue; }
   if (lang === 'pt' || lang === 'ja') await p.screenshot({ path: `/tmp/pf/cv_${lang}.png`, fullPage: true });
+  if (over) { failed = true; await p.close(); continue; }
   await p.pdf({ path: path.join(root, 'Doc', `SamuelMauli_${lang}.pdf`), preferCSSPageSize: true, printBackground: true });
   await p.close();
 }

@@ -17,7 +17,7 @@
 
     const LANGS = ['pt', 'en', 'es', 'fr', 'de', 'it', 'ja', 'zh'];
     const HTML_LANG = { pt: 'pt-BR', en: 'en', es: 'es', fr: 'fr', de: 'de', it: 'it', ja: 'ja', zh: 'zh-CN' };
-    const V = '20261203';
+    const V = '20261203b';
     const cvHref = (l) => `Doc/SamuelMauli_${l}.pdf?v=${V}`;
     // idioma salvo > idiomas do navegador (em ordem de preferência) > inglês
     let lang = store.get('language');
@@ -240,7 +240,7 @@
     }
 
     /* timeline + lead + parallax do rodapé num só handler */
-    const rail = $('.timeline__rail i'), tl = $('#timeline'), giant = $('.footer__giant'), progress = $('.progress');
+    const rail = $('.timeline__rail i'), tl = $('#timeline'), progress = $('.progress');
     const cssScroll = !reduce && window.CSS && CSS.supports('animation-timeline: view()');
     function onScrollFx() {
         const vh = innerHeight;
@@ -258,11 +258,6 @@
         if (progress && !cssScroll) {
             const max = document.documentElement.scrollHeight - vh;
             progress.style.setProperty('--sp', max > 0 ? (scrollY / max).toFixed(4) : 0);
-        }
-        if (giant && !reduce && !cssScroll) {
-            const r = giant.getBoundingClientRect();
-            const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.7)));
-            giant.style.setProperty('--gy', `${(1 - p) * 30}%`);
         }
     }
     function initScrollFx() {
