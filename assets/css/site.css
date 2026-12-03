@@ -16,14 +16,14 @@
 
     --fg: oklch(0.95 0.004 265);
     --fg-2: oklch(0.76 0.008 265);
-    --fg-3: oklch(0.56 0.01 265);
+    --fg-3: oklch(0.6 0.01 265);
 
     /* único acento: âmbar de lâmpada de sódio — usado com parcimônia */
     --accent: oklch(0.82 0.145 72);
     --live: oklch(0.8 0.16 155);
 
-    --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --font: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
     /* motion em frames a 30fps */
     --f: 33.333ms;
