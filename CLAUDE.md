@@ -9,3 +9,4 @@
 - **Pages "No artifacts named github-pages"** com upload OK = instabilidade do GitHub; `gh run rerun <id>` resolve (às vezes precisa de 2).
 - **Sem travessão (—) em nenhum texto** (site, CV, 8 idiomas): o Samuel acha que deixa cara de IA. Nem meia-risca (–): datas por extenso ("Desde 2024", "2024 a 2025"). Conferir com `grep -rlI "[—–]" --exclude-dir=.git .`.
 - **Experiência**: Doublethree = Tech Lead (nunca "cofundador"); sem One Way e sem início de carreira (suporte/ICI/TRI CS).
+- **"Anos de experiência" conta desde 2022** (`data-count-since="2022-01-07"`), mesmo sem o início de carreira no texto. Não mudar.
