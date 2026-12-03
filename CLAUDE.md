@@ -7,5 +7,5 @@
 - `.impeccable/config.json` não vai para o commit.
 - **CV**: `node cv/build.mjs [lang…]` gera `Doc/SamuelMauli_<lang>.pdf` e falha em overflow ou render vazio. Folga mínima hoje = en/es (~17px): qualquer bullet a mais precisa de corte em outro lugar. Mudou PDF → subir `V` em `site.js`.
 - **Pages "No artifacts named github-pages"** com upload OK = instabilidade do GitHub; `gh run rerun <id>` resolve (às vezes precisa de 2).
-- **Sem travessão (—) em nenhum texto** (site, CV, 8 idiomas): o Samuel acha que deixa cara de IA. Intervalo de datas usa "–". Conferir com `grep -rlI '—' --exclude-dir=.git .`.
+- **Sem travessão (—) em nenhum texto** (site, CV, 8 idiomas): o Samuel acha que deixa cara de IA. Nem meia-risca (–): datas por extenso ("Desde 2024", "2024 a 2025"). Conferir com `grep -rlI "[—–]" --exclude-dir=.git .`.
 - **Experiência**: Doublethree = Tech Lead (nunca "cofundador"); sem One Way e sem início de carreira (suporte/ICI/TRI CS).

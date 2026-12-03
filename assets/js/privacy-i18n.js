@@ -13,7 +13,7 @@ window.PRIVACY = {
             ["Formulário de contato", "Nome, e-mail, assunto e mensagem que você envia, mais IP e navegador da requisição (para anti-spam). Uso só para responder você. Não entram em lista de marketing."],
             ["Onde ficam os dados", "Num servidor próprio operado pela Doublethree, empresa de tecnologia da qual sou sócio, atrás da Cloudflare. Os dados não são compartilhados nem vendidos. O site é hospedado no GitHub Pages e carrega fontes do Google Fonts e bibliotecas do unpkg e do jsDelivr: esses serviços recebem o seu IP como parte normal de qualquer requisição na web, sob as políticas deles."],
             ["Por quanto tempo", "Métricas: até 12 meses, depois são apagadas automaticamente. Mensagens de contato: pelo tempo necessário para a conversa, ou até você pedir a exclusão."],
-            ["Seus direitos", "Você pode retirar o consentimento a qualquer momento em \"Preferências de cookies\", no rodapé do site, e pedir acesso, correção ou exclusão dos seus dados pelo e-mail samuel.mauli@gmail.com (LGPD art. 18 / GDPR arts. 15–21)."]
+            ["Seus direitos", "Você pode retirar o consentimento a qualquer momento em \"Preferências de cookies\", no rodapé do site, e pedir acesso, correção ou exclusão dos seus dados pelo e-mail samuel.mauli@gmail.com (LGPD art. 18 / GDPR arts. 15 a 21)."]
         ]
     },
     en: {
@@ -29,7 +29,7 @@ window.PRIVACY = {
             ["Contact form", "The name, e-mail, subject and message you send, plus the request's IP and browser (for anti-spam). Used only to reply to you. Never added to a marketing list."],
             ["Where the data lives", "On a server operated by Doublethree, a technology company I co-own, behind Cloudflare. The data is not shared or sold. The site is hosted on GitHub Pages and loads fonts from Google Fonts and libraries from unpkg and jsDelivr: those services receive your IP as a normal part of any web request, under their own policies."],
             ["How long", "Analytics: up to 12 months, then deleted automatically. Contact messages: as long as the conversation needs, or until you ask for deletion."],
-            ["Your rights", "You can withdraw consent at any time under \"Cookie preferences\" in the site footer, and request access, correction or deletion of your data at samuel.mauli@gmail.com (LGPD art. 18 / GDPR arts. 15–21)."]
+            ["Your rights", "You can withdraw consent at any time under \"Cookie preferences\" in the site footer, and request access, correction or deletion of your data at samuel.mauli@gmail.com (LGPD art. 18 / GDPR arts. 15 to 21)."]
         ]
     },
     es: {
@@ -45,7 +45,7 @@ window.PRIVACY = {
             ["Formulario de contacto", "El nombre, correo electrónico, asunto y mensaje que envías, más la IP y el navegador de la solicitud (para antispam). Solo los uso para responderte. Nunca se añaden a una lista de marketing."],
             ["Dónde están los datos", "En un servidor operado por Doublethree, una empresa de tecnología de la que soy socio, detrás de Cloudflare. Los datos no se comparten ni se venden. El sitio está alojado en GitHub Pages y carga fuentes de Google Fonts y bibliotecas de unpkg y jsDelivr: esos servicios reciben tu IP como parte normal de cualquier solicitud web, según sus propias políticas."],
             ["Durante cuánto tiempo", "Métricas: hasta 12 meses; después se borran automáticamente. Mensajes de contacto: el tiempo que requiera la conversación, o hasta que pidas su eliminación."],
-            ["Tus derechos", "Puedes retirar tu consentimiento en cualquier momento en \"Preferencias de cookies\", en el pie del sitio, y solicitar el acceso, la rectificación o la supresión de tus datos en samuel.mauli@gmail.com (LGPD art. 18 / GDPR arts. 15–21)."]
+            ["Tus derechos", "Puedes retirar tu consentimiento en cualquier momento en \"Preferencias de cookies\", en el pie del sitio, y solicitar el acceso, la rectificación o la supresión de tus datos en samuel.mauli@gmail.com (LGPD art. 18 / GDPR arts. 15 a 21)."]
         ]
     },
     fr: {
@@ -61,7 +61,7 @@ window.PRIVACY = {
             ["Formulaire de contact", "Le nom, l'e-mail, l'objet et le message que vous envoyez, ainsi que l'IP et le navigateur de la requête (pour l'anti-spam). Utilisés uniquement pour vous répondre. Jamais ajoutés à une liste marketing."],
             ["Où sont les données", "Sur un serveur exploité par Doublethree, une entreprise technologique dont je suis associé, derrière Cloudflare. Les données ne sont ni partagées ni vendues. Le site est hébergé sur GitHub Pages et charge des polices depuis Google Fonts et des bibliothèques depuis unpkg et jsDelivr : ces services reçoivent votre IP dans le cadre normal de toute requête web, selon leurs propres politiques."],
             ["Durée de conservation", "Mesures d'audience : jusqu'à 12 mois, puis suppression automatique. Messages de contact : le temps nécessaire à l'échange, ou jusqu'à ce que vous demandiez leur suppression."],
-            ["Vos droits", "Vous pouvez retirer votre consentement à tout moment via \"Préférences cookies\" en pied de page du site, et demander l'accès, la rectification ou l'effacement de vos données à samuel.mauli@gmail.com (LGPD art. 18 / GDPR arts. 15–21)."]
+            ["Vos droits", "Vous pouvez retirer votre consentement à tout moment via \"Préférences cookies\" en pied de page du site, et demander l'accès, la rectification ou l'effacement de vos données à samuel.mauli@gmail.com (LGPD art. 18 / GDPR arts. 15 à 21)."]
         ]
     },
     de: {
@@ -77,7 +77,7 @@ window.PRIVACY = {
             ["Kontaktformular", "Name, E-Mail-Adresse, Betreff und Nachricht, die Sie senden, sowie IP und Browser der Anfrage (zur Spam-Abwehr). Ausschließlich zur Beantwortung Ihrer Anfrage verwendet. Niemals in eine Marketingliste aufgenommen."],
             ["Wo die Daten liegen", "Auf einem Server, der von Doublethree betrieben wird, einem Technologieunternehmen, an dem ich beteiligt bin, hinter Cloudflare. Die Daten werden weder weitergegeben noch verkauft. Die Website wird auf GitHub Pages gehostet und lädt Schriften von Google Fonts sowie Bibliotheken von unpkg und jsDelivr: Diese Dienste erhalten Ihre IP als normalen Bestandteil jeder Webanfrage, gemäß ihren eigenen Richtlinien."],
             ["Wie lange", "Statistiken: bis zu 12 Monate, danach automatische Löschung. Kontaktnachrichten: so lange, wie die Unterhaltung es erfordert, oder bis Sie die Löschung verlangen."],
-            ["Ihre Rechte", "Sie können Ihre Einwilligung jederzeit über \"Cookie-Einstellungen\" in der Fußzeile der Website widerrufen und Auskunft, Berichtigung oder Löschung Ihrer Daten unter samuel.mauli@gmail.com verlangen (LGPD Art. 18 / GDPR Art. 15–21)."]
+            ["Ihre Rechte", "Sie können Ihre Einwilligung jederzeit über \"Cookie-Einstellungen\" in der Fußzeile der Website widerrufen und Auskunft, Berichtigung oder Löschung Ihrer Daten unter samuel.mauli@gmail.com verlangen (LGPD Art. 18 / GDPR Art. 15 bis 21)."]
         ]
     },
     it: {
@@ -93,7 +93,7 @@ window.PRIVACY = {
             ["Modulo di contatto", "Nome, e-mail, oggetto e messaggio che invii, più IP e browser della richiesta (per l'antispam). Usati solo per risponderti. Mai inseriti in una lista di marketing."],
             ["Dove si trovano i dati", "Su un server gestito da Doublethree, un'azienda tecnologica di cui sono socio, dietro Cloudflare. I dati non vengono condivisi né venduti. Il sito è ospitato su GitHub Pages e carica font da Google Fonts e librerie da unpkg e jsDelivr: questi servizi ricevono il tuo IP come parte normale di qualsiasi richiesta web, secondo le proprie policy."],
             ["Per quanto tempo", "Statistiche: fino a 12 mesi, poi vengono cancellate automaticamente. Messaggi di contatto: per il tempo necessario alla conversazione, o finché non ne chiedi la cancellazione."],
-            ["I tuoi diritti", "Puoi revocare il consenso in qualsiasi momento da \"Preferenze cookie\" nel piè di pagina del sito, e chiedere l'accesso, la rettifica o la cancellazione dei tuoi dati scrivendo a samuel.mauli@gmail.com (LGPD art. 18 / GDPR artt. 15–21)."]
+            ["I tuoi diritti", "Puoi revocare il consenso in qualsiasi momento da \"Preferenze cookie\" nel piè di pagina del sito, e chiedere l'accesso, la rettifica o la cancellazione dei tuoi dati scrivendo a samuel.mauli@gmail.com (LGPD art. 18 / GDPR artt. 15 a 21)."]
         ]
     },
     ja: {
@@ -109,7 +109,7 @@ window.PRIVACY = {
             ["お問い合わせフォーム", "送信された氏名、メールアドレス、件名、メッセージ、およびリクエストの IP アドレスとブラウザ（スパム対策のため）。あなたへの返信にのみ使用し、マーケティングリストに追加することはありません。"],
             ["データの保管場所", "Cloudflare の背後にある、私が共同所有するテクノロジー企業 Doublethree が運用するサーバーです。データを共有・販売することはありません。サイトは GitHub Pages でホストされ、Google Fonts のフォントと unpkg および jsDelivr のライブラリを読み込みます。これらのサービスは、あらゆる Web リクエストの通常の一部としてあなたの IP アドレスを受け取り、各社のポリシーに従って扱います。"],
             ["保存期間", "アクセス解析データ：最長 12 か月で、その後自動的に削除されます。お問い合わせメッセージ：やり取りに必要な期間、またはあなたが削除を求めるまで。"],
-            ["あなたの権利", "サイトのフッターにある「Cookie 設定」からいつでも同意を撤回でき、samuel.mauli@gmail.com 宛てにご自身のデータの開示、訂正、削除を請求できます（LGPD art. 18 / GDPR arts. 15–21）。"]
+            ["あなたの権利", "サイトのフッターにある「Cookie 設定」からいつでも同意を撤回でき、samuel.mauli@gmail.com 宛てにご自身のデータの開示、訂正、削除を請求できます（LGPD art. 18 / GDPR arts. 15〜21）。"]
         ]
     },
     zh: {
@@ -125,7 +125,7 @@ window.PRIVACY = {
             ["联系表单", "你提交的姓名、电子邮箱、主题和留言，以及该请求的 IP 和浏览器信息（用于反垃圾）。仅用于回复你，绝不会加入营销名单。"],
             ["数据存放位置", "存放在由 Doublethree（我参股的一家科技公司）运营的服务器上，位于 Cloudflare 之后。数据不会被共享或出售。本网站托管于 GitHub Pages，并从 Google Fonts 加载字体、从 unpkg 和 jsDelivr 加载库：这些服务会在任何网络请求的正常过程中接收你的 IP，并按其各自的政策处理。"],
             ["保存多久", "访问统计：最长 12 个月，之后自动删除。联系留言：保存至对话所需的时间，或直至你要求删除。"],
-            ["你的权利", "你可以随时通过网站页脚的“Cookie 偏好”撤回同意，并可发送邮件至 samuel.mauli@gmail.com 请求访问、更正或删除你的数据（LGPD art. 18 / GDPR arts. 15–21）。"]
+            ["你的权利", "你可以随时通过网站页脚的“Cookie 偏好”撤回同意，并可发送邮件至 samuel.mauli@gmail.com 请求访问、更正或删除你的数据（LGPD art. 18 / GDPR arts. 15至21）。"]
         ]
     }
 };

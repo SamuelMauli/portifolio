@@ -71,7 +71,7 @@
   $('summary').textContent = T.summary;
   $('exp').innerHTML = T.exp.map((j, i) => `<div class="job">
       <div class="job__head"><div><span class="job__role">${esc(j[0])}</span> · <span class="job__co">${esc(j[1])}</span></div>
-      <span class="job__when">${esc(C.periods[i].replace('{now}', T.present))}</span></div>
+      <span class="job__when">${esc(C.periods[i].length > 1 ? T.range.replace('{a}', C.periods[i][0]).replace('{b}', C.periods[i][1]) : T.since.replace('{a}', C.periods[i][0]))}</span></div>
       <ul class="bul">${j[2].map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div>`).join('');
   $('skills').innerHTML = T.skills.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
   $('edu').innerHTML = `<tr><th>${esc(T.h.edu)}</th><td><b>${esc(T.edu[0])}</b>, ${esc(T.edu[1])}</td></tr>` +

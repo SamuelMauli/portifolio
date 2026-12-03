@@ -95,10 +95,10 @@
         const flag = (cc) => (cc && /^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(...[...cc].map((c) => 127397 + c.charCodeAt(0))) : '');
         let regionName;
         try { regionName = new Intl.DisplayNames(['pt-BR'], { type: 'region' }); } catch { regionName = null; }
-        const country = (cc) => (cc ? `${flag(cc)} ${esc(regionName ? regionName.of(cc) : cc)}` : '–');
+        const country = (cc) => (cc ? `${flag(cc)} ${esc(regionName ? regionName.of(cc) : cc)}` : '·');
         const LANG = { pt: 'Português', en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', it: 'Italiano', ja: '日本語', zh: '中文' };
         const SEC = { home: 'início', about: 'sobre', experience: 'experiência', projects: 'projetos', skills: 'stack', contact: 'contato' };
-        const dur = (s) => (s == null ? '–' : s < 60 ? `${s}s` : `${Math.floor(s / 60)}m${String(s % 60).padStart(2, '0')}`);
+        const dur = (s) => (s == null ? '·' : s < 60 ? `${s}s` : `${Math.floor(s / 60)}m${String(s % 60).padStart(2, '0')}`);
         const when = (iso) => {
             const d = new Date(iso.replace(' ', 'T') + 'Z');
             return d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });

@@ -12,7 +12,7 @@ window.CV = {
       github: 'github.com/SamuelMauli',
       site: 'samuelmauli.github.io/portifolio',
     },
-    periods: ['2024 – {now}', '2025 – {now}', '2024 – 2025'],
+    periods: [[2024], [2025], [2024, 2025]], // [início] = atual; [início, fim]
   },
 
   pt: {
@@ -20,6 +20,7 @@ window.CV = {
     title: 'Tech Lead · Engenheiro Full-Stack & IA',
     loc: 'Curitiba, PR, Brasil',
     present: 'Atual',
+    since: 'Desde {a}', range: '{a} a {b}',
     h: { profile: 'Perfil', exp: 'Experiência', skills: 'Competências técnicas', edu: 'Formação', lang: 'Idiomas' },
     summary: 'Tech Lead e engenheiro full-stack. Coloco software em produção para pagamentos, jurídico, setor público, energia e logística, de ponta a ponta: React/Next.js e Flutter no front, Go, Python, Node.js e Java no back-end, integrações com ERPs, bancos e governo, e IA generativa (agentes, RAG, LLMs on-premise). Lidero o time e respondo pelo que vai ao ar.',
     exp: [
@@ -50,7 +51,7 @@ window.CV = {
       ['Dados', 'PostgreSQL · PostGIS · pgvector · MySQL · Redis · Airflow · ETL/ELT'],
       ['Cloud/DevOps', 'AWS · Docker · Kubernetes · Terraform · GitHub Actions · Prometheus · Grafana · OIDC'],
     ],
-    edu: ['Bacharelado em Ciência da Computação', 'Universidade Positivo · 2022 – 2026'],
+    edu: ['Bacharelado em Ciência da Computação', 'Universidade Positivo · 2022 a 2026'],
     langs: 'Português (nativo) · Inglês (C1) · Espanhol (B2)',
   },
 
@@ -59,6 +60,7 @@ window.CV = {
     title: 'Tech Lead · Full-Stack & AI Engineer',
     loc: 'Curitiba, PR, Brazil',
     present: 'Present',
+    since: 'Since {a}', range: '{a} to {b}',
     h: { profile: 'Profile', exp: 'Experience', skills: 'Technical skills', edu: 'Education', lang: 'Languages' },
     summary: 'Tech Lead and full-stack engineer. I ship production software for payments, legal, public sector, energy and logistics, end to end: React/Next.js and Flutter on the front, Go, Python, Node.js and Java on the back end, integrations with ERPs, banks and government, and GenAI (agents, RAG, on-prem LLMs). I lead the team and own what goes live.',
     exp: [
@@ -89,7 +91,7 @@ window.CV = {
       ['Data', 'PostgreSQL · PostGIS · pgvector · MySQL · Redis · Airflow · ETL/ELT'],
       ['Cloud/DevOps', 'AWS · Docker · Kubernetes · Terraform · GitHub Actions · Prometheus · Grafana · OIDC'],
     ],
-    edu: ['B.Sc. in Computer Science', 'Universidade Positivo · 2022 – 2026'],
+    edu: ['B.Sc. in Computer Science', 'Universidade Positivo · 2022 to 2026'],
     langs: 'Portuguese (native) · English (C1) · Spanish (B2)',
   },
 
@@ -98,6 +100,7 @@ window.CV = {
     title: 'Tech Lead · Ingeniero Full-Stack/IA',
     loc: 'Curitiba, PR, Brasil',
     present: 'Actual',
+    since: 'Desde {a}', range: '{a} a {b}',
     h: { profile: 'Perfil', exp: 'Experiencia', skills: 'Competencias', edu: 'Formación', lang: 'Idiomas' },
     summary: 'Tech Lead e ingeniero full-stack. Llevo a producción software para pagos, jurídico, sector público, energía y logística, de punta a punta: React/Next.js y Flutter en el front, Go, Python, Node.js y Java en el back end, integraciones con ERPs, bancos y gobierno, e IA generativa (agentes, RAG, LLMs on-premise). Lidero el equipo y respondo por lo que sale a producción.',
     exp: [
@@ -128,7 +131,7 @@ window.CV = {
       ['Datos', 'PostgreSQL · PostGIS · pgvector · MySQL · Redis · Airflow · ETL/ELT'],
       ['Cloud/DevOps', 'AWS · Docker · Kubernetes · Terraform · GitHub Actions · Prometheus · Grafana · OIDC'],
     ],
-    edu: ['Grado en Computación', 'Universidade Positivo · 2022 – 2026'],
+    edu: ['Grado en Computación', 'Universidade Positivo · 2022 a 2026'],
     langs: 'Portugués (nativo) · Inglés (C1) · Español (B2)',
   },
 
@@ -137,6 +140,7 @@ window.CV = {
     title: 'Tech Lead · Ingénieur Full-Stack/IA',
     loc: 'Curitiba, PR, Brésil',
     present: 'Présent',
+    since: 'Depuis {a}', range: '{a} à {b}',
     h: { profile: 'Profil', exp: 'Expérience', skills: 'Compétences', edu: 'Formation', lang: 'Langues' },
     summary: 'Tech Lead et ingénieur full-stack. Je livre en production des logiciels pour le paiement, le juridique, le secteur public, l\'énergie et la logistique, de bout en bout : React/Next.js et Flutter, back end Go, Python, Node.js et Java, intégrations ERP, banques et administration, IA générative (agents, RAG, LLM on-premise). Je dirige l\'équipe et réponds de ce qui part en production.',
     exp: [
@@ -167,7 +171,7 @@ window.CV = {
       ['Données', 'PostgreSQL · PostGIS · pgvector · MySQL · Redis · Airflow · ETL/ELT'],
       ['Cloud/DevOps', 'AWS · Docker · Kubernetes · Terraform · GitHub Actions · Prometheus · Grafana · OIDC'],
     ],
-    edu: ['Licence en informatique', 'Universidade Positivo · 2022 – 2026'],
+    edu: ['Licence en informatique', 'Universidade Positivo · 2022 à 2026'],
     langs: 'Portugais (natif) · Anglais (C1) · Espagnol (B2)',
   },
 
@@ -176,6 +180,7 @@ window.CV = {
     title: 'Tech Lead · Full-Stack/KI-Entwickler',
     loc: 'Curitiba, PR, Brasilien',
     present: 'heute',
+    since: 'Seit {a}', range: '{a} bis {b}',
     h: { profile: 'Profil', exp: 'Berufserfahrung', skills: 'Technische Kenntnisse', edu: 'Ausbildung', lang: 'Sprachen' },
     summary: 'Tech Lead und Full-Stack-Ingenieur. Ich bringe Software für Zahlungsverkehr, Recht, öffentlichen Sektor, Energie und Logistik live, Ende zu Ende: React/Next.js und Flutter im Frontend, Go, Python, Node.js und Java im Backend, Anbindungen an ERPs, Banken und Behörden sowie generative KI (Agents, RAG, On-Prem-LLMs). Ich führe das Team und verantworte, was in Produktion geht.',
     exp: [
@@ -206,7 +211,7 @@ window.CV = {
       ['Daten', 'PostgreSQL · PostGIS · pgvector · MySQL · Redis · Airflow · ETL/ELT'],
       ['Cloud/DevOps', 'AWS · Docker · Kubernetes · Terraform · GitHub Actions · Prometheus · Grafana · OIDC'],
     ],
-    edu: ['Bachelor in Informatik', 'Universidade Positivo · 2022 – 2026'],
+    edu: ['Bachelor in Informatik', 'Universidade Positivo · 2022 bis 2026'],
     langs: 'Portugiesisch (Muttersprache) · Englisch (C1) · Spanisch (B2)',
   },
 
@@ -215,6 +220,7 @@ window.CV = {
     title: 'Tech Lead · Ingegnere Full-Stack/IA',
     loc: 'Curitiba, PR, Brasile',
     present: 'Presente',
+    since: 'Dal {a}', range: 'Dal {a} al {b}',
     h: { profile: 'Profilo', exp: 'Esperienza', skills: 'Competenze', edu: 'Formazione', lang: 'Lingue' },
     summary: 'Tech Lead e ingegnere full-stack. Porto in produzione software per pagamenti, legale, settore pubblico, energia e logistica, end to end: React/Next.js e Flutter sul front, Go, Python, Node.js e Java sul back end, integrazioni con ERP, banche e pubblica amministrazione, e GenAI (agenti, RAG, LLM on-premise). Guido il team e rispondo di ciò che va in produzione.',
     exp: [
@@ -245,7 +251,7 @@ window.CV = {
       ['Dati', 'PostgreSQL · PostGIS · pgvector · MySQL · Redis · Airflow · ETL/ELT'],
       ['Cloud/DevOps', 'AWS · Docker · Kubernetes · Terraform · GitHub Actions · Prometheus · Grafana · OIDC'],
     ],
-    edu: ['Laurea in Informatica', 'Universidade Positivo · 2022 – 2026'],
+    edu: ['Laurea in Informatica', 'Universidade Positivo · Dal 2022 al 2026'],
     langs: 'Portoghese (nativo) · Inglese (C1) · Spagnolo (B2)',
   },
 
@@ -254,6 +260,7 @@ window.CV = {
     title: 'Tech Lead · フルスタック＆AIエンジニア',
     loc: 'ブラジル・パラナ州クリチバ',
     present: '現在',
+    since: '{a}年から現在', range: '{a}年から{b}年',
     h: { profile: '概要', exp: '職歴', skills: '技術スキル', edu: '学歴', lang: '言語' },
     summary: 'Tech Leadとして、フルスタックエンジニアを務めています。決済、法務、公共、エネルギー、物流向けの本番ソフトウェアを一貫して手がけています。フロントはReact/Next.jsとFlutter、バックエンドはGo、Python、Node.js、Java、ERP・銀行・行政との連携、そして生成AI（エージェント、RAG、オンプレミスLLM）まで担当します。チームを率い、本番にリリースするものに責任を持ちます。',
     exp: [
@@ -284,7 +291,7 @@ window.CV = {
       ['データ', 'PostgreSQL · PostGIS · pgvector · MySQL · Redis · Airflow · ETL/ELT'],
       ['クラウド/DevOps', 'AWS · Docker · Kubernetes · Terraform · GitHub Actions · Prometheus · Grafana · OIDC'],
     ],
-    edu: ['学士（コンピュータサイエンス）', 'Universidade Positivo · 2022 – 2026'],
+    edu: ['学士（コンピュータサイエンス）', 'Universidade Positivo · 2022年から2026年'],
     langs: 'ポルトガル語（母語） · 英語（C1） · スペイン語（B2）',
   },
 
@@ -293,6 +300,7 @@ window.CV = {
     title: 'Tech Lead · 全栈与AI工程师',
     loc: '巴西巴拉那州库里蒂巴',
     present: '至今',
+    since: '{a}年至今', range: '{a}年至{b}年',
     h: { profile: '个人简介', exp: '工作经历', skills: '专业技能', edu: '教育背景', lang: '语言' },
     summary: 'Tech Lead 兼全栈工程师。我端到端交付支付、法律、公共部门、能源和物流领域的生产级软件：前端用 React/Next.js 和 Flutter，后端用 Go、Python、Node.js 和 Java，对接 ERP、银行和政府系统，并做生成式 AI（智能体、RAG、本地部署 LLM）。我带领团队，对上线的一切负责。',
     exp: [
@@ -323,7 +331,7 @@ window.CV = {
       ['数据', 'PostgreSQL · PostGIS · pgvector · MySQL · Redis · Airflow · ETL/ELT'],
       ['云/DevOps', 'AWS · Docker · Kubernetes · Terraform · GitHub Actions · Prometheus · Grafana · OIDC'],
     ],
-    edu: ['计算机科学学士', 'Universidade Positivo · 2022 – 2026'],
+    edu: ['计算机科学学士', 'Universidade Positivo · 2022年至2026年'],
     langs: '葡萄牙语（母语） · 英语（C1） · 西班牙语（B2）',
   },
 };

@@ -17,7 +17,7 @@
 
     const LANGS = ['pt', 'en', 'es', 'fr', 'de', 'it', 'ja', 'zh'];
     const HTML_LANG = { pt: 'pt-BR', en: 'en', es: 'es', fr: 'fr', de: 'de', it: 'it', ja: 'ja', zh: 'zh-CN' };
-    const V = '20261203d';
+    const V = '20261203e';
     const cvHref = (l) => `Doc/SamuelMauli_${l}.pdf?v=${V}`;
     // idioma salvo > idiomas do navegador (em ordem de preferência) > inglês
     let lang = store.get('language');
