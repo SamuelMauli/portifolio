@@ -53,7 +53,8 @@
         const seen = store.get('seen', sessionStorage);
         if (reduce || seen) { el.classList.add('is-gone'); done(); return; }
         store.set('seen', '1', sessionStorage);
-        const pct = $('.loader__pct', el), bar = $('.loader__bar i', el);
+        const pct = $('.loader__pct', el), fill = $('.loader__ascii b', el), rest = $('.loader__ascii span', el);
+        const CELLS = 16;
         const start = performance.now(), dur = 54 * F;
         let fontsOk = false;
         (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { fontsOk = true; });
@@ -62,7 +63,8 @@
             if (!fontsOk) p = Math.min(p, 0.86);
             const e = 1 - Math.pow(1 - p, 3);
             pct.textContent = String(Math.round(e * 100)).padStart(2, '0');
-            bar.style.setProperty('--p', e.toFixed(3));
+            const k = Math.round(e * CELLS);
+            fill.textContent = '#'.repeat(k); rest.textContent = '·'.repeat(CELLS - k);
             if (p < 1) return requestAnimationFrame(tick);
             setTimeout(() => {
                 el.classList.add('is-done');
@@ -175,7 +177,8 @@
     }
 
     /* timeline + lead + parallax do rodapé num só handler */
-    const rail = $('.timeline__rail i'), tl = $('#timeline'), giant = $('.footer__giant');
+    const rail = $('.timeline__rail i'), tl = $('#timeline'), giant = $('.footer__giant'), progress = $('.progress');
+    const cssScroll = !reduce && window.CSS && CSS.supports('animation-timeline: view()');
     function onScrollFx() {
         const vh = innerHeight;
         if (tl && rail) {
@@ -189,7 +192,11 @@
             const n = Math.round(p * leadWords.length);
             leadWords.forEach((w, i) => w.classList.toggle('is-lit', i < n));
         }
-        if (giant && !reduce) {
+        if (progress && !cssScroll) {
+            const max = document.documentElement.scrollHeight - vh;
+            progress.style.setProperty('--sp', max > 0 ? (scrollY / max).toFixed(4) : 0);
+        }
+        if (giant && !reduce && !cssScroll) {
             const r = giant.getBoundingClientRect();
             const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.7)));
             giant.style.setProperty('--gy', `${(1 - p) * 30}%`);
@@ -204,6 +211,33 @@
         }, { passive: true });
         addEventListener('resize', onScrollFx);
         onScrollFx();
+    }
+
+    /* rótulos que "decodificam" em ASCII ao entrar na tela */
+    const GLYPHS = '!<>-_\\/[]{}=+*^?#%@01';
+    function scramble(el) {
+        const label = () => (el.dataset.key ? t(el.dataset.key) : el.dataset.text);
+        if (!el.dataset.key) el.dataset.text = el.textContent;
+        const target = label();
+        if (reduce || !target) return;
+        const total = 22, start = performance.now();
+        const step = (now) => {
+            const f = Math.min(total, Math.floor((now - start) / F));
+            const solved = Math.floor((f / total) * target.length);
+            el.textContent = target.slice(0, solved) + [...target.slice(solved)]
+                .map((c) => (c === ' ' ? ' ' : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join('');
+            if (f < total) requestAnimationFrame(step);
+            else el.textContent = label();
+        };
+        requestAnimationFrame(step);
+    }
+    function initScramble() {
+        const els = $$('[data-scramble]');
+        if (reduce || !('IntersectionObserver' in window)) return;
+        const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+            if (en.isIntersecting) { scramble(en.target); io.unobserve(en.target); }
+        }), { threshold: 1 });
+        els.forEach((e) => io.observe(e));
     }
 
     /* contadores */
@@ -405,7 +439,7 @@
     function buildStack() {
         const ul = $('#stack');
         ul.innerHTML = STACK.map(([slug, name]) =>
-            `<li class="tech"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/${slug}.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>${name}</span><span class="cross-mark" aria-hidden="true"></span></li>`
+            `<li class="tech"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/${slug}.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>${name}</span></li>`
         ).join('');
     }
 
@@ -549,6 +583,7 @@
         initScroll();
         initReveals();
         initPeek();
+        initScramble();
         initPointer();
     };
     runLoader(() => {

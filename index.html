@@ -19,20 +19,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/site.css?v=20261203">
+    <link rel="stylesheet" href="assets/css/site.css?v=20261203b">
 </head>
 <body>
     <a class="skip" href="#main">Pular para o conteúdo</a>
 
     <div class="loader" id="loader" aria-hidden="true">
         <div class="loader__inner">
-            <svg class="loader__mark" viewBox="0 0 72 72">
-                <path d="M47 17C43 13 38 12 33 12c-8 0-14 5-14 12 0 15 31 9 31 24 0 7-6 12-15 12-6 0-11-2-15-6"/>
-                <path d="M12 60V30l12 16 12-16"/>
-            </svg>
+            <p class="loader__mark"><span>sm</span><i>_</i></p>
             <div class="loader__row">
                 <span data-key="loading">Carregando</span>
-                <span class="loader__bar"><i></i></span>
+                <span class="loader__ascii">[<b></b><span></span>]</span>
                 <span class="loader__pct">0</span>
             </div>
         </div>
@@ -40,14 +37,13 @@
 
     <div class="atmo" aria-hidden="true"></div>
     <div class="cursor" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"></div>
 
     <header class="site-header" id="header">
         <div class="wrap site-header__bar">
             <a href="#home" class="brand" aria-label="Samuel Mauli — início">
-                <svg viewBox="0 0 32 32" aria-hidden="true">
-                    <path d="M21.5 7.5c-1.6-1.6-3.6-2.3-5.6-2.3-3.4 0-5.9 2-5.9 5 0 6.3 12.6 3.7 12.6 10 0 3-2.6 5.1-6.3 5.1-2.4 0-4.5-.9-6.1-2.5"/>
-                </svg>
-                <span>samuelmauli</span>
+                <span class="brand__mark" aria-hidden="true">sm<i>_</i></span>
+                <span class="brand__word">samuel mauli</span>
             </a>
             <div class="header-actions">
                 <div class="lang">
@@ -98,11 +94,10 @@
 
     <main id="main">
         <!-- HERO -->
-        <section class="hero wrap" id="home">
-            <div class="hero__main">
-                <div class="hero__intro">
-                    <p class="hero__status" data-hero style="--d:0"><span class="dot" aria-hidden="true"></span><span data-key="heroAvailable">Disponível para projetos selecionados</span></p>
-                </div>
+        <section class="hero" id="home">
+            <div class="hero__field" data-word="MAULI" aria-hidden="true"></div>
+            <div class="wrap hero__inner">
+            <div class="hero__main hero__copy">
                 <h1 class="hero__name" aria-label="Samuel Mauli">
                     <span class="line" aria-hidden="true"><span class="mask"><span style="--i:0;--from:2.7rem">Samuel</span></span></span>
                     <span class="line" aria-hidden="true"><span class="mask"><span style="--i:2;--from:-1.6rem">Mauli</span></span></span>
@@ -130,12 +125,12 @@
                 <span class="scroll-cue"><i aria-hidden="true"></i><span data-key="heroScrollHint">Role para explorar</span></span>
                 <span class="hide-sm">Curitiba, BR · <span class="mono" data-clock>--:--</span></span>
             </div>
+            </div>
         </section>
 
         <!-- MARQUEE -->
         <div class="marquees" aria-hidden="true">
             <div class="marquee" data-marquee></div>
-            <div class="marquee marquee--rev" data-marquee></div>
         </div>
 
         <!-- SOBRE -->
@@ -143,25 +138,33 @@
             <div class="wrap">
                 <div class="section-head">
                     <h2 class="h-section title-split" data-split><span class="mask"><span style="--i:0;--from:2.4rem" data-key="aboutTitleA">Sobre</span></span> <span class="mask"><span style="--i:1;--from:-1.7rem" data-key="aboutTitleB">mim</span></span></h2>
-                    <span class="section-num">01 / 05</span>
+                    <span class="section-num" data-scramble>01 / 05</span>
                 </div>
                 <div class="about__layout">
-                    <div class="frame" data-reveal>
-                        <span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span>
-                        <p class="about__lead" id="aboutLead" data-key="aboutLead">Cofundador e tech lead.</p>
-                        <div class="about__cols">
-                            <p data-key="aboutDesc1"></p>
-                            <p data-key="aboutDesc2"></p>
-                            <p data-key="aboutDesc3"></p>
+                    <p class="about__lead" id="aboutLead" data-key="aboutLead">Cofundador e tech lead.</p>
+                    <div class="about__story">
+                        <p class="kicker" data-scramble data-key="aboutStoryKicker">// quem sou</p>
+                        <div class="about__story-body" data-reveal>
+                            <p data-key="aboutStory1"></p>
+                            <p data-key="aboutStory2"></p>
                         </div>
                     </div>
+                    <div class="about__how">
+                        <p class="kicker" data-scramble data-key="aboutHowKicker">// como trabalho</p>
+                        <ol class="principles">
+                            <li data-reveal style="--d:0"><span class="principles__n">01</span><h3 data-key="aboutP1t"></h3><p data-key="aboutP1d"></p></li>
+                            <li data-reveal style="--d:3"><span class="principles__n">02</span><h3 data-key="aboutP2t"></h3><p data-key="aboutP2d"></p></li>
+                            <li data-reveal style="--d:6"><span class="principles__n">03</span><h3 data-key="aboutP3t"></h3><p data-key="aboutP3d"></p></li>
+                            <li data-reveal style="--d:9"><span class="principles__n">04</span><h3 data-key="aboutP4t"></h3><p data-key="aboutP4d"></p></li>
+                        </ol>
+                    </div>
                     <div class="stats" data-reveal>
-                        <div class="stat cross"><span class="stat__n"><span data-count-since="2022-01-07" data-count="4">0</span><sup>+</sup></span><span class="stat__l" data-key="aboutStat1">Anos de Experiência</span></div>
-                        <div class="stat cross"><span class="stat__n"><span data-count="45">0</span><sup>+</sup></span><span class="stat__l" data-key="aboutStat2">Projetos Entregues</span></div>
-                        <div class="stat cross"><span class="stat__n"><span data-count="10">0</span></span><span class="stat__l" data-key="aboutStat3">Produtos Próprios</span></div>
-                        <div class="stat cross"><span class="stat__n"><span data-count="6">0</span></span><span class="stat__l" data-key="aboutStat4">Apps nas Lojas</span></div>
-                        <div class="stat cross"><span class="stat__n"><span data-count="12">0</span><sup>+</sup></span><span class="stat__l" data-key="aboutStat5">Linguagens</span></div>
-                        <div class="stat cross"><span class="stat__n"><span data-count="3">0</span></span><span class="stat__l" data-key="aboutStat6">Idiomas</span></div>
+                        <div class="stat"><span class="stat__n"><span data-count-since="2022-01-07" data-count="4">0</span><sup>+</sup></span><span class="stat__l" data-key="aboutStat1">Anos de Experiência</span></div>
+                        <div class="stat"><span class="stat__n"><span data-count="45">0</span><sup>+</sup></span><span class="stat__l" data-key="aboutStat2">Projetos Entregues</span></div>
+                        <div class="stat"><span class="stat__n"><span data-count="10">0</span></span><span class="stat__l" data-key="aboutStat3">Produtos Próprios</span></div>
+                        <div class="stat"><span class="stat__n"><span data-count="6">0</span></span><span class="stat__l" data-key="aboutStat4">Apps nas Lojas</span></div>
+                        <div class="stat"><span class="stat__n"><span data-count="12">0</span><sup>+</sup></span><span class="stat__l" data-key="aboutStat5">Linguagens</span></div>
+                        <div class="stat"><span class="stat__n"><span data-count="3">0</span></span><span class="stat__l" data-key="aboutStat6">Idiomas</span></div>
                     </div>
                 </div>
             </div>
@@ -172,7 +175,7 @@
             <div class="wrap">
                 <div class="section-head">
                     <h2 class="h-section title-split" data-split><span class="mask"><span style="--i:0;--from:3.1rem" data-key="experienceTitle">Experiência</span></span></h2>
-                    <span class="section-num">02 / 05</span>
+                    <span class="section-num" data-scramble>02 / 05</span>
                 </div>
                 <div class="timeline" id="timeline">
                     <span class="timeline__rail" aria-hidden="true"><i></i></span>
@@ -213,30 +216,16 @@
                         </div>
                     </article>
 
-                    <article class="job job--minor" data-reveal>
-                        <div class="job__when"><span class="job__period" data-key="exp4Period">2023 — 2024</span><span class="job__company">Positivo Tecnologia</span></div>
+                    <article class="job job--early" data-reveal>
+                        <div class="job__when"><span class="job__period">2022 — 2024</span><span class="job__company" data-key="earlyKicker">Antes do código</span></div>
                         <div>
-                            <h3 class="job__title"><span data-key="exp4Title">Agente de Suporte TI</span><span class="job__at">Positivo Tecnologia</span></h3>
-                            <div class="job__body"><p data-key="exp4Desc"></p></div>
-                            <ul class="pills"><li>ITIL</li><li>Troubleshooting</li><li>SLA</li><li>Infraestrutura</li><li>Gestão de Backlog</li></ul>
-                        </div>
-                    </article>
-
-                    <article class="job job--minor" data-reveal>
-                        <div class="job__when"><span class="job__period" data-key="exp5Period">2023</span><span class="job__company">TRI CS Inc.</span></div>
-                        <div>
-                            <h3 class="job__title"><span data-key="exp5Title">Consultor Técnico Oracle</span><span class="job__at">TRI CS Inc.</span></h3>
-                            <div class="job__body"><p data-key="exp5Desc"></p></div>
-                            <ul class="pills"><li>Oracle Cloud</li><li>OIC</li><li>BI Publisher</li><li>REST/SOAP</li><li>Integrações Enterprise</li></ul>
-                        </div>
-                    </article>
-
-                    <article class="job job--minor" data-reveal>
-                        <div class="job__when"><span class="job__period" data-key="exp6Period">2022 — 2023</span><span class="job__company">ICI</span></div>
-                        <div>
-                            <h3 class="job__title"><span data-key="exp6Title">Técnico de Suporte N1</span><span class="job__at">ICI — Instituto Curitiba de Informática</span></h3>
-                            <div class="job__body"><p data-key="exp6Desc"></p></div>
-                            <ul class="pills"><li>Suporte N1</li><li>Redes</li><li>Hardware</li><li>NOC</li><li>Documentação</li><li>ITSM</li></ul>
+                            <h3 class="job__title"><span data-key="earlyTitle">Início de carreira</span></h3>
+                            <div class="job__body"><p data-key="earlyDesc"></p></div>
+                            <ul class="early">
+                                <li><span class="mono">2022</span><b>ICI</b><span data-key="earlyIci">Suporte N1 · Prefeitura de Curitiba</span></li>
+                                <li><span class="mono">2023</span><b>TRI CS</b><span data-key="earlyTri">Consultoria Oracle Cloud</span></li>
+                                <li><span class="mono">2023</span><b>Positivo</b><span data-key="earlyPos">Suporte técnico · Tech Services</span></li>
+                            </ul>
                         </div>
                     </article>
                 </div>
@@ -248,12 +237,12 @@
             <div class="wrap">
                 <div class="section-head">
                     <h2 class="h-section title-split" data-split><span class="mask"><span style="--i:0;--from:-2.6rem" data-key="projectsTitleA">Projetos</span></span></h2>
-                    <span class="section-num">03 / 05</span>
+                    <span class="section-num" data-scramble>03 / 05</span>
                 </div>
 
                 <div class="feats">
                     <article class="feat" data-reveal>
-                        <div class="cover" data-art="contour"><div class="cover__art"></div>
+                        <div class="cover" data-art="contour"><div class="cover__art"></div><div class="cover__ascii" aria-hidden="true"></div>
                             <div class="cover__name"><span>terra-fy</span><span>01</span></div>
                             <div class="cover__metric">&lt;5<small>min</small></div>
                             <p class="cover__label" data-key="mCert">do pagamento ao certificado assinado</p>
@@ -268,7 +257,7 @@
                     </article>
 
                     <article class="feat" data-reveal>
-                        <div class="cover" data-art="rings"><div class="cover__art"></div>
+                        <div class="cover" data-art="rings"><div class="cover__art"></div><div class="cover__ascii" aria-hidden="true"></div>
                             <div class="cover__name"><span>licitaqui</span><span>02</span></div>
                             <div class="cover__metric">79<small>k</small></div>
                             <p class="cover__label" data-key="mLines">linhas de código</p>
@@ -283,7 +272,7 @@
                     </article>
 
                     <article class="feat" data-reveal>
-                        <div class="cover" data-art="bars"><div class="cover__art"></div>
+                        <div class="cover" data-art="bars"><div class="cover__art"></div><div class="cover__ascii" aria-hidden="true"></div>
                             <div class="cover__name"><span>wave-energia</span><span>03</span></div>
                             <div class="cover__metric">184<small>k</small></div>
                             <p class="cover__label" data-key="mLines">linhas de código</p>
@@ -298,7 +287,7 @@
                     </article>
 
                     <article class="feat" data-reveal>
-                        <div class="cover" data-art="ledger"><div class="cover__art"></div>
+                        <div class="cover" data-art="ledger"><div class="cover__art"></div><div class="cover__ascii" aria-hidden="true"></div>
                             <div class="cover__name"><span>paymentshub</span><span>04</span></div>
                             <div class="cover__metric">50</div>
                             <p class="cover__label" data-key="mRoutes">rotas de API</p>
@@ -313,7 +302,7 @@
                     </article>
 
                     <article class="feat" data-reveal>
-                        <div class="cover" data-art="chain"><div class="cover__art"></div>
+                        <div class="cover" data-art="chain"><div class="cover__art"></div><div class="cover__ascii" aria-hidden="true"></div>
                             <div class="cover__name"><span>greenchain</span><span>05</span></div>
                             <div class="cover__metric">4</div>
                             <p class="cover__label" data-key="mChaincodes">chaincodes com endosso 2-de-3</p>
@@ -328,7 +317,7 @@
                     </article>
 
                     <article class="feat" data-reveal>
-                        <div class="cover" data-art="wave"><div class="cover__art"></div>
+                        <div class="cover" data-art="wave"><div class="cover__art"></div><div class="cover__ascii" aria-hidden="true"></div>
                             <div class="cover__name"><span>onme</span><span>06</span></div>
                             <div class="cover__metric">96<small>k</small></div>
                             <p class="cover__label" data-key="mLines">linhas de código</p>
@@ -343,7 +332,7 @@
                     </article>
 
                     <article class="feat" data-reveal>
-                        <div class="cover" data-art="scatter"><div class="cover__art"></div>
+                        <div class="cover" data-art="scatter"><div class="cover__art"></div><div class="cover__ascii" aria-hidden="true"></div>
                             <div class="cover__name"><span>lexis-predict</span><span>07</span></div>
                             <div class="cover__metric">0</div>
                             <p class="cover__label" data-key="mTokens">tokens saem do perímetro do cliente</p>
@@ -358,7 +347,7 @@
                     </article>
 
                     <article class="feat" data-reveal>
-                        <div class="cover" data-art="pipe"><div class="cover__art"></div>
+                        <div class="cover" data-art="pipe"><div class="cover__art"></div><div class="cover__ascii" aria-hidden="true"></div>
                             <div class="cover__name"><span>doc-pipeline</span><span>08</span></div>
                             <div class="cover__metric">10<small>s</small></div>
                             <p class="cover__label" data-key="mLatency">por documento, antes 8 minutos</p>
@@ -446,7 +435,7 @@
             <div class="wrap">
                 <div class="section-head">
                     <h2 class="h-section title-split" data-split><span class="mask"><span style="--i:0;--from:2.2rem" data-key="skillsTitle">Tech Stack</span></span></h2>
-                    <span class="section-num">04 / 05</span>
+                    <span class="section-num" data-scramble>04 / 05</span>
                 </div>
             </div>
             <div class="wrap">
@@ -537,7 +526,8 @@
     <div class="peek" aria-hidden="true"><div class="peek__m"></div><div class="peek__l"></div></div>
 
     <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-    <script src="assets/js/i18n.js?v=20261203" defer></script>
-    <script src="assets/js/site.js?v=20261203" defer></script>
+    <script src="assets/js/i18n.js?v=20261203b" defer></script>
+    <script src="assets/js/site.js?v=20261203b" defer></script>
+    <script type="module" src="assets/js/ascii.js?v=20261203b"></script>
 </body>
 </html>
