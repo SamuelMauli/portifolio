@@ -17,7 +17,7 @@
 
     const LANGS = ['pt', 'en', 'es', 'fr', 'de', 'it', 'ja', 'zh'];
     const HTML_LANG = { pt: 'pt-BR', en: 'en', es: 'es', fr: 'fr', de: 'de', it: 'it', ja: 'ja', zh: 'zh-CN' };
-    const V = '20261203e';
+    const V = '20261217a';
     const cvHref = (l) => `Doc/SamuelMauli_${l}.pdf?v=${V}`;
     // idioma salvo > idiomas do navegador (em ordem de preferência) > inglês
     let lang = store.get('language');
@@ -488,7 +488,7 @@
 
     const STACK = [
         ['go', 'Go'], ['python', 'Python'], ['typescript', 'TypeScript'], ['javascript', 'JavaScript'], ['php', 'PHP'], ['openjdk', 'Java'],
-        ['dart', 'Dart'], ['kotlin', 'Kotlin'], ['swift', 'Swift'], ['react', 'React'], ['nextdotjs', 'Next.js'],
+        ['dart', 'Dart'], ['rust', 'Rust'], ['kotlin', 'Kotlin'], ['swift', 'Swift'], ['react', 'React'], ['nextdotjs', 'Next.js'],
         ['nestjs', 'NestJS'], ['nodedotjs', 'Node.js'], ['fastapi', 'FastAPI'], ['laravel', 'Laravel'], ['springboot', 'Spring Boot'], ['flutter', 'Flutter'],
         ['expo', 'Expo'], ['postgresql', 'PostgreSQL'], ['mysql', 'MySQL'], ['redis', 'Redis'], ['prisma', 'Prisma'],
         ['rabbitmq', 'RabbitMQ'], ['apacheairflow', 'Airflow'], ['pytorch', 'PyTorch'], ['tensorflow', 'TensorFlow'], ['anthropic', 'Claude'],

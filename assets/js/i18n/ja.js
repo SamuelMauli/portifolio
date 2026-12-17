@@ -163,3 +163,15 @@ Object.assign(translations.ja, {
     "ckPolicyLong": "プライバシーと Cookie",
     "ckManage": "Cookie 設定"
 });
+
+/* v5: mais tecnologia (Go, Flutter, Rust, IA), traduzido do en */
+Object.assign(translations.ja, {
+    "heroDescription": "複雑に絡み合ったビジネスルールを、本番で動くシステムに変えます：<span class=\"text-accent\">決済、コンプライアンス、法務、エネルギー、ヘルスケア</span>。バックエンドはGo、Python、Node.js、アプリはFlutterとReact Native、AIはエージェント、RAG、オンプレミスLLM、そして並行処理と暗号が課題のときはRust。チームを率い、アーキテクチャを設計し、リリースするものに責任を持ちます。",
+    "aboutStory2": "現在はDoublethreeの技術チームを率い、Vanlinkのアプリを開発し、それらを支えるインフラも担当しています。バックエンドでは<strong>Go</strong>（chi、Gin、pgx、River）、<strong>Python</strong>、<strong>TypeScript</strong>、<strong>Java</strong>、<strong>PHP</strong>を書き、モバイルでは<strong>Flutter</strong>と<strong>React Native</strong>で6本のアプリをストアに公開しています。個人プロジェクトでは、並行処理と暗号のために<strong>Rust</strong>とtokioを使います。<strong>AI</strong>では、pgvector上のエージェントとRAGから、顧客のネットワーク内でvLLMが提供するLLM、XGBoostとSHAPによる従来型ML、MCPサーバーまで手がけます。完成とみなすのは、本番で動き、壊れたときに見ている人がいる状態になってからです。",
+    "exp2Desc": "技術チームを率い、顧客との最初の会話から本番で動くものまで、プロジェクトを一貫して担当しています。バックログの優先順位付け、アーキテクチャとロードマップの策定、コードレビューを行います。ポートフォリオは<strong>公共、法務、ヘルスケア、エネルギー、決済、ESG</strong>にまたがり、スタックは課題に合わせて選びます。<strong>Go</strong>では、約17.5万行（chi、pgx、River、goose、OpenAPI契約）でtestcontainersによる800超のテストファイルを持つ人事・契約ERPの<strong>TechOne</strong>、RBAC承認、冪等なPIXとCNAB 240、銀行ごとのmTLSで決済を統括する<strong>PaymentsHub</strong>、EPCIS、PostGIS、Hyperledger FabricによるEUDRトレーサビリティで、コードをZenodoで公開している<strong>OriginOne</strong>と<strong>GreenChain</strong>。<strong>AI</strong>では、PNCPとComprasnetの入札をRAGとハイブリッド検索（pgvector上のBM25とembeddings）で読み、主張ごとに根拠の箇所を引用する<strong>Licitaqui</strong>、XGBoostとSHAPで訴訟リスクを評価し、顧客のネットワーク内でvLLMがLLMを提供する<strong>Lexis</strong>、PostGISでCARの地理情報を連邦9データセットと突き合わせ、ICP-Brasilで証明書に署名する<strong>Terra-fy</strong>。",
+    "exp2Desc2": "<strong>モバイル</strong>では、両ストアにアプリを公開し、保守しています。サブスクリプション型エネルギーのReact Nativeアプリ<strong>Wave Energia</strong>（184k行のAPIと、フェイルオーバー構成の電力会社連携3件）、第三者AIを使わずローカルでMLを動かす企業向けメンタルヘルスのReact Nativeアプリ<strong>OnMe</strong>、そしてExpo Routerによるwhite-labelのモバイルCRMです。<strong>Flutter</strong>では、TechOneのwhite-labelアプリをiOSとAndroid向けに構築しました。マネージドなパイプラインなしで全工程を回しています：バージョン更新、署名付きビルド、ASC APIとPlay Developer APIによるアップロード。",
+    "exp1Desc2": "バックエンドでは、位置情報マイクロサービスを<strong>Go</strong>（Gin、WebSocket、Redis）で書きました。リアルタイムGPS、あり得ない移動を検出する不正検知、ジオフェンシング、ルート計算です。決済管理や、PHP、Python、Node.jsによるゲートウェイとメッセージングを使ったAPI連携も担当し、AIで業務を自動化しています。最も分かりやすい例が<strong>提案書抽出パイプライン</strong>です。ローカルの3Bモデルは項目を幻覚し、1文書に最大8分かかっていましたが、大型LLMと適切なchunkingに替えて10秒に短縮し、5項目すべてが正解になりました。すべてVPNの内側のオンプレミスで、Docker、CI/CD、MySQL、PostgreSQLを使っています。",
+    "proj21Subtitle": "Rust製のエンドツーエンド暗号化メッセンジャー",
+    "proj21Prob": "通常のチャットではサーバーが通過するすべてを読めます。バックエンドで漏えいが1件起きるだけで、会話がすべて露出します。",
+    "proj21Sol": "tokioとtokio-tungsteniteで動くRustサーバーは、暗号化されたメッセージをプライベートルーム間で中継するだけです。各ブラウザはWebCryptoで2048ビットのRSA鍵ペアを生成し、公開鍵をルームと共有して、ローカルで復号します。サーバーが内容を目にすることはありません。"
+});

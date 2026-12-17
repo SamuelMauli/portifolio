@@ -163,3 +163,15 @@ Object.assign(translations.zh, {
     "ckPolicyLong": "隐私与 Cookie",
     "ckManage": "Cookie 偏好"
 });
+
+/* v5: mais tecnologia (Go, Flutter, Rust, IA), traduzido do en */
+Object.assign(translations.zh, {
+    "heroDescription": "我把错综复杂的业务规则变成在生产环境运行的系统：<span class=\"text-accent\">支付、合规、法务、能源和医疗</span>。后端用 Go、Python 和 Node.js，应用用 Flutter 和 React Native，AI 方面有智能体、RAG 和本地部署 LLM，遇到并发与密码学问题时用 Rust。我带领团队、设计架构，并对上线的一切负责。",
+    "aboutStory2": "如今我带领 Doublethree 的技术团队，开发 Vanlink 的应用，并负责支撑这一切的基础设施。后端我写 <strong>Go</strong>（chi、Gin、pgx、River）、<strong>Python</strong>、<strong>TypeScript</strong>、<strong>Java</strong> 和 <strong>PHP</strong>；移动端用 <strong>Flutter</strong> 和 <strong>React Native</strong>，已有六款应用上架应用商店；在个人项目中，用 <strong>Rust</strong> 和 tokio 处理并发与密码学。在 <strong>AI</strong> 方面，从基于 pgvector 的智能体和 RAG，到由 vLLM 在客户内网提供服务的 LLM，再到用 XGBoost 和 SHAP 做的经典 ML 以及 MCP 服务器，我都有涉猎。只有在生产环境跑起来、并且出问题时有人盯着，我才认为它完成了。",
+    "exp2Desc": "我带领技术团队，端到端负责项目，从与客户的第一次沟通到生产环境中运行的系统：确定 backlog 优先级，制定架构和路线图，并做代码评审。项目组合横跨<strong>公共部门、法务、医疗、能源、支付和 ESG</strong>，技术栈随问题而定。<strong>Go</strong> 方面：<strong>TechOne</strong> 是人事与合同 ERP，约 17.5 万行代码（chi、pgx、River、goose、OpenAPI 契约），拥有 800 多个 testcontainers 测试文件；<strong>PaymentsHub</strong> 用 RBAC 审批、幂等的 PIX 与 CNAB 240 以及按银行配置的 mTLS 编排支付；<strong>OriginOne</strong> 和 <strong>GreenChain</strong> 是基于 EPCIS、PostGIS 和 Hyperledger Fabric 的 EUDR 溯源系统，代码已发布在 Zenodo。<strong>AI</strong> 方面：<strong>Licitaqui</strong> 用 RAG 和混合检索（pgvector 上的 BM25 + embeddings）读取 PNCP 和 Comprasnet 的招标，并引用支撑每个结论的原文段落；<strong>Lexis</strong> 用 XGBoost 和 SHAP 评估诉讼风险，LLM 由 vLLM 在客户内网提供；<strong>Terra-fy</strong> 在 PostGIS 中把 CAR 几何数据与九个联邦数据集交叉比对，并用 ICP-Brasil 签署证书。",
+    "exp2Desc2": "在<strong>移动端</strong>，我已将应用发布到两大应用商店并持续维护：<strong>Wave Energia</strong> 是订阅制能源应用，用 React Native 开发，背后是 184k 行的 API 和三个故障切换的电力公司集成；<strong>OnMe</strong> 是企业心理健康应用，用 React Native 开发，ML 在本地运行，不使用第三方 AI；还有一个用 Expo Router 构建的 white-label 移动 CRM。在 <strong>Flutter</strong> 方面，我为 iOS 和 Android 构建了 TechOne 的 white-label 应用。整个流程不依赖托管流水线：版本号递增、签名构建，并通过 ASC API 和 Play Developer API 上传。",
+    "exp1Desc2": "在后端，我用 <strong>Go</strong>（Gin、WebSocket、Redis）编写了位置微服务：实时 GPS、能识别不可能位移的反欺诈、地理围栏和路线。我还负责支付管控，以及用 PHP、Python 和 Node.js 通过网关与消息队列做 API 编排，并用 AI 自动化流程。最典型的例子是<strong>报价提取流水线</strong>：本地 3B 模型会臆造字段，单份文档最长耗时 8 分钟；换成更大的 LLM 并做好 chunking 后降到 10 秒，5 个字段全部正确。一切都在 VPN 后的本地环境中运行，使用 Docker、CI/CD、MySQL 和 PostgreSQL。",
+    "proj21Subtitle": "用 Rust 编写的端到端加密即时通讯",
+    "proj21Prob": "在普通聊天中，服务器能读取经过它的所有内容：后端只要泄露一次，所有对话就会暴露。",
+    "proj21Sol": "基于 tokio 和 tokio-tungstenite 的 Rust 服务器，只在私密房间之间转发加密消息。每个浏览器通过 WebCrypto 生成自己的 2048 位 RSA 密钥对，与房间共享公钥并在本地解密：服务器永远看不到内容。"
+});
